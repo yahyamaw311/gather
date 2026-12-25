@@ -1,3 +1,4 @@
+import { sameWord } from '@/core/guess';
 import { pick, sample, seeded, type Rng } from '@/core/random';
 import { packSession, unpackSession } from '@/core/session/session';
 import { makePlayers } from '@/testing/players';
@@ -157,5 +158,7 @@ test('contenu : au moins 200 paires, sans doublon', () => {
   expect(new Set(PAIRS.map((p) => [p.a, p.b].sort().join('|'))).size).toBe(PAIRS.length);
   const words = PAIRS.flatMap((p) => [p.a, p.b]);
   expect(new Set(words).size).toBe(words.length);
+  // Le mot des taupes ne doit jamais être accepté à la place de celui des agents.
+  expect(PAIRS.filter((p) => sameWord(p.a, p.b) || sameWord(p.b, p.a))).toEqual([]);
   for (const p of PAIRS) { expect(p.a && p.b).toBeTruthy(); expect(pairId(p)).toContain('|'); expect(Math.max(p.a.length, p.b.length)).toBeLessThan(26); }
 });

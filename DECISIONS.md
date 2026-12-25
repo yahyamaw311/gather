@@ -43,3 +43,19 @@ Choix faits quand le cahier des charges laissait une latitude. Le plus récent e
 - `loup.nuit` et `loup.jour` remplacent le ciel et le paysage. L'app dessine la lune (phase selon la nuit), le soleil (temps du débat) et un banc de brume par-dessus : le ciel de ces images doit rester vide.
 - `loup.role.*` se place dans la fenêtre en ogive de la carte, sous le cadre et le nom.
 - `imposteur.corps` est un buste sans tête sur fond transparent : l'avatar et la pancarte du prénom sont posés dessus.
+
+## Double Fond (Undercover)
+- Rôles : agents (même mot), taupes (mot voisin, sans le savoir), Page blanche (aucun mot, dès 5 joueurs). Les intrus sont toujours minoritaires au départ : au plus (n − 1) / 2, arrondi vers le bas.
+- L'écran secret ne dit jamais à une taupe qu'elle en est une. La Page blanche ne parle jamais en premier au premier tour.
+- Fin : tous les intrus sortis (agents gagnants), ou un seul agent restant (intrus gagnants). La Page blanche éliminée gagne si elle devine le mot.
+- Égalité : un second tour entre les personnes à égalité ; nouvelle égalité, personne ne sort.
+- Points : agents 2 ; taupe survivante 5 ; Page blanche 5 si elle survit, 6 si elle devine. Ils s'additionnent d'une mission à l'autre.
+- Un test garantit qu'aucun mot de taupe n'est accepté par la tolérance aux fautes à la place du mot des agents.
+
+## Terra Incognito (Espion)
+- 43 lieux de 9 rôles : à 10 joueurs, chaque voyageur a un rôle différent.
+- Une liste de 12, 20 ou 30 destinations possibles, triée par ordre alphabétique, est consultable par tous.
+- Une accusation par personne et par voyage. La personne accusée ne vote pas. Majorité stricte ou unanimité, au choix.
+- L'espion peut se dévoiler à tout moment. Une fausse déclaration fait gagner l'espion, sinon elle servirait à prouver son innocence.
+- Temps écoulé : vote final à main levée, un second tour en cas d'égalité, puis l'espion s'échappe.
+- Points : voyageurs 1, plus 1 pour une accusation juste ; espion 4 (lieu trouvé, innocent condamné ou fausse déclaration) ou 2 (fuite, ou lieu trouvé après avoir été démasqué).

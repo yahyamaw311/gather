@@ -21,7 +21,11 @@ export interface GameApp<S, A, B extends SoundBank> {
 export function useGameApp<S, A, B extends SoundBank>(
   engine: GameEngine<S, A>,
   bank: B,
-  options: { ambienceVolume?: number } = {},
+  options: {
+    ambienceVolume?: number;
+    /** Retour Android propre au jeu (fermer un panneau). Renvoie true si l'appui est géré. */
+    onBack?: () => boolean;
+  } = {},
 ): GameApp<S, A, B> {
   const [menu, goTo] = useState<Menu>('titre');
   const session = useGameSession(engine);
@@ -29,7 +33,9 @@ export function useGameApp<S, A, B extends SoundBank>(
   const { state, clear, suspend } = session;
   const finished = state !== null && engine.isFinished(state);
 
+  const own = options.onBack;
   const onBack = useCallback(() => {
+    if (own?.()) return true;
     if (finished) {
       clear();
       goTo('titre');
@@ -40,7 +46,7 @@ export function useGameApp<S, A, B extends SoundBank>(
       return true;
     }
     return false;
-  }, [clear, finished, menu, state]);
+  }, [clear, finished, menu, own, state]);
 
   const onLeave = useCallback(() => {
     if (finished) clear();
