@@ -54,7 +54,7 @@ export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { 
         </Animated.View>
         <View style={{ flex: 1, justifyContent: 'flex-end' }}><Animated.View style={[{ transformOrigin: 'bottom' }, lean]}><Pierrot size={Math.min(width * 0.52, height * 0.25)} /></Animated.View></View>
         <View style={{ width: '100%', maxWidth: 480, paddingHorizontal: 20, gap: 10, paddingTop: 10 }}>
-          <P center style={{ color: T.cream }}>{S.tagline}</P>
+          <View style={styles.tagline}><P center style={{ color: T.cream }}>{S.tagline}</P></View>
           {canResume ? <Plaque label={S.resume} icon="play" onPress={onResume} testID="resume" /> : null}
           <Plaque label={S.play} quiet={canResume} onPress={onPlay} testID="play" />
           <Plaque quiet label={S.rules} icon="help" onPress={onRules} testID="rules" />
@@ -287,6 +287,7 @@ export function Pelmet({ width }: { width: number }) {
 }
 
 const styles = StyleSheet.create({
+  tagline: { alignSelf: 'center', backgroundColor: 'rgba(28,14,20,0.62)', borderRadius: 4, paddingHorizontal: 14, paddingVertical: 6 },
   corner: { position: 'absolute', left: 12, width: 48, height: 48, borderRadius: 24, backgroundColor: T.cream, borderWidth: 3, borderColor: T.gold, alignItems: 'center', justifyContent: 'center', zIndex: 3 },
   plus: { width: 48, height: 48, borderRadius: 24, borderWidth: 2.5, borderStyle: 'dashed', borderColor: T.gold, backgroundColor: 'rgba(43,17,22,0.7)', alignItems: 'center', justifyContent: 'center' },
   box: { borderTopLeftRadius: 60, borderTopRightRadius: 60, borderWidth: 5, borderColor: T.gold, backgroundColor: '#3B0A14', overflow: 'hidden' },

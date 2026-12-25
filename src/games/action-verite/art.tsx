@@ -31,7 +31,7 @@ export const Rooftop = memo(function Rooftop({ width: w, height: h, p, top = 74 
     <View style={{ ...StyleSheet.absoluteFill, zIndex: -1 }}>
       <Svg width={w} height={h}>
         <Defs>
-          <LinearGradient id="soir" x1="0" x2="0" y1="0" y2="1"><Stop offset="0" stopColor={mix('#D9365E', '#1E0716', p)} /><Stop offset="0.45" stopColor={mix('#FF6A3C', '#4A1230', p)} /><Stop offset="0.75" stopColor={mix(T.gold, '#8E2B4A', p)} /></LinearGradient>
+          <LinearGradient id="soir" x1="0" x2="0" y1="0" y2="1"><Stop offset="0" stopColor={mix('#C62C54', '#1E0716', p)} /><Stop offset="0.45" stopColor={mix('#FF6A3C', '#4A1230', p)} /><Stop offset="0.75" stopColor={mix(T.gold, '#8E2B4A', p)} /></LinearGradient>
           <RadialGradient id="halo" cx="50%" cy="50%" r="50%"><Stop offset="0" stopColor="#FFF0B8" stopOpacity={0.85 - 0.6 * p} /><Stop offset="1" stopColor="#FFC445" stopOpacity="0" /></RadialGradient>
           <LinearGradient id="toit" x1="0" x2="0" y1="0" y2="1"><Stop offset="0" stopColor={mix('#9C3247', '#4B1530', p)} /><Stop offset="1" stopColor={mix('#4A1129', '#220714', p)} /></LinearGradient>
         </Defs>

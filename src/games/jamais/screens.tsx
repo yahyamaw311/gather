@@ -47,7 +47,7 @@ export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { 
         </Animated.View>
         <View style={{ flex: 1, justifyContent: 'center' }}><Bobbing><Toucan size={Math.min(width * 0.6, height * 0.3)} /></Bobbing></View>
         <View style={{ width: '100%', maxWidth: 480, paddingHorizontal: 20, gap: 13 }}>
-          <P center>{S.tagline}</P>
+          <View style={styles.tagline}><P center>{S.tagline}</P></View>
           {canResume ? <Rock label={S.resume} icon="play" onPress={onResume} testID="resume" /> : null}
           <Rock label={S.play} tone={canResume ? 'jungle' : 'mangue'} onPress={onPlay} testID="play" />
           <Rock small tone="sable" label={S.rules} icon="help" onPress={onRules} testID="rules" />
@@ -57,7 +57,7 @@ export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { 
   );
 }
 
-const LOOK: Record<Level, { bg: string; fg: string; edge: string }> = { famille: { bg: T.mango, fg: T.ink, edge: '#C97A0C' }, amis: { bg: '#7FE3C4', fg: T.ink, edge: '#2FA583' }, audacieux: { bg: '#D9265A', fg: '#fff', edge: '#97123A' } };
+const LOOK: Record<Level, { bg: string; fg: string; edge: string }> = { famille: { bg: T.mango, fg: T.ink, edge: '#C97A0C' }, amis: { bg: '#7FE3C4', fg: T.ink, edge: '#2FA583' }, audacieux: { bg: '#C41F4F', fg: '#fff', edge: '#860F33' } };
 
 export function SetupScreen({ setup, custom, onStart, onBack, onManage, onEdit }: { setup: Setup<Options>; custom: CustomCards; onStart: () => void; onBack: () => void; onManage: () => void; onEdit: () => void }) {
   const { options: o, setOption } = setup;
@@ -111,7 +111,7 @@ export function CustomScreen({ custom, onBack }: { custom: CustomCards; onBack: 
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
       <Page title={S.mineTitle} sub={S.mineCount(custom.cards.length)} onQuit={onBack} foot={<Rock label={S.finish} icon="check" onPress={onBack} testID="custom-done" />}>
         <Stone style={{ gap: 11 }}>
-          <H size={22} color="#D9265A">{S.never}</H>
+          <H size={22} color="#C41F4F">{S.never}</H>
           <TextInput value={text} onChangeText={(v) => { setText(v); setError(null); }} onSubmitEditing={submit} submitBehavior="submit" placeholder={S.placeholder} placeholderTextColor="#6B8A7C" maxLength={CUSTOM_LENGTH} accessibilityLabel={S.never} returnKeyType="done" style={styles.input} testID="custom-input" />
           {error ? <P style={{ color: '#B01038' }}>{S.errors[error]}</P> : null}
           <Rock small label={S.add} icon="plus" onPress={submit} disabled={text.trim().length === 0} testID="custom-add" />
@@ -154,7 +154,7 @@ export function EndScreen({ state, onReplay, onSetup, onQuit, onRules }: PlayPro
     <Page title={S.name} onQuit={onQuit} onRules={onRules} foot={<><Rock label={S.replay} icon="replay" onPress={onReplay} testID="replay" /><Rock small tone="sable" label={S.change} onPress={onSetup} testID="change" /></>}>
       <Animated.View entering={ZoomIn.duration(420)} style={{ alignItems: 'center', gap: 6 }}>
         <Toucan size={118} />
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10, marginTop: -16 }}>{best.map((p, i) => <Bobbing key={p.id} by={4} ms={1500 + i * 130}><View style={{ alignItems: 'center' }}><Face player={p} size={size} ring={T.mango} /><P>{p.name}</P></View></Bobbing>)}</View>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10, marginTop: -16 }}>{best.map((p, i) => <Bobbing key={p.id} by={4} ms={1500 + i * 130}><View style={{ alignItems: 'center' }}><Face player={p} size={size} ring={T.mango} /><Txt numberOfLines={1} style={styles.winner}>{p.name}</Txt></View></Bobbing>)}</View>
       </Animated.View>
       <Stone color={T.jungle} edge="#053E2E" style={{ gap: 4 }}>
         <H testID="winner" size={fitFont(title, { width: width - 90, max: 32, min: 20, ratio: 0.6, lines: 2 })} color={T.sand}>{title}</H>
@@ -164,7 +164,7 @@ export function EndScreen({ state, onReplay, onSetup, onQuit, onRules }: PlayPro
         {ranking(state).map(({ id, rank }) => {
           const p = playerOf(state, id);
           return (
-            <View key={id} style={styles.row}><Txt style={{ width: 28, fontFamily: T.title, fontSize: 21, color: '#D9265A' }}>{rank}</Txt><Face player={p} size={42} /><P style={{ flex: 1 }}>{p.name}</P>{lives ? <View style={{ flexDirection: 'row', gap: 2 }}>{Array.from({ length: state.options.lives }, (_, i) => <Coconut key={i} size={20} full={i < state.scores[id]!} />)}</View> : <Txt style={{ fontFamily: T.title, fontSize: 19, color: T.ink }}>{S.points(state.scores[id]!)}</Txt>}</View>
+            <View key={id} style={styles.row}><Txt style={{ width: 28, fontFamily: T.title, fontSize: 21, color: '#C41F4F' }}>{rank}</Txt><Face player={p} size={42} /><P style={{ flex: 1 }}>{p.name}</P>{lives ? <View style={{ flexDirection: 'row', gap: 2 }}>{Array.from({ length: state.options.lives }, (_, i) => <Coconut key={i} size={20} full={i < state.scores[id]!} />)}</View> : <Txt style={{ fontFamily: T.title, fontSize: 19, color: T.ink }}>{S.points(state.scores[id]!)}</Txt>}</View>
           );
         })}
       </Stone>
@@ -184,6 +184,8 @@ export function useEditor() {
 }
 
 const styles = StyleSheet.create({
+  winner: { fontFamily: T.text, fontSize: 18, lineHeight: 23, color: T.ink, backgroundColor: '#FFFAEC', borderRadius: 12, paddingHorizontal: 9, marginTop: -7, overflow: 'hidden' },
+  tagline: { alignSelf: 'center', backgroundColor: 'rgba(255,241,208,0.86)', borderRadius: 22, borderTopLeftRadius: 17, paddingHorizontal: 16, paddingVertical: 7 },
   corner: { position: 'absolute', left: 12, width: 50, height: 50, borderRadius: 27, borderTopRightRadius: 22, backgroundColor: T.sand, alignItems: 'center', justifyContent: 'center', zIndex: 3 },
   plus: { width: 52, height: 52, borderRadius: 27, borderTopRightRadius: 21, borderWidth: 3, borderStyle: 'dashed', borderColor: T.ink, backgroundColor: 'rgba(255,241,208,0.75)', alignItems: 'center', justifyContent: 'center' },
   tick: { position: 'absolute', right: 2, top: -5, width: 28, height: 28, borderRadius: 14, backgroundColor: T.jungle, alignItems: 'center', justifyContent: 'center', zIndex: 2 },

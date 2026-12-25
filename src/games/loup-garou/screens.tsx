@@ -4,6 +4,7 @@ import Animated, { Easing, FadeIn, FadeInDown, FadeInUp, interpolate, useAnimate
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
 
+import { hasImage } from '@/assets/images';
 import { narrate, stopNarration } from '@/core/audio/narrator';
 import { haptic } from '@/core/haptics';
 import { Avatar } from '@/core/players/Avatar';
@@ -44,6 +45,7 @@ export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { 
       <ArtSlot slot="hero.loup-garou" style={StyleSheet.absoluteFill}>
         <Valley light={0} night={4} />
       </ArtSlot>
+      {hasImage('hero.loup-garou') ? <Svg width={width} height={height * 0.24} viewBox="0 0 100 40" preserveAspectRatio="none" style={styles.ground}><Path d="M0 4Q34 0 62 8T100 16V40H0Z" fill="#050817" /></Svg> : null}
       <Animated.View style={[{ position: 'absolute', left: -size * 0.1, bottom: height * 0.2, pointerEvents: 'none' }, wolf]}><HowlingWolf width={size} color="#050817" /></Animated.View>
       <Crest onQuit={onQuit} />
       <View style={[styles.title, { paddingBottom: insets.bottom + 18 }]}>
@@ -80,7 +82,7 @@ export function SetupScreen({ setup, onStart, onBack, onManage }: { setup: Setup
   return (
     <Page
       align="flex-start"
-      scene={<Valley light={0} night={3} dim={0.45} />}
+      scene={<Valley light={0} night={3} dim={0.45} calm />}
       crest={<Crest title={S.setupTitle} sub={setup.missing ? S.needMore(setup.missing) : setup.tooMany ? S.tooMany(setup.tooMany) : S.setupCount(count)} onQuit={onBack} />}
       foot={<Ribbon label={S.start} icon="play" onPress={onStart} disabled={!setup.valid} testID="start" />}
     >
@@ -100,13 +102,7 @@ export function SetupScreen({ setup, onStart, onBack, onManage }: { setup: Setup
         <Scales width={96} tilt={lean === 'loups' ? -13 : lean === 'village' ? 13 : 0} />
       </View>
       <View style={styles.cards}>
-        <View style={{ width: card, gap: 5 }}>
-          <CardWithCount role="loup" width={card} count={c.loups} />
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-            <Step icon="minus" label={S.less} disabled={c.loups <= 1} onPress={() => change({ ...c, loups: c.loups - 1 })} />
-            <Step icon="plus" label={S.more} disabled={c.loups >= maxWolves(n) || free < 1} onPress={() => change({ ...c, loups: c.loups + 1 })} />
-          </View>
-        </View>
+        <CardWithCount role="loup" width={card} count={c.loups} />
         {SPECIALS.map((r) => {
           const on = c.specials.includes(r);
           return (
@@ -117,6 +113,12 @@ export function SetupScreen({ setup, onStart, onBack, onManage }: { setup: Setup
           );
         })}
         <CardWithCount role="villageois" width={card} count={free} />
+      </View>
+      <View style={styles.wolves}>
+        <Tale style={{ flex: 1, textAlign: 'left' }}>{S.wolves}</Tale>
+        <Step icon="minus" label={S.less} disabled={c.loups <= 1} onPress={() => change({ ...c, loups: c.loups - 1 })} />
+        <Txt style={styles.wolfCount}>{c.loups}</Txt>
+        <Step icon="plus" label={S.more} disabled={c.loups >= maxWolves(n) || free < 1} onPress={() => change({ ...c, loups: c.loups + 1 })} />
       </View>
       <Tale style={{ fontSize: 17, lineHeight: 21, textAlign: 'left' }}>{free > 0 ? S.villagersLeft(free) : S.noRoom}</Tale>
       {custom ? <Ribbon small tone="nuit" icon="replay" label={S.custom} onPress={() => setOption('composition', null)} /> : <Txt style={styles.proposed}>{S.proposed}</Txt>}
@@ -164,7 +166,7 @@ export function DealScreen({ state, dispatch, sounds, onQuit, onRules }: PlayPro
   const pack = state.players.filter((p) => p.id !== id && isWolf(state, p.id)).map((p) => p.name);
   return (
     <Page
-      scene={<Valley light={0} night={2} dim={0.25} />}
+      scene={<Valley light={0} night={2} dim={0.25} calm />}
       crest={<Crest title={S.pass} sub={`${state.turn + 1} / ${state.players.length}`} onQuit={onQuit} onRules={onRules} />}
       foot={<Ribbon label={state.turn + 1 < state.players.length ? S.seen : S.allSeen} icon="check" disabled={!seen} onPress={() => dispatch({ t: 'vu' })} testID="next" />}
     >
@@ -218,7 +220,7 @@ export function LettersScreen({ state, dispatch, sounds, onQuit, onRules, resume
   }, []);
   return (
     <Page
-      scene={<Valley light={0} night={2} dim={0.3} />}
+      scene={<Valley light={0} night={2} dim={0.3} calm />}
       crest={<Crest title={S.letterTitle} sub={`${state.turn + 1} / ${state.players.length}`} onQuit={onQuit} onRules={onRules} />}
       foot={<Ribbon label={state.turn + 1 < state.players.length ? S.letterSeen : S.letterLast} icon="check" disabled={!seen} onPress={() => dispatch({ t: 'vu' })} testID="next" />}
     >
@@ -364,7 +366,7 @@ export function HunterScreen({ state, dispatch, sounds, onQuit, onRules }: PlayP
   const [id, setId] = useState<string | null>(null);
   return (
     <Page
-      scene={<Valley light={1} dim={0.35} />}
+      scene={<Valley light={1} dim={0.46} />}
       crest={<Crest title={S.hunterTitle} onQuit={onQuit} onRules={onRules} />}
       foot={<Ribbon tone="sang" label={id ? S.hunterGo(nameOf(state, id)) : S.hunterPick} disabled={!id} onPress={() => { if (!id) return; sounds.play('death'); haptic('heavy'); dispatch({ t: 'tir', target: id }); }} testID="hunter-ok" />}
     >
@@ -397,7 +399,7 @@ export function DebateScreen({ state, dispatch, sounds, onQuit, onRules, resumed
     <View style={styles.fill}>
       <Page
         align="flex-start"
-        scene={<><Valley light={1} sun={sun} /><SunPath width={width} height={height} /><Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: T.blood, pointerEvents: 'none' }, red]} /></>}
+        scene={<><Valley light={1} sun={sun} dim={0.24} /><SunPath width={width} height={height} /><Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: T.blood, pointerEvents: 'none' }, red]} /></>}
         crest={<Crest title={S.day(state.day)} sub={paused ? S.paused : S.debateHelp} onQuit={onQuit} onRules={onRules} />}
         foot={
           <>
@@ -541,7 +543,7 @@ export function EndScreen({ state, onReplay, onSetup, onQuit, onRules }: PlayPro
   return (
     <Page
       align="flex-start"
-      scene={<><Valley light={day ? 1 : 0} night={4} dim={0.18} />{winner === 'loups' ? <View style={{ position: 'absolute', right: -20, top: height * 0.1, opacity: 0.95 }}><HowlingWolf width={width * 0.62} color="#050817" /></View> : null}</>}
+      scene={<><Valley light={day ? 1 : 0} night={4} dim={0.42} />{winner === 'loups' ? <View style={{ position: 'absolute', right: -20, top: height * 0.1, opacity: 0.95 }}><HowlingWolf width={width * 0.62} color="#050817" /></View> : null}</>}
       crest={<Crest title={S.name} onQuit={onQuit} onRules={onRules} />}
       foot={
         <>
@@ -583,6 +585,7 @@ function Emblem({ winner }: { winner: NonNullable<State['winner']> }) {
 }
 
 const styles = StyleSheet.create({
+  ground: { position: 'absolute', left: 0, bottom: 0, pointerEvents: 'none' },
   fill: { flex: 1, backgroundColor: T.night },
   title: { flex: 1, alignItems: 'center', paddingHorizontal: 20 },
   logo: { fontFamily: T.title, color: T.moon, textShadowColor: '#0A0F24', textShadowRadius: 16, textShadowOffset: { width: 0, height: 4 } },
@@ -595,7 +598,9 @@ const styles = StyleSheet.create({
   cards: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' },
   mark: { position: 'absolute', top: -5, right: -5, minWidth: 27, height: 27, borderRadius: 14, borderWidth: 2, borderColor: T.night, alignItems: 'center', justifyContent: 'center' },
   count: { fontFamily: T.heavy, fontSize: 16, lineHeight: 20, color: T.ink },
-  step: { width: 40, height: 40, borderRadius: 20, borderWidth: 2, borderColor: T.gold, backgroundColor: '#1A2450', alignItems: 'center', justifyContent: 'center' },
+  wolves: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  wolfCount: { fontFamily: T.title, fontSize: 30, lineHeight: 36, color: T.moon, minWidth: 24, textAlign: 'center' },
+  step: { width: 50, height: 50, borderRadius: 25, borderWidth: 2, borderColor: T.gold, backgroundColor: '#1A2450', alignItems: 'center', justifyContent: 'center' },
   voice: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8 },
   bigName: { fontFamily: T.title, color: T.moon, textShadowColor: T.deep, textShadowRadius: 10, textShadowOffset: { width: 0, height: 2 } },
   letter: { position: 'absolute', left: '7%', right: '7%', top: 0, backgroundColor: '#FFF6E2', borderWidth: 2, borderColor: '#B08A4A', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14, gap: 3 },

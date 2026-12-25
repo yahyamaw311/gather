@@ -15,7 +15,8 @@ interface ArtSlotProps {
 
 export function ArtSlot({ slot, children, style, fit = 'cover', onFail }: ArtSlotProps) {
   const [failed, setFailed] = useState(false);
-  const source = IMAGES[slot];
+  // Un jeu ajouté sans emplacement déclaré garde son illustration.
+  const source = IMAGES[slot] ?? null;
   return (
     <View style={style}>
       {source !== null && !failed ? (

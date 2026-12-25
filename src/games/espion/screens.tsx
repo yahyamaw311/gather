@@ -51,7 +51,7 @@ export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { 
           <Txt maxFontSizeMultiplier={1} style={[styles.logo, { fontSize: f * 1.32, lineHeight: f * 1.4, letterSpacing: f * 0.3 }]}>TERRA</Txt>
           <View style={styles.logoLine}><Txt maxFontSizeMultiplier={1} style={[styles.logo, { fontSize: f, lineHeight: f * 1.15, color: '#FFFFFF', letterSpacing: f * 0.08 }]}>INCOGNITO</Txt></View>
         </View>
-        <P center style={{ marginTop: 10, maxWidth: 330 }}>{S.tagline}</P>
+        <View style={styles.tagline}><P center>{S.tagline}</P></View>
         <View style={{ flex: 1 }} />
         <View style={{ alignSelf: 'stretch', gap: 9, maxWidth: 460, width: '100%', marginHorizontal: 'auto' }}>
           {canResume ? <Pass label={S.resume} icon="play" onPress={onResume} testID="resume" /> : null}
@@ -329,7 +329,7 @@ export function ReportScreen({ state, dispatch, onNext, onQuit, onRules }: PlayP
           const spy = r.id === state.spy;
           return (
             <View key={r.id} style={styles.row}>
-              <View style={{ flex: 1 }}><Txt numberOfLines={1} style={styles.rowName}>{nameOf(state, r.id)}</Txt><Txt numberOfLines={1} style={[styles.rowRole, spy && { color: T.coralDark }]}>{spy ? S.isSpy : state.roles[r.id]}</Txt></View>
+              <View style={{ flex: 1 }}><Txt numberOfLines={1} style={styles.rowName}>{nameOf(state, r.id)}</Txt><Txt numberOfLines={2} style={[styles.rowRole, spy && { color: T.coralDark }]}>{spy ? S.isSpy : state.roles[r.id]}</Txt></View>
               {state.gains[r.id] ? <Txt style={styles.gain}>{`+${state.gains[r.id]}`}</Txt> : null}
               <Txt style={styles.score}>{r.score}</Txt>
             </View>
@@ -356,6 +356,7 @@ export function EndScreen({ state, onReplay, onSetup, onQuit, onRules }: PlayPro
 }
 
 const styles = StyleSheet.create({
+  tagline: { marginTop: 10, maxWidth: 340, backgroundColor: 'rgba(255,250,236,0.86)', borderRadius: 6, paddingHorizontal: 14, paddingVertical: 6 },
   fill: { flex: 1, backgroundColor: T.sea },
   corner: { position: 'absolute', left: 12, width: 50, height: 50, borderRadius: 25, alignItems: 'center', justifyContent: 'center', backgroundColor: T.paper, borderWidth: 3, borderColor: T.navy, zIndex: 3 },
   title: { flex: 1, alignItems: 'center', paddingHorizontal: 16 },

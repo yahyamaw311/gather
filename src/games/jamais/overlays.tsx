@@ -12,7 +12,7 @@ import { H, P, Page, Rock, Stone } from './ui';
 const spot = (key: string, color: string, edge: string, child: ReactNode) => <View key={key} style={{ width: 70, height: 66, alignItems: 'center', justifyContent: 'center' }}><Pebble width={70} height={62} color={color} edge={edge} /><View>{child}</View></View>;
 const ART: ReactNode[] = [
   <Toucan key="a" size={70} />,
-  spot('b', '#D9265A', '#97123A', <Icon name="check" size={36} color="#fff" weight={5} />),
+  spot('b', '#C41F4F', '#860F33', <Icon name="check" size={36} color="#fff" weight={5} />),
   spot('c', T.mango, '#C97A0C', <Svg width={52} height={34} viewBox="0 0 52 34"><Path d="M4 17H48M13 7L3 17L13 27M39 7L49 17L39 27" stroke={T.ink} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" /></Svg>),
   <View key="d" style={{ width: 70, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}><Coconut size={34} /><Coconut size={34} /><Coconut size={34} full={false} /></View>,
 ];
@@ -24,7 +24,7 @@ export function Rules({ onClose }: { onClose: () => void }) {
         <Animated.View key={r.title} entering={FadeInDown.delay(i * 80).duration(240)}>
           <Stone style={{ flexDirection: 'row', alignItems: 'center', gap: 13, paddingHorizontal: 16, paddingVertical: 12 }}>
             {ART[i]}
-            <View style={{ flex: 1 }}><H size={21} color="#D9265A" style={{ textAlign: 'left' }}>{r.title}</H><P style={{ fontSize: 16.5, lineHeight: 21 }}>{r.text}</P></View>
+            <View style={{ flex: 1 }}><H size={21} color="#C41F4F" style={{ textAlign: 'left' }}>{r.title}</H><P style={{ fontSize: 16.5, lineHeight: 21 }}>{r.text}</P></View>
           </Stone>
         </Animated.View>
       ))}

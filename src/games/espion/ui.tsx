@@ -45,7 +45,7 @@ export function Page({ title, sub, children, foot, onQuit, onRules, center }: { 
         <Tap onPress={onQuit} label={common.back} style={styles.round} testID="quit"><Icon name="back" size={24} color={T.navy} /></Tap>
         <View style={styles.banner}>
           <Txt accessibilityRole="header" numberOfLines={1} style={[styles.title, { fontSize: fitFont(title.replace(/ /g, '_'), { width: Math.min(width, 580) - 164, max: 23, min: 11, ratio: 0.76 }) }]}>{title.toUpperCase()}</Txt>
-          {sub ? <Txt numberOfLines={1} style={styles.sub}>{sub}</Txt> : null}
+          {sub ? <Txt numberOfLines={1} style={[styles.sub, { fontSize: fitFont(sub.replace(/ /g, '_'), { width: Math.min(width, 580) - 158, max: 13, min: 11, ratio: 0.63 }) }]}>{sub}</Txt> : null}
         </View>
         {onRules ? <Tap onPress={onRules} label={S.rules} style={styles.round} testID="rules"><Icon name="help" size={24} color={T.navy} /></Tap> : <View style={{ width: 50 }} />}
       </View>

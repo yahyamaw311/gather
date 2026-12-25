@@ -1,5 +1,5 @@
 // Outils de pilotage : ouvre la version web de Gather dans Edge ou Chrome installé, sans téléchargement.
-import { existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 
 export const URL = process.env.GATHER_URL ?? 'http://localhost:8099';
@@ -44,6 +44,24 @@ const dir = process.env.SHOTS ?? 'e2e/captures';
 export async function shot(page, name) {
   mkdirSync(dir, { recursive: true });
   await page.screenshot({ path: `${dir}/${name}.png` });
+  if (process.env.AUDIT) writeFileSync(`${dir}/${name}.json`, JSON.stringify(await page.evaluate(inspect)));
+}
+
+/** Relevé d'accessibilité de l'écran : cibles tactiles, noms, textes coupés, couleurs. Lu par e2e/audit.py. */
+function inspect() {
+  const W = innerWidth; const H = innerHeight;
+  const seen = (e) => { const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2 || r.right < 0 || r.left > W || r.bottom < 0 || r.top > H) return null; let a = 1; for (let n = e; n && n !== document.body; n = n.parentElement) { const c = getComputedStyle(n); a *= Number(c.opacity); if (c.visibility === 'hidden' || c.display === 'none') return null; } return a < 0.05 ? null : { r, a }; };
+  const top = (r, e) => { const x = Math.min(W - 2, Math.max(1, r.left + r.width / 2)); const y = Math.min(H - 2, Math.max(1, r.top + r.height / 2)); const n = document.elementFromPoint(x, y); return n !== null && (n === e || e.contains(n) || (n.contains(e) && n.getBoundingClientRect().height < H * 0.95)); };
+  const taps = [...document.querySelectorAll('[role=button],[role=radio],[role=checkbox],[role=switch],[role=link],input,button')].flatMap((e) => { const s = seen(e); return s ? [{ w: e.offsetWidth, h: e.offsetHeight, name: (e.getAttribute('aria-label') || e.innerText || e.getAttribute('placeholder') || '').trim().slice(0, 50) }] : []; });
+  const texts = [];
+  for (const e of document.querySelectorAll('div[dir],span,h1,h2,input')) {
+    const own = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()); if (!own) continue;
+    const s = seen(e); if (!s || !top(s.r, e)) continue;
+    const c = getComputedStyle(e);
+    const cut = (c.overflowX === 'hidden' && e.scrollWidth > e.clientWidth + 1) || (c.webkitLineClamp !== 'none' && e.scrollHeight > e.clientHeight + 4);
+    texts.push({ t: e.innerText.slice(0, 60), x: s.r.left, y: s.r.top, w: s.r.width, h: s.r.height, a: s.a, color: c.color, size: parseFloat(c.fontSize), cut, shadow: c.textShadow !== 'none' });
+  }
+  return { taps, texts };
 }
 
 export const tid = (page, id) => page.getByTestId(id);

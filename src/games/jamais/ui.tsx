@@ -16,7 +16,7 @@ import { T } from './theme';
 type Tone = 'mangue' | 'hibiscus' | 'jungle' | 'sable';
 const TONES: Record<Tone, { bg: string; fg: string; edge: string }> = {
   mangue: { bg: T.mango, fg: T.ink, edge: '#C97A0C' },
-  hibiscus: { bg: '#D9265A', fg: '#fff', edge: '#97123A' },
+  hibiscus: { bg: '#C41F4F', fg: '#fff', edge: '#860F33' },
   jungle: { bg: T.jungle, fg: '#fff', edge: '#053E2E' },
   sable: { bg: T.sand, fg: T.ink, edge: '#D6AE68' },
 };

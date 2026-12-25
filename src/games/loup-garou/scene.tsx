@@ -209,10 +209,12 @@ function Land({ light, drift, mist, children }: { light: Light; drift: SharedVal
  * La vallée de Valbrume. `light` : 0 nuit, 1 jour. Une valeur partagée anime l'aube ou le crépuscule ;
  * un nombre fixe ne monte que les couches utiles.
  */
-export function Valley({ light, night = 1, sun, still = false, dim = 0, lift = 0 }: {
+export function Valley({ light, night = 1, sun, still = false, dim = 0, lift = 0, calm = false }: {
   light: SharedValue<number> | 0 | 1; night?: number;
   /** Course du soleil : 0 au lever, 1 au coucher. */
   sun?: SharedValue<number>; still?: boolean; dim?: number; lift?: number;
+  /** Lune estompée, quand un nom ou une carte se pose devant elle. */
+  calm?: boolean;
 }) {
   const { width, height } = useWindowDimensions();
   const drift = useLoop(17000, { rest: 0.5, active: !still });
@@ -225,7 +227,7 @@ export function Valley({ light, night = 1, sun, still = false, dim = 0, lift = 0
   const day = useAnimatedStyle(() => ({ opacity: both ? level.value : 1 }));
   const size = Math.min(width * 0.52, height * 0.3);
   const moon = useAnimatedStyle(() => ({
-    opacity: both ? 1 - level.value : 1,
+    opacity: (both ? 1 - level.value : 1) * (calm ? 0.3 : 1),
     transform: [{ translateY: both ? level.value * height * 0.35 : 0 }],
   }));
   const star = useAnimatedStyle(() => {

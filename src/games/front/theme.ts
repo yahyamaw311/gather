@@ -12,7 +12,7 @@ export const T = {
   pink: '#FF2E93',
   lime: '#D9FF3F',
   bulb: '#FFE9A8',
-  found: '#0B8F4D',
+  found: '#0A8245',
   passed: '#C2410C',
   title: 'Bungee_400Regular',
   text: 'Lexend_500Medium',

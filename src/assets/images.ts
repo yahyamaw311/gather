@@ -34,4 +34,4 @@ export const IMAGES: Record<ImageSlot, ImageSource | number | null> = {
 };
 
 /** Vrai si une image est fournie : l'illustration de secours n'est alors pas dessinée dessous. */
-export const hasImage = (slot: ImageSlot): boolean => IMAGES[slot] !== null;
+export const hasImage = (slot: ImageSlot): boolean => (IMAGES[slot] ?? null) !== null;

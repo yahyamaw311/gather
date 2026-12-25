@@ -46,7 +46,7 @@ export function NeonButton({ label, onPress, icon, disabled, tone = 'neon', styl
     <Tap onPress={onPress} disabled={disabled} label={label} sound={sound} style={[hot && styles.glow, disabled && { opacity: 0.45 }, style]} testID={testID}>
       <CutPlate fill={hot ? T.neon : '#1D070D'} stroke={hot ? '#FFB3BA' : T.bloodSoft} style={styles.button}>
         {icon ? <Icon name={icon} size={24} color={hot ? T.black : T.white} weight={2.8} /> : null}
-        <Txt style={[styles.buttonText, small && { fontSize: 20, letterSpacing: 0.4 }, { color: hot ? T.black : T.white }]} numberOfLines={1} adjustsFontSizeToFit>{label.toUpperCase()}</Txt>
+        <Txt style={[styles.buttonText, small && { fontSize: label.length > 26 ? 16.5 : 20, letterSpacing: label.length > 26 ? 0 : 0.4 }, { color: hot ? T.black : T.white }]} numberOfLines={1} adjustsFontSizeToFit>{label.toUpperCase()}</Txt>
       </CutPlate>
     </Tap>
   );

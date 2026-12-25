@@ -40,7 +40,7 @@ function Person({ player, on, amount, lives, size, onPress }: { player: Player; 
       <Face player={player} size={size} ring={on ? T.hibiscus : T.sand} />
       <View style={styles.amount}>{lives ? <Coconut size={17} /> : null}<Txt style={{ fontFamily: T.title, fontSize: 14, lineHeight: 18, color: T.ink }}>{amount}</Txt></View>
       {on ? <View style={styles.check}><Icon name="check" size={16} color="#fff" weight={5} /></View> : null}
-      <Txt numberOfLines={1} style={[styles.name, { fontSize: fitFont(player.name, { width: size - 2, max: 14, min: 11, ratio: 0.58 }) }, on && { backgroundColor: '#D9265A', color: '#fff' }]}>{player.name}</Txt>
+      <Txt numberOfLines={1} style={[styles.name, { fontSize: fitFont(player.name, { width: size - 2, max: 14, min: 11, ratio: 0.58 }) }, on && { backgroundColor: '#C41F4F', color: '#fff' }]}>{player.name}</Txt>
     </Tap>
   );
 }
@@ -118,14 +118,14 @@ function Round({ state, onNext, onSkip, sounds, dispatch }: PlayProps & { onNext
               <Animated.View entering={ZoomIn.duration(200)} style={{ flex: 1 }}>
                 <Pebble width={cardW} height={cardH} color="#FFFAEC" edge="#D6AE68" />
                 <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: cardW * 0.09, gap: 7 }}>
-                  <Txt style={{ fontFamily: T.title, fontSize: tight ? 23 : 29, lineHeight: tight ? 29 : 36, color: '#D9265A' }}>{S.never}</Txt>
+                  <Txt style={{ fontFamily: T.title, fontSize: tight ? 23 : 29, lineHeight: tight ? 29 : 36, color: '#C41F4F' }}>{S.never}</Txt>
                   <Txt testID="card-text" style={{ fontFamily: T.text, fontSize: size, lineHeight: size * 1.2, color: T.ink, textAlign: 'center' }}>{text}</Txt>
                   {state.card.id.startsWith('perso-') ? <Txt style={{ fontFamily: T.text, fontSize: 14, color: T.jungle }}>{S.group}</Txt> : null}
                   {tight ? null : <Story sounds={sounds} />}
                 </View>
                 {tight ? <View style={{ position: 'absolute', right: 16, bottom: -12 }}><Story sounds={sounds} /></View> : null}
                 <Animated.View style={[styles.stamp, { left: 16, backgroundColor: T.jungle, transform: [{ rotate: '-12deg' }] }, yes]}><Txt style={styles.stampText}>{S.stampNext}</Txt></Animated.View>
-                <Animated.View style={[styles.stamp, { right: 16, backgroundColor: '#D9265A', transform: [{ rotate: '12deg' }] }, no]}><Txt style={styles.stampText}>{S.stampSkip}</Txt></Animated.View>
+                <Animated.View style={[styles.stamp, { right: 16, backgroundColor: '#C41F4F', transform: [{ rotate: '12deg' }] }, no]}><Txt style={styles.stampText}>{S.stampSkip}</Txt></Animated.View>
               </Animated.View>
             </Animated.View>
           </GestureDetector>
@@ -163,7 +163,7 @@ export function PlayScreen(props: PlayProps & { draw: (s: State) => Drawn }) {
 const styles = StyleSheet.create({
   story: { flexDirection: 'row', alignItems: 'center', gap: 7, minHeight: 48, paddingHorizontal: 16, borderRadius: 26, borderTopLeftRadius: 20, backgroundColor: '#CFF3E6', marginTop: 3 },
   amount: { position: 'absolute', left: 0, top: -5, minWidth: 27, height: 23, paddingHorizontal: 4, borderRadius: 12, backgroundColor: '#FFFAEC', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 2 },
-  check: { position: 'absolute', right: 1, top: -4, width: 25, height: 25, borderRadius: 13, backgroundColor: '#D9265A', alignItems: 'center', justifyContent: 'center' },
+  check: { position: 'absolute', right: 1, top: -4, width: 25, height: 25, borderRadius: 13, backgroundColor: '#C41F4F', alignItems: 'center', justifyContent: 'center' },
   name: { fontFamily: T.text, fontSize: 14, lineHeight: 18, color: T.ink, backgroundColor: 'rgba(255,250,236,0.92)', borderRadius: 9, paddingHorizontal: 6, marginTop: -5, maxWidth: '100%', overflow: 'hidden' },
   stamp: { position: 'absolute', top: 20, borderRadius: 20, borderTopLeftRadius: 26, paddingHorizontal: 15, paddingVertical: 7 },
   stampText: { fontFamily: T.title, fontSize: 21, lineHeight: 27, color: '#fff' },

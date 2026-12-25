@@ -23,6 +23,7 @@ export const S = defineStrings({
     villagersLeft: (n: number) => `${n} ${plural(n, 'villageois complète', 'villageois complètent')} la table`,
     noRoom: 'Trop de cartes pour ce groupe',
     more: 'Un loup de plus',
+    wolves: 'Nombre de loups-garous',
     less: 'Un loup de moins',
     debate: 'Débat',
     vote: 'Vote',

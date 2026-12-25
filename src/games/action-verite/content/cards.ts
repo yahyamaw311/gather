@@ -195,7 +195,7 @@ Qui te fait le plus rire ici ?
 Quel est ton livre ou ton film préféré, et pourquoi ?
 Quelle règle de la maison voudrais-tu changer ?
 Quel est le meilleur cadeau que tu as reçu ?
-Quel est le cadeau le plus étrange que tu as reçu ?
+Quel cadeau bizarre as-tu déjà fait semblant d’aimer ?
 Que ferais-tu en premier avec un million ?
 Quelle qualité admires-tu chez {autre} ?
 Quel est ton moment préféré de la journée ?
@@ -323,7 +323,7 @@ Quel compliment de {autre} aimerais-tu entendre ?
 As-tu déjà brisé une promesse importante ? Laquelle ?
 De quoi as-tu le plus peur dans une relation ?
 Quel comportement as-tu eu et ne referais-tu jamais ?
-Quelle est la chose la plus égoïste que tu as faite ?
+Quand as-tu pensé seulement à toi, sans en être fier après coup ?
 À qui dois-tu encore des excuses ?
 As-tu déjà vérifié le profil d’une ancienne relation ? Quand, la dernière fois ?
 Quelle personne t’a le plus changé ?
@@ -339,7 +339,7 @@ Quelle critique t’a fait le plus de mal ?
 Quel rêve n’oses-tu dire à personne ?
 As-tu déjà aimé deux personnes en même temps ?
 Quelle est la limite que tu ne franchiras jamais ?
-Quel est le dernier mensonge que tu as dit à une personne de ce groupe ?
+Qu’as-tu déjà caché à une personne de ce groupe ?
 Quelle question espères-tu qu’on ne te pose pas ce soir ?
 As-tu déjà gardé un objet d’une ancienne relation ? Lequel ?
 Qu’est-ce que tu ne supportes pas chez toi ?

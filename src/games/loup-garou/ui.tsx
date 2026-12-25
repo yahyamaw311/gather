@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
+import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
 import { Avatar } from '@/core/players/Avatar';
 import type { Player } from '@/core/players/types';
@@ -83,6 +83,7 @@ export function Crest({ title, sub, onQuit, onRules }: { title?: string; sub?: s
   const insets = useSafeAreaInsets();
   return (
     <View style={[styles.crest, { paddingTop: insets.top + 8 }]}>
+      {title ? <Svg width="100%" height={insets.top + 104} style={styles.shade}><Defs><LinearGradient id="vb-tete" x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor="#0A0F24" stopOpacity={0.72} /><Stop offset="0.6" stopColor="#0A0F24" stopOpacity={0.45} /><Stop offset="1" stopColor="#0A0F24" stopOpacity={0} /></LinearGradient></Defs><Rect width="100%" height="100%" fill="url(#vb-tete)" /></Svg> : null}
       <Tap onPress={onQuit} label={common.back} style={styles.medal} testID="quit"><Icon name="back" size={24} color={T.moon} /></Tap>
       <View style={{ flex: 1, alignItems: 'center' }}>
         {title ? <Txt numberOfLines={1} style={styles.crestTitle}>{title}</Txt> : null}
@@ -158,6 +159,7 @@ const styles = StyleSheet.create({
   arch: { paddingTop: 44, paddingHorizontal: 22, paddingBottom: 22, alignItems: 'center', gap: 10 },
   title: { fontFamily: T.title, fontSize: 40, lineHeight: 44, color: T.moon, textAlign: 'center', textShadowColor: 'rgba(6,9,24,0.9)', textShadowRadius: 10, textShadowOffset: { width: 0, height: 2 } },
   tale: { fontFamily: T.body, fontSize: 19, lineHeight: 25, color: '#EBE3CE', textAlign: 'center' },
+  shade: { position: 'absolute', left: 0, right: 0, top: 0, zIndex: -1, pointerEvents: 'none' },
   crest: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingBottom: 4 },
   medal: { width: 50, height: 50, borderRadius: 25, borderWidth: 2, borderColor: T.gold, backgroundColor: 'rgba(10,15,36,0.8)', alignItems: 'center', justifyContent: 'center' },
   crestTitle: { fontFamily: T.title, fontSize: 30, lineHeight: 34, color: T.moon, textShadowColor: 'rgba(6,9,24,0.95)', textShadowRadius: 8, textShadowOffset: { width: 0, height: 1 } },

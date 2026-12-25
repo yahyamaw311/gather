@@ -16,7 +16,7 @@ export const T = {
   coralDark: '#B8401F',
   forest: '#2F7A6A',
   gold: '#D7A33E',
-  soft: '#4C6278',
+  soft: '#44586D',
   title: 'JosefinSans_700Bold',
   text: 'JosefinSans_600SemiBold',
   mono: 'B612Mono_400Regular',

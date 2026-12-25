@@ -456,7 +456,7 @@ export function IdentityScreen({ state, dispatch, onQuit, onRules }: PlayProps) 
       </View>
       <Animated.View style={[{ alignItems: 'center' }, text]}>
         <Body center style={{ fontSize: 21 }}>{S.was(player.name)}</Body>
-        <Txt style={[styles.verdict, { color: guilty ? T.neon : T.white }]} testID="identity" adjustsFontSizeToFit numberOfLines={1}>{(guilty ? S.guilty : S.innocent).toUpperCase()}</Txt>
+        <Txt style={[styles.verdict, { color: guilty ? T.neon : T.white, fontSize: fitFont(guilty ? S.guilty : S.innocent, { width: width - 44, max: 64, min: 34, ratio: 0.52 }) }]} testID="identity" numberOfLines={1}>{(guilty ? S.guilty : S.innocent).toUpperCase()}</Txt>
       </Animated.View>
     </Page>
   );
