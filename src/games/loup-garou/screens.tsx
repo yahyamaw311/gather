@@ -43,8 +43,8 @@ export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { 
     <View style={styles.fill}>
       <ArtSlot slot="hero.loup-garou" style={StyleSheet.absoluteFill}>
         <Valley light={0} night={4} />
-        <Animated.View style={[{ position: 'absolute', left: -size * 0.1, bottom: height * 0.2, pointerEvents: 'none' }, wolf]}><HowlingWolf width={size} color="#050817" /></Animated.View>
       </ArtSlot>
+      <Animated.View style={[{ position: 'absolute', left: -size * 0.1, bottom: height * 0.2, pointerEvents: 'none' }, wolf]}><HowlingWolf width={size} color="#050817" /></Animated.View>
       <Crest onQuit={onQuit} />
       <View style={[styles.title, { paddingBottom: insets.bottom + 18 }]}>
         <Txt accessibilityRole="header" style={[styles.logo, { fontSize: Math.min(108, width * 0.23), lineHeight: Math.min(108, width * 0.23) * 1.1 }]}>{S.name}</Txt>
@@ -559,8 +559,8 @@ export function EndScreen({ state, onReplay, onSetup, onQuit, onRules }: PlayPro
         <Txt style={styles.section}>{S.everyone}</Txt>
         <View style={styles.cards}>
           {order.map((p, i) => (
-            <Animated.View key={p.id} entering={FadeIn.delay(200 + i * 60)} style={{ width: card, alignItems: 'center', opacity: wins(state, p.id) || winner === 'personne' ? 1 : 0.62 }}>
-              <RoleCard role={state.roles[p.id]!} width={card} />
+            <Animated.View key={p.id} entering={FadeIn.delay(200 + i * 60)} style={{ width: card, alignItems: 'center' }}>
+              <View style={{ opacity: wins(state, p.id) || winner === 'personne' ? 1 : 0.62 }}><RoleCard role={state.roles[p.id]!} width={card} /></View>
               <View style={{ marginTop: -16 }}><Token player={p} size={34} gone={state.dead.includes(p.id)} on={wins(state, p.id)} /></View>
               {state.lovers?.includes(p.id) ? <View style={{ position: 'absolute', top: 3, right: 1 }}><Heart size={22} full /></View> : null}
             </Animated.View>

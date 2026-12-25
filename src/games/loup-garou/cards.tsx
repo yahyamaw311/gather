@@ -1,7 +1,8 @@
-import { memo } from 'react';
+import { memo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, ClipPath, Defs, Ellipse, G, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
+import { hasImage } from '@/assets/images';
 import { ArtSlot } from '@/core/ui/ArtSlot';
 import { fitFont, Txt } from '@/core/ui/Txt';
 import { ROLES } from './content/roles';
@@ -130,19 +131,30 @@ const FIGURES: Record<RoleId, React.ReactNode> = {
   ),
 };
 
-export const RoleArt = memo(function RoleArt({ role, width }: { role: RoleId; width: number }) {
+/** Contour de la carte ; la fenêtre est un vrai trou, posé par-dessus l'image ou le personnage. */
+const FRAME = `M17 2H183Q198 2 198 17V283Q198 298 183 298H17Q2 298 2 283V17Q2 2 17 2Z${WINDOW}`;
+
+/** `figure` faux : une image fournie est placée entre le fond et le cadre. */
+const RoleBack = memo(function RoleBack({ role, width, figure }: { role: RoleId; width: number; figure: boolean }) {
   const [top, bottom] = TINT[role];
   return (
-    <Svg width={width} height={width * 1.5} viewBox="0 0 200 300">
+    <Svg width={width} height={width * 1.5} viewBox="0 0 200 300" style={StyleSheet.absoluteFill}>
       <Defs>
         <LinearGradient id={`vb-carte-${role}`} x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor={top} /><Stop offset="1" stopColor={bottom} /></LinearGradient>
         <ClipPath id={`vb-ogive-${role}`}><Path d={WINDOW} /></ClipPath>
       </Defs>
-      <Rect x={2} y={2} width={196} height={296} rx={15} fill={T.parchment} stroke={T.ink} strokeWidth={4} />
+      <Path d={WINDOW} fill={`url(#vb-carte-${role})`} />
+      {figure ? <G clipPath={`url(#vb-ogive-${role})`}>{FIGURES[role]}</G> : null}
+    </Svg>
+  );
+});
+
+const RoleFrame = memo(function RoleFrame({ width }: { width: number }) {
+  return (
+    <Svg width={width} height={width * 1.5} viewBox="0 0 200 300" style={StyleSheet.absoluteFill}>
+      <Path d={FRAME} fillRule="evenodd" fill={T.parchment} stroke={T.ink} strokeWidth={4} />
       <Rect x={9} y={9} width={182} height={282} rx={10} fill="none" stroke={T.gold} strokeWidth={2.4} />
       <G fill={T.gold}><Path d="M14 14H44Q22 20 14 46ZM186 14H156Q178 20 186 46Z" /><Circle cx={30} cy={62} r={3} /><Circle cx={170} cy={62} r={3} /></G>
-      <Path d={WINDOW} fill={`url(#vb-carte-${role})`} />
-      <G clipPath={`url(#vb-ogive-${role})`}>{FIGURES[role]}</G>
       <Path d={WINDOW} fill="none" stroke={T.ink} strokeWidth={5} /><Path d={WINDOW} fill="none" stroke={T.gold} strokeWidth={2} />
       <Path d="M8 254H192L184 272L192 290H8L16 272Z" fill={T.parchment} stroke={T.ink} strokeWidth={3} />
     </Svg>
@@ -152,12 +164,12 @@ export const RoleArt = memo(function RoleArt({ role, width }: { role: RoleId; wi
 /** Carte complète, avec le nom lisible par les lecteurs d'écran. */
 export function RoleCard({ role, width }: { role: RoleId; width: number }) {
   const r = ROLES[role];
+  const [figure, setFigure] = useState(!hasImage(r.slot));
   return (
     <View style={{ width, height: width * 1.5 }} accessible accessibilityLabel={r.name}>
-      <RoleArt role={role} width={width} />
-      <View style={[styles.window, { top: width * 0.1, bottom: width * 0.24, left: width * 0.1, right: width * 0.1 }]}>
-        <ArtSlot slot={r.slot} style={StyleSheet.absoluteFill}>{null}</ArtSlot>
-      </View>
+      <RoleBack role={role} width={width} figure={figure} />
+      {figure ? null : <ArtSlot slot={r.slot} style={[styles.window, { top: width * 0.09, height: width * 1.25, left: width * 0.11, width: width * 0.78 }]} onFail={() => setFigure(true)}>{null}</ArtSlot>}
+      <RoleFrame width={width} />
       <View style={[styles.plate, { height: width * 0.18, bottom: width * 0.055 }]}>
         <Txt numberOfLines={1} maxFontSizeMultiplier={1} style={[styles.name, { fontSize: fitFont(r.name.replace(/[ -]/g, 'x'), { width: width * 0.8, max: width * 0.15, min: 7, ratio: 0.52 }), lineHeight: width * 0.18 }]}>{r.name}</Txt>
       </View>
@@ -183,7 +195,7 @@ export const CardBack = memo(function CardBack({ width }: { width: number }) {
 });
 
 const styles = StyleSheet.create({
-  window: { position: 'absolute', overflow: 'hidden', pointerEvents: 'none', borderTopLeftRadius: 60, borderTopRightRadius: 60 },
+  window: { position: 'absolute', pointerEvents: 'none' },
   plate: { position: 'absolute', left: 0, right: 0, alignItems: 'center', justifyContent: 'center' },
   name: { fontFamily: T.title, color: T.ink },
 });

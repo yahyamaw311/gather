@@ -4,8 +4,10 @@ import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path, Polygon } from 'react-native-svg';
 
+import { hasImage } from '@/assets/images';
 import { Avatar } from '@/core/players/Avatar';
 import type { Player } from '@/core/players/types';
+import { ArtSlot } from '@/core/ui/ArtSlot';
 import { Icon, type IconName } from '@/core/ui/icons';
 import { useLoop } from '@/core/ui/motion';
 import { Tap } from '@/core/ui/Tap';
@@ -94,7 +96,9 @@ export function Suspect({ player, width, lit = true, target = false, tone = 0, b
   return (
     <View style={{ width, alignItems: 'center' }}>
       <View style={{ width, height: width * 1.5 }}>
-        <View style={{ position: 'absolute', bottom: 0 }}><SuspectBody width={width} lit={lit} tone={tone} /></View>
+        <ArtSlot slot="imposteur.corps" fit="contain" style={{ position: 'absolute', bottom: 0, width, height: width * 1.16, opacity: !lit && hasImage('imposteur.corps') ? 0.32 : 1 }}>
+          <SuspectBody width={width} lit={lit} tone={tone} />
+        </ArtSlot>
         <View style={{ position: 'absolute', top: 0, left: width * 0.16, opacity: lit ? 1 : 0.32 }}>
           <Avatar avatar={player.avatar} color={player.color} size={width * 0.68} />
         </View>

@@ -10,9 +10,10 @@ interface ArtSlotProps {
   children: ReactNode;
   style?: StyleProp<ViewStyle>;
   fit?: 'cover' | 'contain';
+  onFail?: () => void;
 }
 
-export function ArtSlot({ slot, children, style, fit = 'cover' }: ArtSlotProps) {
+export function ArtSlot({ slot, children, style, fit = 'cover', onFail }: ArtSlotProps) {
   const [failed, setFailed] = useState(false);
   const source = IMAGES[slot];
   return (
@@ -23,8 +24,10 @@ export function ArtSlot({ slot, children, style, fit = 'cover' }: ArtSlotProps) 
           style={StyleSheet.absoluteFill}
           contentFit={fit}
           transition={150}
-          onError={() => setFailed(true)}
-         
+          onError={() => {
+            setFailed(true);
+            onFail?.();
+          }}
         />
       ) : (
         children

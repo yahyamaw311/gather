@@ -35,3 +35,11 @@ Choix faits quand le cahier des charges laissait une latitude. Le plus récent e
 - **Égalité au vote** : un second tour entre les personnes à égalité ; si elle se répète, personne n'est éliminé.
 - **Interruption de la nuit** (appel, app en arrière-plan, règles ouvertes) : retour à un écran neutre, puis le rôle en cours est rappelé depuis le début.
 - La police Grenze Gotisch a remplacé Pirata One, dont les majuscules se lisaient mal à bout de bras.
+
+## Images fournies
+- Les SVG de l'app sont des illustrations de secours. Une image fournie (`.webp` dans `assets/images/`) les remplace par une ligne dans `src/assets/images.ts`.
+- Les décors `hero.*` n'ont pas de personnage : la mascotte est une image séparée, animée par-dessus.
+- `hub.table` remplace la table seule. Les avatars restent assis autour : fond transparent, table ronde centrée, qui occupe environ 70 % de la largeur du carré.
+- `loup.nuit` et `loup.jour` remplacent le ciel et le paysage. L'app dessine la lune (phase selon la nuit), le soleil (temps du débat) et un banc de brume par-dessus : le ciel de ces images doit rester vide.
+- `loup.role.*` se place dans la fenêtre en ogive de la carte, sous le cadre et le nom.
+- `imposteur.corps` est un buste sans tête sur fond transparent : l'avatar et la pancarte du prénom sont posés dessus.

@@ -97,10 +97,11 @@ export const TableScene = memo(function TableScene({ players, width, height }: T
     });
   }, [players.length, width, height]);
   return (
-    <ArtSlot slot="hub.table" style={{ width, height }}>
-      <View style={{ position: 'absolute', left: (width - tableSize) / 2, top: (height - tableSize) / 2 }}>
+    <View style={{ width, height }}>
+      {/* L'image fournie remplace la table seule : les avatars restent assis autour. */}
+      <ArtSlot slot="hub.table" fit="contain" style={{ position: 'absolute', left: (width - tableSize) / 2, top: (height - tableSize) / 2, width: tableSize, height: tableSize }}>
         <Table size={tableSize} />
-      </View>
+      </ArtSlot>
       {seats.map((s, i) => {
         const player = players[i];
         return player ? (
@@ -109,7 +110,7 @@ export const TableScene = memo(function TableScene({ players, width, height }: T
           <EmptySeat key={`vide${i}`} {...s} />
         );
       })}
-    </ArtSlot>
+    </View>
   );
 });
 

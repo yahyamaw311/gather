@@ -1,9 +1,11 @@
-import { memo, useMemo, type ReactNode } from 'react';
+import { memo, useMemo, useState, type ReactNode } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { interpolate, useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import Svg, { Circle, ClipPath, Defs, Ellipse, G, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 
+import { hasImage } from '@/assets/images';
 import { seeded } from '@/core/random';
+import { ArtSlot } from '@/core/ui/ArtSlot';
 import { useLoop } from '@/core/ui/motion';
 import { T } from './theme';
 
@@ -166,17 +168,39 @@ function Layer({ drift, depth, children }: { drift: SharedValue<number>; depth: 
   return <Animated.View style={[styles.layer, style]}>{children}</Animated.View>;
 }
 
+/** Le banc de brume du premier plan, gardé même devant une image fournie. */
+function Mist({ light, mist }: { light: Light; mist: SharedValue<number> }) {
+  const style = useAnimatedStyle(() => ({ transform: [{ translateX: interpolate(mist.value, [0, 1], [60, -90]) }] }));
+  return <Animated.View style={[styles.mist, { bottom: '13%' }, style]}><MistBank color={COLORS[light].mist} id={`vb-b2-${light}`} /></Animated.View>;
+}
+
 function World({ light, drift, mist }: { light: Light; drift: SharedValue<number>; mist: SharedValue<number> }) {
   const a = useAnimatedStyle(() => ({ transform: [{ translateX: interpolate(mist.value, [0, 1], [-70, 60]) }] }));
-  const b = useAnimatedStyle(() => ({ transform: [{ translateX: interpolate(mist.value, [0, 1], [60, -90]) }] }));
   const c = COLORS[light];
   return (
     <>
       <Layer drift={drift} depth={8}><Hills light={light} /></Layer>
       <Animated.View style={[styles.mist, { bottom: '30%' }, a]}><MistBank color={c.mist} id={`vb-b1-${light}`} /></Animated.View>
       <Layer drift={drift} depth={18}><Village light={light} /></Layer>
-      <Animated.View style={[styles.mist, { bottom: '13%' }, b]}><MistBank color={c.mist} id={`vb-b2-${light}`} /></Animated.View>
+      <Mist light={light} mist={mist} />
       <Layer drift={drift} depth={38}><Foreground light={light} /></Layer>
+    </>
+  );
+}
+
+/**
+ * Ciel, astre et paysage. Une image fournie remplace le ciel et le paysage ; l'astre reste dessiné
+ * par-dessus, car il informe : phase de la lune selon la nuit, course du soleil pendant le débat.
+ */
+function Land({ light, drift, mist, children }: { light: Light; drift: SharedValue<number>; mist: SharedValue<number>; children: ReactNode }) {
+  const slot = light === 'nuit' ? 'loup.nuit' : 'loup.jour';
+  const [drawn, setDrawn] = useState(!hasImage(slot));
+  if (drawn) return <><Sky light={light} />{children}<World light={light} drift={drift} mist={mist} /></>;
+  return (
+    <>
+      <Layer drift={drift} depth={18}><ArtSlot slot={slot} style={StyleSheet.absoluteFill} onFail={() => setDrawn(true)}>{null}</ArtSlot></Layer>
+      {children}
+      <Mist light={light} mist={mist} />
     </>
   );
 }
@@ -215,16 +239,16 @@ export function Valley({ light, night = 1, sun, still = false, dim = 0, lift = 0
       <View style={[StyleSheet.absoluteFill, lift ? { transform: [{ translateY: -lift }] } : null]}>
         {both || light === 0 ? (
           <View style={StyleSheet.absoluteFill}>
-            <Sky light="nuit" />
-            <Animated.View style={[{ position: 'absolute', right: width * 0.02, top: height * 0.07 }, moon]}><Moon size={size} night={night} /></Animated.View>
-            <World light="nuit" drift={drift} mist={mist} />
+            <Land light="nuit" drift={drift} mist={mist}>
+              <Animated.View style={[{ position: 'absolute', right: width * 0.02, top: height * 0.07 }, moon]}><Moon size={size} night={night} /></Animated.View>
+            </Land>
           </View>
         ) : null}
         {both || light === 1 ? (
           <Animated.View style={[StyleSheet.absoluteFill, day]}>
-            <Sky light="jour" />
-            <Animated.View style={[{ position: 'absolute', left: 0, top: 0 }, star]}><Sun size={size} /></Animated.View>
-            <World light="jour" drift={drift} mist={mist} />
+            <Land light="jour" drift={drift} mist={mist}>
+              <Animated.View style={[{ position: 'absolute', left: 0, top: 0 }, star]}><Sun size={size} /></Animated.View>
+            </Land>
           </Animated.View>
         ) : null}
       </View>
