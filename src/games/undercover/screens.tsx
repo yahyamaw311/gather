@@ -117,10 +117,10 @@ export function DealScreen({ state, dispatch, sounds, onQuit, onRules }: PlayPro
             <View style={{ width: w, height: w * 0.8 }}>
               <Case width={w} open={held} />
               {held ? (
-                <Animated.View entering={FadeInUp.duration(180)} style={[styles.slip, { left: w * 0.1, right: w * 0.1, top: w * 0.3, height: w * 0.42 }]} testID="secret">
+                <Animated.View entering={FadeInUp.duration(180)} style={{ position: 'absolute', left: w * 0.1, right: w * 0.1, top: w * 0.3, height: w * 0.42 }} testID="secret"><View style={styles.slip}>
                   <Txt style={styles.slipSmall}>{word ? S.yourWord : S.noWord}</Txt>
                   {word ? <Txt numberOfLines={2} style={[styles.word, { fontSize: fitFont(word, { width: w * 0.7, max: 42, min: 17, ratio: 0.64, lines: 2 }) }]}>{word.toUpperCase()}</Txt> : <Txt style={styles.slipText}>{S.noWordText}</Txt>}
-                </Animated.View>
+                </View></Animated.View>
               ) : null}
             </View>
             <Typed center style={{ minHeight: 50 }}>{held ? (word ? S.wordText : S.release) : S.hold}</Typed>
@@ -383,7 +383,7 @@ const styles = StyleSheet.create({
   redact: { flex: 1, height: 26, backgroundColor: T.ink },
   tagline: { fontFamily: T.type, fontSize: 18, lineHeight: 24, color: T.ink, marginTop: 8 },
   manage: { width: 78, height: 96, borderWidth: 2.5, borderStyle: 'dashed', borderColor: T.soft, alignItems: 'center', justifyContent: 'center' },
-  slip: { position: 'absolute', backgroundColor: '#FFFDF6', borderWidth: 1.5, borderColor: '#CDB98C', alignItems: 'center', justifyContent: 'center', padding: 8, transform: [{ rotate: '-1.5deg' }] },
+  slip: { flex: 1, backgroundColor: '#FFFDF6', borderWidth: 1.5, borderColor: '#CDB98C', alignItems: 'center', justifyContent: 'center', padding: 8, transform: [{ rotate: '-1.5deg' }] },
   slipSmall: { fontFamily: T.type, fontSize: 16, color: T.stamp },
   slipText: { fontFamily: T.type, fontSize: 16.5, lineHeight: 21, color: T.ink, textAlign: 'center' },
   word: { fontFamily: T.title, color: T.ink, textAlign: 'center' },

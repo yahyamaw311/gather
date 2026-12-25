@@ -116,7 +116,7 @@ function act(s: State, rng: Rng): Action {
     case 'vote': return { t: 'vote', agree: voters(s).filter(() => rng() < 0.4) };
     case 'final': return { t: 'mainLevee', targets: sample(rng, finalists(s), pick(rng, [0, 1, 2])) };
     case 'devoile': return { t: 'jeSuis', id: pick(rng, all) };
-    case 'devine': return { t: 'devine', place: pick(rng, s.board) };
+    case 'devine': return { t: 'devine', place: rng() < 0.33 ? s.place : pick(rng, s.board) };
     default: return { t: 'suite' };
   }
 }

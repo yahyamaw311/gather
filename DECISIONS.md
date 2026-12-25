@@ -53,7 +53,7 @@ Choix faits quand le cahier des charges laissait une latitude. Le plus récent e
 - Un test garantit qu'aucun mot de taupe n'est accepté par la tolérance aux fautes à la place du mot des agents.
 
 ## Terra Incognito (Espion)
-- 43 lieux de 9 rôles : à 10 joueurs, chaque voyageur a un rôle différent.
+- 46 lieux de 9 rôles : à 10 joueurs, chaque voyageur a un rôle différent.
 - Une liste de 12, 20 ou 30 destinations possibles, triée par ordre alphabétique, est consultable par tous.
 - Une accusation par personne et par voyage. La personne accusée ne vote pas. Majorité stricte ou unanimité, au choix.
 - L'espion peut se dévoiler à tout moment. Une fausse déclaration fait gagner l'espion, sinon elle servirait à prouver son innocence.

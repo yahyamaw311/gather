@@ -22,6 +22,8 @@ montagne : Station de ski : Monitrice de ski, Débutant en chute libre, Pisteur-
 montagne : Refuge d’altitude : Gardienne du refuge, Alpiniste, Randonneur épuisé, Guide de montagne, Photographe animalier, Ronfleur du dortoir, Scout, Météorologue, Berger
 montagne : Observatoire : Astronome, Étudiante en physique, Chasseur d’extraterrestres, Technicien du télescope, Guide du soir, Écolière en visite, Gardien de nuit, Poète rêveur, Journaliste scientifique
 montagne : Mine d’or : Mineur, Ingénieure, Géologue, Conducteur de wagonnet, Responsable de la dynamite, Inspecteur de sécurité, Chercheuse de pépites, Investisseur, Secouriste
+montagne : Base polaire : Climatologue, Meneuse de chiens, Radio, Cuisinier, Spécialiste des manchots, Mécanicienne, Plongeur sous la glace, Photographe, Médecin
+montagne : Atelier du père Noël : Père Noël, Lutin emballeur, Mère Noël, Dresseuse de rennes, Lutin en retard, Lectrice de lettres, Testeur de jouets, Mécanicien du traîneau, Enfant caché
 transport : Avion : Pilote, Agente de bord, Passager peureux, Bébé qui pleure, Femme d’affaires, Voisin bavard, Copilote, Équipe sportive en voyage, Passager en première classe
 transport : Train de nuit : Contrôleuse, Conducteur, Voyageuse sans billet, Cuisinier du wagon-restaurant, Romancière, Dormeur en pyjama, Violoniste, Étudiant en voyage, Diplomate
 transport : Station-service : Pompiste, Camionneur, Famille en vacances, Mécanicienne, Motard, Automobiliste en panne, Caissier de nuit, Autostoppeuse, Livreur d’essence
@@ -48,11 +50,12 @@ histoire : Château fort : Reine, Chevalier, Forgeron, Troubadour, Cuisinière, 
 histoire : Bateau pirate : Capitaine au crochet, Vigie, Perroquet, Moussaillon, Cuisinier, Prisonnière, Canonnier, Navigatrice, Pirate au pied marin
 histoire : Pyramide d’Égypte : Archéologue, Pharaon, Guide, Pilleur de tombes, Scribe, Touriste à dos de chameau, Ouvrier, Spécialiste des hiéroglyphes, Momie
 histoire : Ville du Far West : Shérif, Hors-la-loi, Pianiste du saloon, Chercheuse d’or, Croque-mort, Maréchal-ferrant, Postière, Cow-boy, Barbier
+histoire : Manoir hanté : Fantôme, Majordome, Héritière, Chasseur de fantômes, Médium, Vampire, Visiteur égaré, Jardinier inquiétant, Chat noir
+histoire : École de magie : Directrice, Élève maladroit, Professeur de potions, Gardienne de la bibliothèque interdite, Concierge grincheux, Fantôme des couloirs, Dragon apprivoisé, Championne de balai, Vendeur de baguettes
 ailleurs : Station spatiale : Commandante, Ingénieur, Touriste de l’espace, Biologiste, Astronaute en sortie, Médecin, Extraterrestre déguisé, Cuisinier en apesanteur, Pilote de navette
-ailleurs : Base polaire : Climatologue, Meneuse de chiens, Radio, Cuisinier, Spécialiste des manchots, Mécanicienne, Plongeur sous la glace, Photographe, Médecin
-ailleurs : Manoir hanté : Fantôme, Majordome, Héritière, Chasseur de fantômes, Médium, Vampire, Visiteur égaré, Jardinier inquiétant, Chat noir
-ailleurs : Atelier du père Noël : Père Noël, Lutin emballeur, Mère Noël, Dresseuse de rennes, Lutin en retard, Lectrice de lettres, Testeur de jouets, Mécanicien du traîneau, Enfant caché
-ailleurs : École de magie : Directrice, Élève maladroit, Professeur de potions, Gardienne de la bibliothèque interdite, Concierge grincheux, Fantôme des couloirs, Dragon apprivoisé, Championne de balai, Vendeur de baguettes
+ailleurs : Colonie sur Mars : Commandante, Jardinier sous serre, Géologue, Conductrice de rover, Médecin, Touriste qui a le mal du pays, Robot de ménage, Enfant né sur Mars, Ingénieure radio
+ailleurs : Base de lancement : Directrice de vol, Astronaute en combinaison, Ingénieur moteur, Météorologue, Journaliste en direct, Technicien de rampe, Cousine de l’astronaute, Gardien de nuit, Médecin de vol
+ailleurs : Soucoupe volante : Capitaine à trois yeux, Copilote, Humain enlevé par erreur, Traductrice, Mécanicien, Cuisinière des étoiles, Cartographe de planètes, Touriste galactique, Vache téléportée
 `;
 
 export const PLACES: Place[] = RAW.trim().split('\n').map((line) => {

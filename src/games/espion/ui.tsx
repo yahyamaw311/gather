@@ -23,12 +23,12 @@ export function Pass({ label, onPress, icon = 'forward', disabled, tone = 'corai
   label: string; onPress: () => void; icon?: IconName; disabled?: boolean; tone?: 'corail' | 'marine' | 'papier'; small?: boolean; style?: StyleProp<ViewStyle>; sound?: string; testID?: string;
 }) {
   const bg = tone === 'corail' ? '#C94722' : tone === 'marine' ? T.navy : T.paper;
-  const fg = tone === 'papier' ? T.navy : '#FFFFFF';
+  const fg = tone === 'papier' || disabled ? T.navy : '#FFFFFF';
   const { width } = useScreen();
   const stub = small ? 44 : 58;
   const size = fitFont(label.replace(/ /g, '_'), { width: Math.min(width, 560) - 60 - stub, max: small ? 20 : 25, min: 15, ratio: 0.56 });
   return (
-    <Tap onPress={onPress} disabled={disabled} label={label} sound={sound} sink={3} style={[styles.pass, { backgroundColor: bg, minHeight: small ? 50 : 60 }, tone === 'papier' && { borderColor: T.navy, borderWidth: 2 }, disabled && { backgroundColor: '#D9A48E' }, style]} testID={testID}>
+    <Tap onPress={onPress} disabled={disabled} label={label} sound={sound} sink={3} style={[styles.pass, { backgroundColor: bg, minHeight: small ? 50 : 60 }, tone === 'papier' && { borderColor: T.navy, borderWidth: 2 }, disabled && { backgroundColor: '#E6BFAE' }, style]} testID={testID}>
       <View style={{ flex: 1, alignItems: 'center', paddingHorizontal: 8 }}><Txt numberOfLines={1} style={{ fontFamily: T.title, fontSize: size, color: fg, paddingTop: size * 0.18 }}>{label}</Txt></View>
       <View style={[styles.perfo, { borderColor: fg }]} />
       <View style={{ width: stub, alignItems: 'center' }}><Icon name={icon} size={small ? 20 : 24} color={fg} weight={2.8} /></View>
