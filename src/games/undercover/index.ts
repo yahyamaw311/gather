@@ -15,7 +15,7 @@ export const undercover: GameModule = {
     moods: ['bluff'],
     keywords: ['infiltré', 'taupe', 'mots proches', 'agent', 'vote', 'mister white'],
     background: T.desk,
-    label: { color: T.paper, font: T.title, size: 25 },
+    label: { color: T.paper, scrim: '#1D1009', font: T.title, size: 25 },
   },
   Card,
   sounds,

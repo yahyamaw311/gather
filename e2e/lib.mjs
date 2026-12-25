@@ -23,6 +23,8 @@ export const players = (n) => Array.from({ length: n }, (_, i) => ({ id: `e${i +
 export async function phone(browser, { width = 390, height = 844, group = 6, path = '/', reduced = false, storage = {}, clock = false } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, hasTouch: true, locale: 'fr-CA', reducedMotion: reduced ? 'reduce' : 'no-preference' });
   const seed = { 'gather/players': JSON.stringify({ state: { players: players(group) }, version: 1 }), ...storage };
+  // ART=serigraphie : même partie, avec l'autre style d'images.
+  if (process.env.ART) { const s = JSON.parse(seed['gather/settings'] ?? '{"state":{},"version":1}'); s.state.artStyle = process.env.ART; seed['gather/settings'] = JSON.stringify(s); }
   await context.addInitScript((data) => {
     if (sessionStorage.getItem('graine')) return;
     sessionStorage.setItem('graine', '1');

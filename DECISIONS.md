@@ -7,7 +7,7 @@ Choix faits quand le cahier des charges laissait une latitude. Le plus récent e
 - **Aucune dépendance à un build natif.** Tous les modules natifs utilisés sont inclus dans Expo Go.
 - **Pas de Lottie.** Les illustrations sont dessinées en SVG et animées avec Reanimated : fichiers plus légers, couleurs partagées avec le thème, rien à créditer. Seules les vues qui entourent les SVG bougent, jamais les tracés, pour tenir 60 images par seconde.
 - **Les sons sont synthétisés** par `npm run sounds` et rangés dans le dossier `assets/` de chaque jeu. Aucun échantillon externe.
-- **Les images à fournir** sont rangées dans `assets/images/` et branchées dans `src/assets/images.ts`. Une image absente laisse l'illustration SVG intégrée.
+- **Les images** sont rangées par style dans `assets/images/` et branchées dans `src/assets/images-par-style.ts`. Une image absente laisse l'illustration SVG intégrée.
 - **Orientation.** L'app est en portrait ; seul le jeu « mot sur le front » passe en paysage. iOS 27 peut ignorer la demande de rotation : le jeu tourne alors son contenu lui-même.
 - **Version web.** Elle sert seulement à vérifier les écrans pendant le développement. La cible reste iPhone et Android.
 - **Sauvegarde.** L'état complet d'une partie est écrit à chaque action. Une sauvegarde d'une ancienne version du moteur est ignorée plutôt que mal relue.
@@ -37,7 +37,7 @@ Choix faits quand le cahier des charges laissait une latitude. Le plus récent e
 - La police Grenze Gotisch a remplacé Pirata One, dont les majuscules se lisaient mal à bout de bras.
 
 ## Images fournies
-- Les SVG de l'app sont des illustrations de secours. Une image fournie (`.webp` dans `assets/images/`) les remplace par une ligne dans `src/assets/images.ts`.
+- Les SVG de l'app sont des illustrations de secours. Une image fournie les remplace par une ligne dans `src/assets/images-par-style.ts`.
 - Les décors `hero.*` n'ont pas de personnage : la mascotte est une image séparée, animée par-dessus.
 - `hub.table` remplace la table seule. Les avatars restent assis autour : fond transparent, table ronde centrée, qui occupe environ 70 % de la largeur du carré.
 - `loup.nuit` et `loup.jour` remplacent le ciel et le paysage. L'app dessine la lune (phase selon la nuit), le soleil (temps du débat) et un banc de brume par-dessus : le ciel de ces images doit rester vide.
@@ -107,3 +107,12 @@ Choix faits quand le cahier des charges laissait une latitude. Le plus récent e
 
 ## Polices
 - Chaque police se charge séparément, avec quatre essais. Si une seule manque, les autres jeux gardent la leur et l'app s'ouvre quand même.
+
+## Deux styles d'images
+- Le joueur choisit **Pellicule** (rendu 3D) ou **Sérigraphie** (affiche imprimée) dans les réglages, avec un aperçu de trois cartes. Le changement est immédiat, vaut pour l'accueil et les neuf jeux, et reste en mémoire. Pellicule est le choix de départ.
+- Les deux styles ont les mêmes noms, dimensions et transparences : en changer ne déplace rien à l'écran.
+- Les images du style choisi sont copiées en local après l'ouverture, comme les sons : dans Expo Go, on peut ensuite couper le réseau.
+- **Accueil** : un voile de la couleur du jeu passe sous le nom de chaque carte. Il reste lisible quel que soit le détail de l'image.
+- **Valbrume** : l'écran-titre montre la rue du village et une brume qui glisse. Le loup dessiné en SVG ne sert plus que de secours : posé sur une image en relief, il paraissait plat.
+- **Personnages détourés** : ils sont entourés de vide dans le fichier. `ArtSlot` accepte donc un `zoom` qui agrandit l'image sans changer la mise en page ni le dessin de secours.
+- L'écran des réglages a perdu son poste de radio dessiné : l'aperçu des deux styles l'illustre déjà.

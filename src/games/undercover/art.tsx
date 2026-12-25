@@ -39,7 +39,7 @@ export const Desk = memo(function Desk({ width, height }: { width: number; heigh
 /** La signature : la mallette à double fond. */
 export const Case = memo(function Case({ width, open }: { width: number; open: boolean }) {
   return (
-    <ArtSlot slot="undercover.mallette" fit="contain" style={{ width, height: width * 0.8 }}>
+    <ArtSlot slot="undercover.mallette" fit="contain" zoom={1.18} style={{ width, height: width * 0.8 }}>
       <Svg width={width} height={width * 0.8} viewBox="0 0 300 240">
         <Path d="M112 46V28Q112 16 126 16H174Q188 16 188 28V46" stroke={T.deskDark} strokeWidth={12} fill="none" />
         {open ? <Path d="M22 96L46 34H254L278 96Z" fill="#7A4E2C" stroke={T.deskDark} strokeWidth={5} /> : null}

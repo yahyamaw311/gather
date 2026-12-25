@@ -15,7 +15,7 @@ export const front: GameModule = {
     moods: ['rire'],
     keywords: ['deviner', 'incliner', 'front', 'mots', 'devine tête'],
     background: T.blue,
-    label: { color: '#FFFFFF', font: T.title, size: 19 },
+    label: { color: '#FFFFFF', scrim: T.night, font: T.title, size: 19 },
   },
   Card,
   sounds,

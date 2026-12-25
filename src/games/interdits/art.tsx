@@ -56,7 +56,7 @@ export function Buzzer({ size, press, mood = 'fier' }: { size: number; press?: S
   });
   return (
     <Animated.View style={[{ width: size, height: size * 0.84 }, squash]}>
-      <ArtSlot slot="interdits.heros" fit="contain" style={StyleSheet.absoluteFill}>
+      <ArtSlot slot="interdits.heros" fit="contain" zoom={1.2} style={StyleSheet.absoluteFill}>
         <Svg width={size} height={size * 0.84} viewBox="0 0 200 168">
           <Path d="M12 118H188L178 160H22Z" fill={T.yellow} stroke={T.ink} strokeWidth={7} strokeLinejoin="round" /><Path d="M38 122L30 157H52L60 122ZM84 122L80 157H102L106 122ZM130 122V157H152L154 122Z" fill={T.ink} />
           <Ellipse cx={100} cy={118} rx={86} ry={15} fill="#8E0D13" stroke={T.ink} strokeWidth={7} />

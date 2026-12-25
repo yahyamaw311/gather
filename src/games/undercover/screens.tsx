@@ -58,7 +58,7 @@ export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { 
           </View>
           <Typewriter text={S.tagline} style={styles.tagline} />
         </View>
-        <Animated.View style={[{ marginTop: -14 }, nudge]}><Case width={Math.min(w * 0.72, height * 0.32)} open={false} /></Animated.View>
+        <Animated.View style={[{ marginTop: -14 }, nudge]}><Case width={Math.min(w * 0.8, height * 0.33)} open={false} /></Animated.View>
         <View style={{ flex: 1 }} />
         <View style={{ alignSelf: 'stretch', gap: 9, maxWidth: 460, width: '100%', marginHorizontal: 'auto' }}>
           {canResume ? <Label label={S.resume} icon="play" onPress={onResume} testID="resume" /> : null}
@@ -119,7 +119,7 @@ export function DealScreen({ state, dispatch, sounds, onQuit, onRules }: PlayPro
               {held ? (
                 <Animated.View entering={FadeInUp.duration(180)} style={{ position: 'absolute', left: w * 0.1, right: w * 0.1, top: w * 0.3, height: w * 0.42 }} testID="secret"><View style={styles.slip}>
                   <Txt style={styles.slipSmall}>{word ? S.yourWord : S.noWord}</Txt>
-                  {word ? <Txt numberOfLines={2} style={[styles.word, { fontSize: fitFont(word, { width: w * 0.7, max: 42, min: 17, ratio: 0.64, lines: 2 }) }]}>{word.toUpperCase()}</Txt> : <Txt style={styles.slipText}>{S.noWordText}</Txt>}
+                  {word ? <Txt numberOfLines={word.length > 16 ? 2 : 1} style={[styles.word, { fontSize: fitFont(word, word.length > 16 ? { width: w * 0.7, max: 26, min: 17, ratio: 0.64, lines: 2 } : { width: w * 0.7, max: 42, min: 17, ratio: 0.64 }) }]}>{word.toUpperCase()}</Txt> : <Txt style={styles.slipText}>{S.noWordText}</Txt>}
                 </View></Animated.View>
               ) : null}
             </View>

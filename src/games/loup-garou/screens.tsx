@@ -27,7 +27,7 @@ import { ROLES } from './content/roles';
 import { alive, candidates, currentPlayer, isWolf, loverOf, mixedLovers, targets, victory, type Options, type State } from './logic/engine';
 import { balance, isValid, maxWolves, SPECIALS, suggest, villagers, type Composition, type RoleId, type SpecialId } from './logic/roles';
 import { FlipCard, nameOf, playerOf, Table, type PlayProps } from './parts';
-import { Valley } from './scene';
+import { DriftingMist, Valley } from './scene';
 import { S, voice } from './strings';
 import { T } from './theme';
 import { Arch, Banners, Crest, Page, Ribbon, Tale, Title, Token } from './ui';
@@ -45,9 +45,9 @@ export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { 
     <View style={styles.fill}>
       <ArtSlot slot="hero.loup-garou" style={StyleSheet.absoluteFill}>
         <Valley light={0} night={4} />
+        <Animated.View style={[{ position: 'absolute', left: -size * 0.1, bottom: height * 0.2 }, wolf]}><HowlingWolf width={size} color="#050817" /></Animated.View>
       </ArtSlot>
-      {hasImage('hero.loup-garou') ? <Svg width={width} height={height * 0.24} viewBox="0 0 100 40" preserveAspectRatio="none" style={styles.ground}><Path d="M0 4Q34 0 62 8T100 16V40H0Z" fill="#050817" /></Svg> : null}
-      <Animated.View style={[{ position: 'absolute', left: -size * 0.1, bottom: height * 0.2, pointerEvents: 'none' }, wolf]}><HowlingWolf width={size} color="#050817" /></Animated.View>
+      {hasImage('hero.loup-garou') ? <DriftingMist /> : null}
       <Crest onQuit={onQuit} />
       <View style={[styles.title, { paddingBottom: insets.bottom + 18 }]}>
         <Txt accessibilityRole="header" style={[styles.logo, { fontSize: Math.min(108, width * 0.23), lineHeight: Math.min(108, width * 0.23) * 1.1 }]}>{S.name}</Txt>
@@ -586,7 +586,6 @@ function Emblem({ winner }: { winner: NonNullable<State['winner']> }) {
 }
 
 const styles = StyleSheet.create({
-  ground: { position: 'absolute', left: 0, bottom: 0, pointerEvents: 'none' },
   fill: { flex: 1, zIndex: 0, backgroundColor: T.night },
   title: { flex: 1, alignItems: 'center', paddingHorizontal: 20 },
   logo: { fontFamily: T.title, color: T.moon, textShadowColor: '#0A0F24', textShadowRadius: 16, textShadowOffset: { width: 0, height: 4 } },

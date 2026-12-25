@@ -3,12 +3,14 @@ import { useEffect, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { interpolateColor, useAnimatedStyle } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
+import type { ImageSlot } from '@/assets/images';
+import { ART_STYLES, type ArtStyle } from '@/assets/images-par-style';
 import { audio } from '@/core/audio/engine';
 import { listFrenchVoices, narrate, stopNarration, type FrenchVoice } from '@/core/audio/narrator';
 import { haptic } from '@/core/haptics';
 import { useSettings, type Settings } from '@/core/settings/store';
+import { ArtSlot } from '@/core/ui/ArtSlot';
 import { Icon, type IconName } from '@/core/ui/icons';
 import { useReduced, useToggle } from '@/core/ui/motion';
 import { Tap } from '@/core/ui/Tap';
@@ -47,7 +49,15 @@ export function SettingsScreen() {
           </Tap>
         </View>
         <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 30, gap: 10 }}>
-          <Radio />
+          <View style={styles.art} accessibilityRole="radiogroup" accessibilityLabel={s.art}>
+            <View>
+              <Txt style={styles.rowTitle} accessibilityRole="header">{s.art}</Txt>
+              <Txt style={styles.rowSub}>{s.artSub}</Txt>
+            </View>
+            <View style={{ flexDirection: 'row', gap: 10 }}>
+              {ART_STYLES.map((id) => <ArtChoice key={id} id={id} on={settings.artStyle === id} onPress={() => settings.set({ artStyle: id })} />)}
+            </View>
+          </View>
           <Row icon="music" title={s.music} sub={s.musicSub} on={settings.music} onFlip={(v) => flip('music', v)} />
           <Row icon="bell" title={s.effects} sub={s.effectsSub} on={settings.effects} onFlip={(v) => flip('effects', v)} />
           <Row icon="vibrate" title={s.haptics} sub={s.hapticsSub} on={settings.haptics} onFlip={(v) => flip('haptics', v)} />
@@ -97,6 +107,33 @@ function Row({ icon, title, sub, on, onFlip }: { icon: IconName; title: string; 
   );
 }
 
+const FAN: { slot: ImageSlot; turn: string; x: number; y: number }[] = [
+  { slot: 'card.imposteur', turn: '-13deg', x: -34, y: 9 },
+  { slot: 'card.jamais', turn: '12deg', x: 34, y: 9 },
+  { slot: 'card.loup-garou', turn: '-1deg', x: 0, y: 0 },
+];
+
+/** Un style d'images : trois cartes de jeu en éventail, dans ce style. */
+function ArtChoice({ id, on, onPress }: { id: ArtStyle; on: boolean; onPress: () => void }) {
+  const { name, hint } = s.artStyles[id];
+  return (
+    <Tap onPress={onPress} role="radio" checked={on} label={name} hint={hint} hapticKind="select" scaleTo={0.97} style={[styles.choice, on && styles.choiceOn]} testID={`art-${id}`}>
+      <View style={styles.fan}>
+        {FAN.map(({ slot, turn, x, y }) => (
+          <View key={slot} style={[styles.fanCard, { transform: [{ translateX: x }, { translateY: y }, { rotate: turn }] }]}>
+            <ArtSlot slot={slot} artStyle={id} style={StyleSheet.absoluteFill}>{null}</ArtSlot>
+          </View>
+        ))}
+      </View>
+      <View style={styles.choiceName}>
+        <View style={[styles.dot, on && styles.dotOn]}>{on ? <Icon name="check" size={14} color={H.paper} weight={3.6} /> : null}</View>
+        <Txt style={[styles.choiceText, on && { color: H.paper }]} numberOfLines={1}>{name}</Txt>
+      </View>
+      <Txt style={[styles.choiceHint, on && { color: H.cream }]}>{hint}</Txt>
+    </Tap>
+  );
+}
+
 function VoiceChip({ label, on, onPress }: { label: string; on: boolean; onPress: () => void }) {
   return (
     <Tap onPress={onPress} selected={on} label={label} hapticKind="select" style={[styles.chip, on && styles.chipOn]}>
@@ -105,31 +142,21 @@ function VoiceChip({ label, on, onPress }: { label: string; on: boolean; onPress
   );
 }
 
-/** Petit poste de radio sur la nappe. */
-function Radio() {
-  return (
-    <View style={{ alignItems: 'center', marginBottom: 4 }}>
-      <Svg width={230} height={118} viewBox="0 0 230 118">
-        <Path d="M150 26L196 4" stroke={H.muted} strokeWidth={4} strokeLinecap="round" />
-        <Circle cx={196} cy={5} r={5} fill={H.tomato} />
-        <Rect x={28} y={24} width={174} height={84} rx={20} fill={H.tomato} />
-        <Rect x={28} y={92} width={174} height={16} rx={8} fill={H.tomatoDeep} />
-        <Rect x={40} y={36} width={78} height={54} rx={12} fill={H.paper} />
-        {[0, 1, 2, 3, 4].map((i) => <Path key={i} d={`M50 ${46 + i * 8.6}H108`} stroke={H.tomatoDeep} strokeWidth={3.4} strokeLinecap="round" />)}
-        <Rect x={128} y={36} width={62} height={20} rx={6} fill={H.mustard} />
-        <Path d="M136 46H182M150 41V51" stroke={H.ink} strokeWidth={2.400} strokeLinecap="round" />
-        <Circle cx={142} cy={76} r={12} fill={H.paper} /><Path d="M142 76L149 69" stroke={H.ink} strokeWidth={3} strokeLinecap="round" />
-        <Circle cx={176} cy={76} r={12} fill={H.paper} /><Path d="M176 76L170 67" stroke={H.ink} strokeWidth={3} strokeLinecap="round" />
-      </Svg>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: H.cream },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 18, paddingBottom: 16, backgroundColor: H.green },
   title: { fontFamily: H.title, fontSize: 30, color: H.paper },
   close: { width: 50, height: 50, borderRadius: 16, backgroundColor: H.mustard, alignItems: 'center', justifyContent: 'center' },
+  art: { backgroundColor: H.paper, borderRadius: 18, padding: 12, gap: 12, marginBottom: 6, boxShadow: '0px 2px 5px rgba(22,48,44,0.14)' },
+  choice: { flex: 1, borderRadius: 16, paddingHorizontal: 10, paddingTop: 14, paddingBottom: 12, backgroundColor: '#E3EFE6', borderWidth: 3, borderColor: 'transparent' },
+  choiceOn: { backgroundColor: H.green, borderColor: H.mustard },
+  fan: { height: 122, alignItems: 'center', marginBottom: 8 },
+  fanCard: { position: 'absolute', top: 0, width: 74, height: 105, borderRadius: 9, overflow: 'hidden', borderWidth: 2, borderColor: H.paper, backgroundColor: H.greenDeep },
+  choiceName: { flexDirection: 'row', alignItems: 'center', gap: 7 },
+  choiceText: { flexShrink: 1, fontFamily: H.bold, fontSize: 17, color: H.ink },
+  choiceHint: { fontFamily: H.body, fontSize: 14, lineHeight: 18, color: H.muted, marginTop: 3 },
+  dot: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: H.muted, alignItems: 'center', justifyContent: 'center' },
+  dotOn: { backgroundColor: H.tomatoDeep, borderColor: H.paper },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: H.paper, borderRadius: 18, padding: 12, minHeight: 68, boxShadow: '0px 2px 5px rgba(22,48,44,0.14)' },
   rowIcon: { width: 44, height: 44, borderRadius: 14, backgroundColor: '#E3EFE6', alignItems: 'center', justifyContent: 'center' },
   rowTitle: { fontFamily: H.bold, fontSize: 17.5, color: H.ink },

@@ -15,7 +15,7 @@ export const mimes: GameModule = {
     moods: ['equipe', 'rire'],
     keywords: ['théâtre', 'mime', 'deviner', 'équipes', 'trois manches'],
     background: T.velvetDark,
-    label: { color: T.cream, font: T.title, size: 24 },
+    label: { color: T.cream, scrim: '#1A0B0E', font: T.title, size: 24 },
   },
   Card,
   sounds,

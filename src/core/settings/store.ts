@@ -2,6 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import type { ArtStyle } from '@/assets/images-par-style';
+
 export interface Settings {
   music: boolean;
   effects: boolean;
@@ -11,6 +13,8 @@ export interface Settings {
   voiceId: string | null;
   /** null = suivre le réglage du téléphone. */
   reducedMotion: boolean | null;
+  /** Style des images de tous les jeux. */
+  artStyle: ArtStyle;
 }
 
 interface SettingsState extends Settings {
@@ -28,6 +32,7 @@ export const useSettings = create<SettingsState>()(
       narrator: true,
       voiceId: null,
       reducedMotion: null,
+      artStyle: 'pellicule',
       favorites: [],
       set: (patch) => set(patch),
       toggleFavorite: (gameId) =>

@@ -55,8 +55,9 @@ export const Rooftop = memo(function Rooftop({ width: w, height: h, p, top = 74 
 /** La bouteille, goulot vers le haut. */
 export const Bottle = memo(function Bottle({ length }: { length: number }) {
   const w = length * 0.34;
+  // L'image est carrée : à cette échelle, la bouteille garde la longueur demandée et tourne autour de son centre.
   return (
-    <ArtSlot slot="action-verite.bouteille" fit="contain" style={{ width: w, height: length }}>
+    <ArtSlot slot="action-verite.bouteille" fit="contain" zoom={3.3} style={{ width: w, height: length }}>
       <Svg width={w} height={length} viewBox="0 0 68 200">
         <Defs>
           <LinearGradient id="verre" x1="0" x2="1" y1="0" y2="0"><Stop offset="0" stopColor="#5B0F38" /><Stop offset="0.35" stopColor="#A62A5F" /><Stop offset="1" stopColor="#4A0A2C" /></LinearGradient>

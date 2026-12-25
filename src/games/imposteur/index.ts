@@ -15,7 +15,7 @@ export const imposteur: GameModule = {
     moods: ['bluff', 'frisson'],
     keywords: ['mot secret', 'menteur', 'bluff', 'vote', 'enquête', 'suspect'],
     background: T.black,
-    label: { color: T.white, font: T.title, size: 29 },
+    label: { color: T.white, scrim: T.black, font: T.title, size: 29 },
   },
   Card,
   sounds,

@@ -49,7 +49,7 @@ La petite roue grise qui flotte à l'écran appartient à Expo Go, pas à l'app.
 | `npm run doctor` | Contrôle le projet Expo |
 | `npm run export` | Prépare l'app pour iOS et Android |
 
-Parties jouées par un robot dans un navigateur : `npx expo start --web --port 8099`, puis `node e2e/imposteur.mjs` (ou un autre jeu). Il faut Edge ou Chrome sous Windows.
+Parties jouées par un robot dans un navigateur : `npx expo start --web --port 8099`, puis `node e2e/imposteur.mjs` (ou un autre jeu). `ART=serigraphie` joue la même partie avec l'autre style d'images ; `node e2e/styles.mjs` contrôle les deux. Il faut Edge ou Chrome sous Windows.
 
 ## Organisation
 
@@ -58,7 +58,7 @@ src/app/          Écrans d'Expo Router (accueil, joueurs, réglages, jeu)
 src/hub/          Accueil : grille, recherche, filtres, table des joueurs
 src/core/         Plomberie partagée : joueurs, audio, minuterie, sauvegarde, votes, équipes
 src/games/<jeu>/  Un jeu complet : règles, contenu, écrans, dessins, sons
-src/assets/       Registre central des images fournies
+src/assets/       Registre central des images, dans leurs deux styles
 scripts/          Sons, icônes, contrôles de contenu et d'assets
 e2e/              Robots qui jouent des parties entières
 ```
@@ -80,12 +80,12 @@ e2e/              Robots qui jouent des parties entières
 
 2. Ajoute-le dans `src/games/registry.ts` : l'import et **une ligne** dans `GAMES`. La grille, la recherche, les filtres, les polices et les sons suivent tout seuls.
 3. Écris sa fiche dans `DESIGN.md` avant de dessiner : aucun jeu ne doit ressembler à un autre recoloré.
-4. Pour qu'une image puisse remplacer un dessin, ajoute son emplacement dans `src/assets/images.ts` et sa description dans `IMAGES_A_GENERER.md`.
+4. Pour qu'une image puisse remplacer un dessin, ajoute son emplacement dans `src/assets/images.ts`, une ligne par style dans `src/assets/images-par-style.ts` et sa description dans `IMAGES_A_GENERER.md`. Sans image, le jeu garde ses dessins.
 5. Lance `npm run typecheck`, `npm test` et `npm run assets`.
 
 ## Remplacer une image
 
-Tout est expliqué dans [IMAGES_A_GENERER.md](IMAGES_A_GENERER.md) : déposer le fichier dans `assets/images/`, puis ajouter une ligne dans `src/assets/images.ts`.
+Les images existent en deux styles, **Pellicule** et **Sérigraphie**, que le joueur choisit dans les réglages. Remplace le fichier dans `assets/images/pellicule/` ou `assets/images/serigraphie/`, avec le même nom, puis lance `npm run assets`. Détails, dimensions et prompts : [IMAGES_A_GENERER.md](IMAGES_A_GENERER.md).
 
 ## Ajouter une langue
 

@@ -1,24 +1,29 @@
-# Images à générer
+# Images de l'app
 
-L'app est complète sans ces fichiers : chaque image absente est remplacée par une illustration dessinée dans le code. Voici les **47 images** qui peuvent la remplacer.
+Les **47 emplacements** sont fournis, chacun en deux styles que le joueur choisit dans les réglages :
 
-## Ajouter une image
+| Style | Dossier | Rendu |
+|---|---|---|
+| Pellicule (par défaut) | `assets/images/pellicule/` | Scènes en 3D, lumière de cinéma |
+| Sérigraphie | `assets/images/serigraphie/` | Affiches imprimées, aplats et grain |
 
-1. Enregistre le fichier dans `assets/images/`, avec le nom exact indiqué.
-2. Ajoute **une ligne** dans `src/assets/images.ts`, à l'endroit « Remplacements » :
+Leurs sources et licences sont dans [CREDITS.md](CREDITS.md). Les prompts ci-dessous servent à refaire une image.
 
-   ```ts
-   'card.imposteur': require('../../assets/images/card-imposteur.webp'),
-   ```
+## Remplacer une image
 
-3. Lance `npm run assets` : le script contrôle le nom, les dimensions, la transparence et le poids.
+1. Remplace le fichier dans le dossier du style, avec **le même nom**. Il n'y a rien d'autre à changer.
+2. Lance `npm run assets` : le script contrôle le nom, les dimensions, la transparence et le poids dans les deux styles.
 
-Si une image fournie ne se charge pas, l'illustration du code revient toute seule.
+Pour un nouvel emplacement : déclare-le dans `src/assets/images.ts`, ajoute **une ligne par style** dans `src/assets/images-par-style.ts` et décris-le ici.
+
+Si une image manque ou ne se charge pas, l'illustration dessinée dans le code la remplace toute seule.
 
 ## Consignes communes
 
 - Format **WebP**, qualité 80 à 85. Poids conseillé : 400 Ko au plus pour un fond, 250 Ko pour les autres. Le PNG fonctionne aussi : change alors l'extension dans la ligne ajoutée.
-- Les dimensions donnent surtout la **proportion** à respecter. Une image un peu plus grande ou plus petite convient.
+- Les dimensions donnent surtout la **proportion** à respecter, la même dans les deux styles.
+- `loup.nuit` et `loup.jour` se superposent au pixel près : refais les deux ensemble. La lune et le soleil n'y sont pas, l'app les anime.
+- `hero.front` est en paysage : sur l'écran-titre, tenu en hauteur, seul le centre est visible.
 - « Transparence : oui » demande un vrai fond transparent, pas un damier dessiné.
 - Aucun texte dans les images : les noms des jeux sont écrits par l'app.
 - Les fonds `hero.*` n'ont **aucun personnage** : la mascotte est une image séparée, animée par-dessus.
@@ -45,7 +50,7 @@ Style du jeu, déjà repris dans chaque prompt : Illustration de film noir au n�
 
 - Fichier : `card-imposteur.webp`
 - Emplacement : Carte du jeu dans la grille, puis plein écran à l'ouverture
-- Dimensions : 1080 × 1536 px
+- Dimensions : 1020 × 1448 px
 - Transparence : non
 
 > Silhouette élégante en imperméable et chapeau, sourire en coin, qui tient un masque souriant devant la moitié de son visage. Derrière, deux silhouettes identiques dans l'ombre et un tube néon rouge qui grésille. Affiche verticale. Sujet fort dans les deux tiers du haut ; le tiers du bas est sombre et calme, car le nom du jeu y est écrit. Aucun texte, aucun logo dans l'image. Style : Illustration de film noir au néon, contrastes durs, grain fin, traits anguleux ; noir #0B0406, sang #5C0613, rouge néon #FF2440, blanc froid #F6ECEA.
@@ -85,7 +90,7 @@ Style du jeu, déjà repris dans chaque prompt : Conte gothique peint à la goua
 
 - Fichier : `card-loup-garou.webp`
 - Emplacement : Carte du jeu dans la grille, puis plein écran à l'ouverture
-- Dimensions : 1080 × 1536 px
+- Dimensions : 1020 × 1448 px
 - Transparence : non
 
 > Loup hurlant en silhouette sur un rocher devant une lune énorme, forêt de sapins et village aux fenêtres allumées dans la brume. Affiche verticale. Sujet fort dans les deux tiers du haut ; le tiers du bas est sombre et calme, car le nom du jeu y est écrit. Aucun texte, aucun logo dans l'image. Style : Conte gothique peint à la gouache, silhouettes découpées, papier ancien ; nuit #0A0F24 et #1A2450, lune #F6E8BF, brume #93A7CC, braise #E8893D.
@@ -121,7 +126,7 @@ Style du jeu, déjà repris dans chaque prompt : Conte gothique peint à la goua
 
 - Fichier : `loup-role-loup.webp`
 - Emplacement : Carte secrète du rôle « Loup-garou »
-- Dimensions : 1000 × 1600 px
+- Dimensions : 800 × 1160 px
 - Transparence : non
 
 > Loup-garou debout en manteau de villageois déchiré, yeux jaunes, crocs à peine visibles, lune rouge derrière lui. Inquiétant mais pas sanglant. Portrait de carte de tarot, personnage de face à mi-corps, bien centré. Le haut finit en arc brisé (coins cachés) et les 6 % du bas sont couverts par le nom : rien d'important à ces endroits. Pas de cadre, pas de bordure, aucun texte. Style : Conte gothique peint à la gouache, silhouettes découpées, papier ancien ; nuit #0A0F24 et #1A2450, lune #F6E8BF, brume #93A7CC, braise #E8893D.
@@ -130,7 +135,7 @@ Style du jeu, déjà repris dans chaque prompt : Conte gothique peint à la goua
 
 - Fichier : `loup-role-villageois.webp`
 - Emplacement : Carte secrète du rôle « Villageois »
-- Dimensions : 1000 × 1600 px
+- Dimensions : 800 × 1160 px
 - Transparence : non
 
 > Personne du village au chapeau de paille, lanterne à la main, fourche sur l'épaule, regard méfiant, maisons derrière. Portrait de carte de tarot, personnage de face à mi-corps, bien centré. Le haut finit en arc brisé (coins cachés) et les 6 % du bas sont couverts par le nom : rien d'important à ces endroits. Pas de cadre, pas de bordure, aucun texte. Style : Conte gothique peint à la gouache, silhouettes découpées, papier ancien ; nuit #0A0F24 et #1A2450, lune #F6E8BF, brume #93A7CC, braise #E8893D.
@@ -139,7 +144,7 @@ Style du jeu, déjà repris dans chaque prompt : Conte gothique peint à la goua
 
 - Fichier : `loup-role-voyante.webp`
 - Emplacement : Carte secrète du rôle « Voyante »
-- Dimensions : 1000 × 1600 px
+- Dimensions : 800 × 1160 px
 - Transparence : non
 
 > Voyante voilée de violet nuit, bijoux dorés, mains autour d'une boule de cristal où brille un œil. Portrait de carte de tarot, personnage de face à mi-corps, bien centré. Le haut finit en arc brisé (coins cachés) et les 6 % du bas sont couverts par le nom : rien d'important à ces endroits. Pas de cadre, pas de bordure, aucun texte. Style : Conte gothique peint à la gouache, silhouettes découpées, papier ancien ; nuit #0A0F24 et #1A2450, lune #F6E8BF, brume #93A7CC, braise #E8893D.
@@ -148,7 +153,7 @@ Style du jeu, déjà repris dans chaque prompt : Conte gothique peint à la goua
 
 - Fichier : `loup-role-sorciere.webp`
 - Emplacement : Carte secrète du rôle « Sorcière »
-- Dimensions : 1000 × 1600 px
+- Dimensions : 800 × 1160 px
 - Transparence : non
 
 > Sorcière au grand chapeau tenant deux fioles, une verte lumineuse et une rouge sombre, chaudron et herbes séchées. Portrait de carte de tarot, personnage de face à mi-corps, bien centré. Le haut finit en arc brisé (coins cachés) et les 6 % du bas sont couverts par le nom : rien d'important à ces endroits. Pas de cadre, pas de bordure, aucun texte. Style : Conte gothique peint à la gouache, silhouettes découpées, papier ancien ; nuit #0A0F24 et #1A2450, lune #F6E8BF, brume #93A7CC, braise #E8893D.
@@ -157,7 +162,7 @@ Style du jeu, déjà repris dans chaque prompt : Conte gothique peint à la goua
 
 - Fichier : `loup-role-chasseur.webp`
 - Emplacement : Carte secrète du rôle « Chasseur »
-- Dimensions : 1000 × 1600 px
+- Dimensions : 800 × 1160 px
 - Transparence : non
 
 > Chasseur barbu en manteau de cuir, arbalète sur l'épaule, plume au chapeau, sapins derrière lui. Portrait de carte de tarot, personnage de face à mi-corps, bien centré. Le haut finit en arc brisé (coins cachés) et les 6 % du bas sont couverts par le nom : rien d'important à ces endroits. Pas de cadre, pas de bordure, aucun texte. Style : Conte gothique peint à la gouache, silhouettes découpées, papier ancien ; nuit #0A0F24 et #1A2450, lune #F6E8BF, brume #93A7CC, braise #E8893D.
@@ -166,7 +171,7 @@ Style du jeu, déjà repris dans chaque prompt : Conte gothique peint à la goua
 
 - Fichier : `loup-role-cupidon.webp`
 - Emplacement : Carte secrète du rôle « Cupidon »
-- Dimensions : 1000 × 1600 px
+- Dimensions : 800 × 1160 px
 - Transparence : non
 
 > Jeune adulte aux petites ailes blanches, vêtu d'une tunique, arc doré et flèche à pointe de cœur, pétales de rose dans la nuit. Portrait de carte de tarot, personnage de face à mi-corps, bien centré. Le haut finit en arc brisé (coins cachés) et les 6 % du bas sont couverts par le nom : rien d'important à ces endroits. Pas de cadre, pas de bordure, aucun texte. Style : Conte gothique peint à la gouache, silhouettes découpées, papier ancien ; nuit #0A0F24 et #1A2450, lune #F6E8BF, brume #93A7CC, braise #E8893D.
@@ -175,7 +180,7 @@ Style du jeu, déjà repris dans chaque prompt : Conte gothique peint à la goua
 
 - Fichier : `loup-role-petite-fille.webp`
 - Emplacement : Carte secrète du rôle « Petite Fille »
-- Dimensions : 1000 × 1600 px
+- Dimensions : 800 × 1160 px
 - Transparence : non
 
 > Enfant en longue chemise de nuit et cape, qui regarde entre ses doigts depuis le coin d'une porte entrouverte, bougie à la main, air malicieux. Portrait de carte de tarot, personnage de face à mi-corps, bien centré. Le haut finit en arc brisé (coins cachés) et les 6 % du bas sont couverts par le nom : rien d'important à ces endroits. Pas de cadre, pas de bordure, aucun texte. Style : Conte gothique peint à la gouache, silhouettes découpées, papier ancien ; nuit #0A0F24 et #1A2450, lune #F6E8BF, brume #93A7CC, braise #E8893D.
@@ -184,7 +189,7 @@ Style du jeu, déjà repris dans chaque prompt : Conte gothique peint à la goua
 
 - Fichier : `loup-role-garde.webp`
 - Emplacement : Carte secrète du rôle « Garde »
-- Dimensions : 1000 × 1600 px
+- Dimensions : 800 × 1160 px
 - Transparence : non
 
 > Garde en armure simple et cape bleue, grand bouclier orné d'une lune, posté devant une porte de bois. Portrait de carte de tarot, personnage de face à mi-corps, bien centré. Le haut finit en arc brisé (coins cachés) et les 6 % du bas sont couverts par le nom : rien d'important à ces endroits. Pas de cadre, pas de bordure, aucun texte. Style : Conte gothique peint à la gouache, silhouettes découpées, papier ancien ; nuit #0A0F24 et #1A2450, lune #F6E8BF, brume #93A7CC, braise #E8893D.
@@ -197,7 +202,7 @@ Style du jeu, déjà repris dans chaque prompt : Illustration rétro de roman d'
 
 - Fichier : `card-undercover.webp`
 - Emplacement : Carte du jeu dans la grille, puis plein écran à l'ouverture
-- Dimensions : 1080 × 1536 px
+- Dimensions : 1020 × 1448 px
 - Transparence : non
 
 > Mallette de cuir entrouverte d'où sort une lumière verte, dossier kraft, photo polaroïd d'une silhouette anonyme retenue par un trombone, lampe de bureau verte. Affiche verticale. Sujet fort dans les deux tiers du haut ; le tiers du bas est sombre et calme, car le nom du jeu y est écrit. Aucun texte, aucun logo dans l'image. Style : Illustration rétro de roman d'espionnage de 1962, sérigraphie à encres décalées, papier vieilli ; kraft #D8B878, papier #F3E7CB, vert sous-main #2F4A3C, encre #2A251E, rouge tampon #B3281E, laiton #B78A3A.
@@ -215,7 +220,7 @@ Style du jeu, déjà repris dans chaque prompt : Illustration rétro de roman d'
 
 - Fichier : `undercover-mallette.webp`
 - Emplacement : Élément signature de l'écran-titre
-- Dimensions : 1400 × 1120 px
+- Dimensions : 1200 × 1000 px
 - Transparence : oui
 
 > Mallette d'espion en cuir brun, fermée, vue de face : poignée, deux serrures à combinaison en laiton, coins métalliques, coutures visibles. Sujet unique, entier, centré, avec une petite marge de 4 % ; fond totalement transparent, aucune ombre portée au sol, aucun texte. Style : Illustration rétro de roman d'espionnage de 1962, sérigraphie à encres décalées, papier vieilli ; kraft #D8B878, papier #F3E7CB, vert sous-main #2F4A3C, encre #2A251E, rouge tampon #B3281E, laiton #B78A3A.
@@ -228,7 +233,7 @@ Style du jeu, déjà repris dans chaque prompt : Affiche de voyage des années 1
 
 - Fichier : `card-espion.webp`
 - Emplacement : Carte du jeu dans la grille, puis plein écran à l'ouverture
-- Dimensions : 1080 × 1536 px
+- Dimensions : 1020 × 1448 px
 - Transparence : non
 
 > Globe terrestre stylisé avec un itinéraire en pointillés, un petit avion, un passeport marine et une loupe ; une silhouette au chapeau se reflète dans la loupe. Affiche verticale. Sujet fort dans les deux tiers du haut ; le tiers du bas est sombre et calme, car le nom du jeu y est écrit. Aucun texte, aucun logo dans l'image. Style : Affiche de voyage des années 1930, grands aplats, ombres simples, léger grain d'impression ; mer #BFE0DC, marine #12314F, sable #F4DFB4, corail #E8603C, forêt #3F8F7B, or #D7A33E.
@@ -246,7 +251,7 @@ Style du jeu, déjà repris dans chaque prompt : Affiche de voyage des années 1
 
 - Fichier : `espion-lieu-mer.webp`
 - Emplacement : Décor des lieux de la famille « Mer »
-- Dimensions : 1500 × 1000 px
+- Dimensions : 1200 × 900 px
 - Transparence : non
 
 > Grand paquebot blanc et rouge qui longe une plage au soleil couchant, mouettes. Paysage horizontal ; le sujet principal tient dans le carré central, car l'image est aussi recadrée en vignette. Aucun texte, aucune enseigne lisible, aucun personnage reconnaissable. Style : Affiche de voyage des années 1930, grands aplats, ombres simples, léger grain d'impression ; mer #BFE0DC, marine #12314F, sable #F4DFB4, corail #E8603C, forêt #3F8F7B, or #D7A33E.
@@ -255,7 +260,7 @@ Style du jeu, déjà repris dans chaque prompt : Affiche de voyage des années 1
 
 - Fichier : `espion-lieu-ville.webp`
 - Emplacement : Décor des lieux de la famille « Ville »
-- Dimensions : 1500 × 1000 px
+- Dimensions : 1200 × 900 px
 - Transparence : non
 
 > Avenue de grande ville au crépuscule, immeubles étagés, fenêtres allumées, marquise de restaurant sans texte. Paysage horizontal ; le sujet principal tient dans le carré central, car l'image est aussi recadrée en vignette. Aucun texte, aucune enseigne lisible, aucun personnage reconnaissable. Style : Affiche de voyage des années 1930, grands aplats, ombres simples, léger grain d'impression ; mer #BFE0DC, marine #12314F, sable #F4DFB4, corail #E8603C, forêt #3F8F7B, or #D7A33E.
@@ -264,7 +269,7 @@ Style du jeu, déjà repris dans chaque prompt : Affiche de voyage des années 1
 
 - Fichier : `espion-lieu-montagne.webp`
 - Emplacement : Décor des lieux de la famille « Montagne »
-- Dimensions : 1500 × 1000 px
+- Dimensions : 1200 × 900 px
 - Transparence : non
 
 > Télécabine rouge au-dessus d'une vallée enneigée, chalet et sapins, sommet blanc. Paysage horizontal ; le sujet principal tient dans le carré central, car l'image est aussi recadrée en vignette. Aucun texte, aucune enseigne lisible, aucun personnage reconnaissable. Style : Affiche de voyage des années 1930, grands aplats, ombres simples, léger grain d'impression ; mer #BFE0DC, marine #12314F, sable #F4DFB4, corail #E8603C, forêt #3F8F7B, or #D7A33E.
@@ -273,7 +278,7 @@ Style du jeu, déjà repris dans chaque prompt : Affiche de voyage des années 1
 
 - Fichier : `espion-lieu-transport.webp`
 - Emplacement : Décor des lieux de la famille « Transport »
-- Dimensions : 1500 × 1000 px
+- Dimensions : 1200 × 900 px
 - Transparence : non
 
 > Train rapide qui file dans un paysage doré, avion haut dans le ciel, rails en perspective. Paysage horizontal ; le sujet principal tient dans le carré central, car l'image est aussi recadrée en vignette. Aucun texte, aucune enseigne lisible, aucun personnage reconnaissable. Style : Affiche de voyage des années 1930, grands aplats, ombres simples, léger grain d'impression ; mer #BFE0DC, marine #12314F, sable #F4DFB4, corail #E8603C, forêt #3F8F7B, or #D7A33E.
@@ -282,7 +287,7 @@ Style du jeu, déjà repris dans chaque prompt : Affiche de voyage des années 1
 
 - Fichier : `espion-lieu-culture.webp`
 - Emplacement : Décor des lieux de la famille « Culture »
-- Dimensions : 1500 × 1000 px
+- Dimensions : 1200 × 900 px
 - Transparence : non
 
 > Façade de théâtre et de musée à colonnes, grands rideaux rouges, faisceaux de projecteurs. Paysage horizontal ; le sujet principal tient dans le carré central, car l'image est aussi recadrée en vignette. Aucun texte, aucune enseigne lisible, aucun personnage reconnaissable. Style : Affiche de voyage des années 1930, grands aplats, ombres simples, léger grain d'impression ; mer #BFE0DC, marine #12314F, sable #F4DFB4, corail #E8603C, forêt #3F8F7B, or #D7A33E.
@@ -291,7 +296,7 @@ Style du jeu, déjà repris dans chaque prompt : Affiche de voyage des années 1
 
 - Fichier : `espion-lieu-fete.webp`
 - Emplacement : Décor des lieux de la famille « Fête »
-- Dimensions : 1500 × 1000 px
+- Dimensions : 1200 × 900 px
 - Transparence : non
 
 > Fête foraine le soir : grande roue, chapiteau rayé, guirlandes et feux d'artifice. Paysage horizontal ; le sujet principal tient dans le carré central, car l'image est aussi recadrée en vignette. Aucun texte, aucune enseigne lisible, aucun personnage reconnaissable. Style : Affiche de voyage des années 1930, grands aplats, ombres simples, léger grain d'impression ; mer #BFE0DC, marine #12314F, sable #F4DFB4, corail #E8603C, forêt #3F8F7B, or #D7A33E.
@@ -300,7 +305,7 @@ Style du jeu, déjà repris dans chaque prompt : Affiche de voyage des années 1
 
 - Fichier : `espion-lieu-nature.webp`
 - Emplacement : Décor des lieux de la famille « Nature »
-- Dimensions : 1500 × 1000 px
+- Dimensions : 1200 × 900 px
 - Transparence : non
 
 > Jungle et cascade, tente de campement près d'une rivière, grands arbres. Paysage horizontal ; le sujet principal tient dans le carré central, car l'image est aussi recadrée en vignette. Aucun texte, aucune enseigne lisible, aucun personnage reconnaissable. Style : Affiche de voyage des années 1930, grands aplats, ombres simples, léger grain d'impression ; mer #BFE0DC, marine #12314F, sable #F4DFB4, corail #E8603C, forêt #3F8F7B, or #D7A33E.
@@ -309,7 +314,7 @@ Style du jeu, déjà repris dans chaque prompt : Affiche de voyage des années 1
 
 - Fichier : `espion-lieu-travail.webp`
 - Emplacement : Décor des lieux de la famille « Travail »
-- Dimensions : 1500 × 1000 px
+- Dimensions : 1200 × 900 px
 - Transparence : non
 
 > Chantier et bâtiment de bureaux au matin, grue corail, grandes vitres, ciel clair. Paysage horizontal ; le sujet principal tient dans le carré central, car l'image est aussi recadrée en vignette. Aucun texte, aucune enseigne lisible, aucun personnage reconnaissable. Style : Affiche de voyage des années 1930, grands aplats, ombres simples, léger grain d'impression ; mer #BFE0DC, marine #12314F, sable #F4DFB4, corail #E8603C, forêt #3F8F7B, or #D7A33E.
@@ -318,7 +323,7 @@ Style du jeu, déjà repris dans chaque prompt : Affiche de voyage des années 1
 
 - Fichier : `espion-lieu-histoire.webp`
 - Emplacement : Décor des lieux de la famille « Histoire »
-- Dimensions : 1500 × 1000 px
+- Dimensions : 1200 × 900 px
 - Transparence : non
 
 > Château fort sur une colline, pyramides au loin, drapeaux unis, ciel doré. Paysage horizontal ; le sujet principal tient dans le carré central, car l'image est aussi recadrée en vignette. Aucun texte, aucune enseigne lisible, aucun personnage reconnaissable. Style : Affiche de voyage des années 1930, grands aplats, ombres simples, léger grain d'impression ; mer #BFE0DC, marine #12314F, sable #F4DFB4, corail #E8603C, forêt #3F8F7B, or #D7A33E.
@@ -327,7 +332,7 @@ Style du jeu, déjà repris dans chaque prompt : Affiche de voyage des années 1
 
 - Fichier : `espion-lieu-ailleurs.webp`
 - Emplacement : Décor des lieux de la famille « Ailleurs »
-- Dimensions : 1500 × 1000 px
+- Dimensions : 1200 × 900 px
 - Transparence : non
 
 > Station spatiale au-dessus d'une planète, base sur une lune, étoiles, tons marine et corail. Paysage horizontal ; le sujet principal tient dans le carré central, car l'image est aussi recadrée en vignette. Aucun texte, aucune enseigne lisible, aucun personnage reconnaissable. Style : Affiche de voyage des années 1930, grands aplats, ombres simples, léger grain d'impression ; mer #BFE0DC, marine #12314F, sable #F4DFB4, corail #E8603C, forêt #3F8F7B, or #D7A33E.
@@ -340,7 +345,7 @@ Style du jeu, déjà repris dans chaque prompt : Plateau de jeu télé explosif,
 
 - Fichier : `card-front.webp`
 - Emplacement : Carte du jeu dans la grille, puis plein écran à l'ouverture
-- Dimensions : 1080 × 1536 px
+- Dimensions : 1020 × 1448 px
 - Transparence : non
 
 > Micro géant à lunettes de soleil qui saute au milieu d'un plateau télé, cadre d'ampoules allumées, rayons cyan et magenta, confettis. Affiche verticale. Sujet fort dans les deux tiers du haut ; le tiers du bas est sombre et calme, car le nom du jeu y est écrit. Aucun texte, aucun logo dans l'image. Style : Plateau de jeu télé explosif, rendu vectoriel brillant, couleurs saturées, reflets ; bleu studio #1226AA, cyan #21D4FD, magenta #FF2E93, citron #D9FF3F, ampoules #FFE9A8.
@@ -349,7 +354,7 @@ Style du jeu, déjà repris dans chaque prompt : Plateau de jeu télé explosif,
 
 - Fichier : `hero-front.webp`
 - Emplacement : Fond de l'écran-titre
-- Dimensions : 1290 × 2796 px
+- Dimensions : 2796 × 1290 px
 - Transparence : non
 
 > Plateau de jeu télé vide : estrade ronde en perspective au milieu, rideau d'ampoules, rayons de projecteurs cyan et magenta, sol brillant. Décor vertical seul : aucun personnage, aucun animal, aucun texte, aucun logo. Le tiers du haut (logo) et le quart du bas (boutons) restent calmes et peu contrastés ; le centre laisse la place à un élément animé ajouté par l'app. Style : Plateau de jeu télé explosif, rendu vectoriel brillant, couleurs saturées, reflets ; bleu studio #1226AA, cyan #21D4FD, magenta #FF2E93, citron #D9FF3F, ampoules #FFE9A8.
@@ -358,7 +363,7 @@ Style du jeu, déjà repris dans chaque prompt : Plateau de jeu télé explosif,
 
 - Fichier : `front-mascotte.webp`
 - Emplacement : Mascotte Micro Max, animée
-- Dimensions : 1000 × 1300 px
+- Dimensions : 1000 × 1200 px
 - Transparence : oui
 
 > Micro Max : micro rétro chromé vivant, grille ronde en guise de tête, grandes lunettes de soleil magenta, sourire éclatant, petits bras gantés levés, petites jambes et baskets citron. Sujet unique, entier, centré, avec une petite marge de 4 % ; fond totalement transparent, aucune ombre portée au sol, aucun texte. Style : Plateau de jeu télé explosif, rendu vectoriel brillant, couleurs saturées, reflets ; bleu studio #1226AA, cyan #21D4FD, magenta #FF2E93, citron #D9FF3F, ampoules #FFE9A8.
@@ -371,7 +376,7 @@ Style du jeu, déjà repris dans chaque prompt : Bande dessinée pop art des ann
 
 - Fichier : `card-interdits.webp`
 - Emplacement : Carte du jeu dans la grille, puis plein écran à l'ouverture
-- Dimensions : 1080 × 1536 px
+- Dimensions : 1020 × 1448 px
 - Transparence : non
 
 > Main de bande dessinée qui écrase un énorme buzzer rouge au visage surpris, éclat jaune en étoile et trames de points cyan. Aucune onomatopée écrite. Affiche verticale. Sujet fort dans les deux tiers du haut ; le tiers du bas est sombre et calme, car le nom du jeu y est écrit. Aucun texte, aucun logo dans l'image. Style : Bande dessinée pop art des années 1960, contours noirs épais, trames de points, quatre couleurs d'imprimerie ; papier #FFFDF2, encre #111111, jaune #FFE100, cyan #00AEEF, magenta #EC008C, rouge #ED1C24.
@@ -389,7 +394,7 @@ Style du jeu, déjà repris dans chaque prompt : Bande dessinée pop art des ann
 
 - Fichier : `interdits-heros.webp`
 - Emplacement : Buzzer héros, s'écrase quand on appuie
-- Dimensions : 1400 × 1176 px
+- Dimensions : 1200 × 1100 px
 - Transparence : oui
 
 > Énorme buzzer rouge vu de face, un peu de dessus : dôme brillant avec grands yeux ronds et bouche ouverte malicieuse, socle noir et jaune, contour noir épais. Le socle touche presque le bord du bas. Sujet unique, entier, centré, avec une petite marge de 4 % ; fond totalement transparent, aucune ombre portée au sol, aucun texte. Style : Bande dessinée pop art des années 1960, contours noirs épais, trames de points, quatre couleurs d'imprimerie ; papier #FFFDF2, encre #111111, jaune #FFE100, cyan #00AEEF, magenta #EC008C, rouge #ED1C24.
@@ -402,7 +407,7 @@ Style du jeu, déjà repris dans chaque prompt : Affiche de théâtre à l'itali
 
 - Fichier : `card-mimes.webp`
 - Emplacement : Carte du jeu dans la grille, puis plein écran à l'ouverture
-- Dimensions : 1080 × 1536 px
+- Dimensions : 1020 × 1448 px
 - Transparence : non
 
 > Mime en marinière, visage blanc, pris dans une boîte invisible sous un projecteur, rideaux de velours rouge ouverts autour. Affiche verticale. Sujet fort dans les deux tiers du haut ; le tiers du bas est sombre et calme, car le nom du jeu y est écrit. Aucun texte, aucun logo dans l'image. Style : Affiche de théâtre à l'italienne des années 1920, gouache et dorures, lumière de projecteur ; velours #A3142B, or #E0A93B, crème #FFF3DC, planches #8A5A33, bleu nuit #1C2A4A.
@@ -420,7 +425,7 @@ Style du jeu, déjà repris dans chaque prompt : Affiche de théâtre à l'itali
 
 - Fichier : `mimes-pierrot.webp`
 - Emplacement : Mascotte Pierrot, animée
-- Dimensions : 1000 × 1300 px
+- Dimensions : 1000 × 1400 px
 - Transparence : oui
 
 > Pierrot, mime en pied : visage blanc, larme dessinée, béret noir, marinière rayée, bretelles, gants blancs, mains à plat contre une vitre invisible. Sujet unique, entier, centré, avec une petite marge de 4 % ; fond totalement transparent, aucune ombre portée au sol, aucun texte. Style : Affiche de théâtre à l'italienne des années 1920, gouache et dorures, lumière de projecteur ; velours #A3142B, or #E0A93B, crème #FFF3DC, planches #8A5A33, bleu nuit #1C2A4A.
@@ -433,7 +438,7 @@ Style du jeu, déjà repris dans chaque prompt : Affiche de fête d'été, dégr
 
 - Fichier : `card-action-verite.webp`
 - Emplacement : Carte du jeu dans la grille, puis plein écran à l'ouverture
-- Dimensions : 1080 × 1536 px
+- Dimensions : 1020 × 1448 px
 - Transparence : non
 
 > Bouteille de limonade couchée qui tourne au milieu d'une petite table ronde sur un toit, traînées de lumière circulaires, guirlandes d'ampoules, ville au couchant. Affiche verticale. Sujet fort dans les deux tiers du haut ; le tiers du bas est sombre et calme, car le nom du jeu y est écrit. Aucun texte, aucun logo dans l'image. Style : Affiche de fête d'été, dégradés chauds, formes rondes, grain léger ; couchant #FF7A2F, #FF3D5E et #FFC445, nuit chaude #3A0D22, crème #FFEBD2.
@@ -451,7 +456,7 @@ Style du jeu, déjà repris dans chaque prompt : Affiche de fête d'été, dégr
 
 - Fichier : `action-verite-bouteille.webp`
 - Emplacement : Bouteille qui tourne au centre du cercle
-- Dimensions : 476 × 1400 px
+- Dimensions : 1200 × 1200 px
 - Transparence : oui
 
 > Bouteille en verre bordeaux vue exactement du dessus, posée à plat, verticale dans l'image : goulot et capsule dorée vers le HAUT, étiquette crème avec un croissant de lune, reflet sur un côté. Parfaitement droite et centrée, car elle tourne autour du centre de l'image. Le goulot touche presque le bord du haut, le fond de la bouteille le bord du bas. Aucun texte, aucune ombre, fond totalement transparent. Style : Affiche de fête d'été, dégradés chauds, formes rondes, grain léger ; couchant #FF7A2F, #FF3D5E et #FFC445, nuit chaude #3A0D22, crème #FFEBD2.
@@ -464,7 +469,7 @@ Style du jeu, déjà repris dans chaque prompt : Illustration tropicale en papie
 
 - Fichier : `card-jamais.webp`
 - Emplacement : Carte du jeu dans la grille, puis plein écran à l'ouverture
-- Dimensions : 1080 × 1536 px
+- Dimensions : 1020 × 1448 px
 - Transparence : non
 
 > Toucan malicieux au bec mangue sur une branche, une aile devant le bec comme pour garder un secret, grandes feuilles, lagon et noix de coco. Affiche verticale. Sujet fort dans les deux tiers du haut ; le tiers du bas est sombre et calme, car le nom du jeu y est écrit. Aucun texte, aucun logo dans l'image. Style : Illustration tropicale en papier découpé, formes organiques sans angle droit, couleurs franches ; lagon #14B8A6, jungle #0B6B4F, hibiscus #FF4F79, mangue #FFB238, sable #FFF1D0.
@@ -482,7 +487,7 @@ Style du jeu, déjà repris dans chaque prompt : Illustration tropicale en papie
 
 - Fichier : `jamais-toucan.webp`
 - Emplacement : Mascotte Coco, animée sur plusieurs écrans
-- Dimensions : 1200 × 1200 px
+- Dimensions : 1000 × 1100 px
 - Transparence : oui
 
 > Coco le toucan, de profil tourné vers la DROITE, perché sur une courte branche en bas de l'image : plumage bleu-vert très sombre, poitrail sable, grand bec mangue et hibiscus, huppe rose, œil cerclé de bleu, air complice. Sujet unique, entier, centré, avec une petite marge de 4 % ; fond totalement transparent, aucune ombre portée au sol, aucun texte. Style : Illustration tropicale en papier découpé, formes organiques sans angle droit, couleurs franches ; lagon #14B8A6, jungle #0B6B4F, hibiscus #FF4F79, mangue #FFB238, sable #FFF1D0.

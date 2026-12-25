@@ -68,7 +68,7 @@ export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { 
         <Txt style={styles.tagline}>{S.tagline}</Txt>
         <View style={styles.titleArt}>
           <Animated.View style={man}>
-            <ArtSlot slot="imposteur.masque" fit="contain" style={{ width: art, height: art * 1.15 }}><MaskMan size={art} /></ArtSlot>
+            <ArtSlot slot="imposteur.masque" fit="contain" zoom={1.1} style={{ width: art, height: art * 1.15 }}><MaskMan size={art} /></ArtSlot>
           </Animated.View>
         </View>
         <View style={styles.titleButtons}>

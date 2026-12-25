@@ -48,7 +48,7 @@ export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { 
           <View style={{ width: s, height: s, alignItems: 'center', justifyContent: 'center' }}><View style={StyleSheet.absoluteFill}><Table size={s} /></View><Animated.View style={turn}><Bottle length={s * 0.74} /></Animated.View></View>
         </View>
         <View style={{ width: '100%', maxWidth: 480, paddingHorizontal: 20, gap: 13 }}>
-          <P center style={{ color: '#fff', textShadowColor: 'rgba(51,9,29,0.8)', textShadowRadius: 6 }}>{S.tagline}</P>
+          <View style={styles.tagline}><P center style={{ color: '#fff' }}>{S.tagline}</P></View>
           {canResume ? <Pill label={S.resume} icon="play" onPress={onResume} testID="resume" /> : null}
           <Pill label={S.play} tone={canResume ? 'nuit' : 'or'} onPress={onPlay} testID="play" />
           <Pill small tone="nuit" label={S.rules} icon="help" onPress={onRules} testID="rules" />
@@ -117,7 +117,7 @@ export function CustomScreen({ custom, onBack }: { custom: CustomCards; onBack: 
           <Pill small label={S.add} icon="plus" onPress={submit} disabled={text.trim().length === 0} testID="custom-add" />
           <P style={{ fontSize: 14.5, lineHeight: 19 }}>{S.mineHelp}</P>
         </Sheet>
-        {custom.cards.length === 0 ? <View style={{ alignItems: 'center', gap: 6 }}><Bottle length={120} /><P center style={{ color: '#fff' }}>{S.empty}</P></View> : null}
+        {custom.cards.length === 0 ? <View style={{ alignItems: 'center', gap: 6 }}><Bottle length={120} /><View style={styles.tagline}><P center style={{ color: '#fff' }}>{S.empty}</P></View></View> : null}
         {[...custom.cards].reverse().map((c) => (
           <View key={c.id} style={styles.mine}>
             <KindIcon kind={c.kind === 'action' ? 'action' : 'verite'} size={24} color={T.ink} />
@@ -238,6 +238,7 @@ export function useEditor() {
 
 const styles = StyleSheet.create({
   corner: { position: 'absolute', left: 12, width: 50, height: 50, borderRadius: 25, backgroundColor: T.cream, alignItems: 'center', justifyContent: 'center', zIndex: 3 },
+  tagline: { alignSelf: 'center', backgroundColor: 'rgba(51,9,29,0.78)', borderRadius: 20, paddingHorizontal: 16, paddingVertical: 7 },
   logo: { fontFamily: T.title, color: T.gold, textAlign: 'center', paddingHorizontal: 8, transform: [{ rotate: '-4deg' }], textShadowColor: T.ink, textShadowOffset: { width: 3, height: 4 }, textShadowRadius: 1 },
   plus: { width: 52, height: 52, borderRadius: 26, borderWidth: 3, borderStyle: 'dashed', borderColor: T.cream, backgroundColor: 'rgba(51,9,29,0.5)', alignItems: 'center', justifyContent: 'center' },
   level: { alignItems: 'center', justifyContent: 'center', borderWidth: 5, paddingHorizontal: 2 },

@@ -65,7 +65,7 @@ const ARMS: Record<Pose, { d: string; hands: [number, number][] }> = {
 export const Pierrot = memo(function Pierrot({ size, pose = 'mur' }: { size: number; pose?: Pose }) {
   const arm = ARMS[pose];
   return (
-    <ArtSlot slot="mimes.pierrot" fit="contain" style={{ width: size, height: size * 1.3 }}>
+    <ArtSlot slot="mimes.pierrot" fit="contain" zoom={1.12} style={{ width: size, height: size * 1.3 }}>
       <Svg width={size} height={size * 1.3} viewBox="0 0 200 260">
         <Defs><ClipPath id="buste"><Path d="M70 116Q100 104 130 116L136 190H64Z" /></ClipPath></Defs>
         <Path d="M68 186H132L128 246H106L100 206L94 246H72Z" fill="#232733" /><Path d="M66 246H96V254H58Q58 248 66 246ZM104 246H134Q142 248 142 254H104Z" fill="#0F1118" />

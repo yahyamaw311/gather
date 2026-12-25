@@ -16,7 +16,7 @@ export const espion: GameModule = {
     keywords: ['lieu', 'questions', 'voyage', 'accusation', 'rôle'],
     background: T.sea,
     darkStatusBar: true,
-    label: { color: T.navy, onImage: T.paper, font: T.title, size: 22 },
+    label: { color: T.navy, onImage: T.paper, scrim: T.ink, font: T.title, size: 22 },
   },
   Card,
   sounds,

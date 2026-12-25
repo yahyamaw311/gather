@@ -9,6 +9,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { audio } from '@/core/audio/engine';
 import { stopNarration } from '@/core/audio/narrator';
+import { useSettings } from '@/core/settings/store';
+import { prefetchArt } from '@/core/ui/ArtSlot';
 import { useAppFonts } from '@/core/ui/fonts';
 import { GAMES } from '@/games/registry';
 import { LaunchProvider } from '@/hub/LaunchProvider';
@@ -22,6 +24,7 @@ const ALL_SOUNDS = [hubSounds, ...GAMES.map((g) => g.sounds)].flatMap((bank) => 
 
 export default function RootLayout() {
   const ready = useAppFonts(ALL_FONTS);
+  const artStyle = useSettings((s) => s.artStyle);
 
   useEffect(() => {
     audio.init();
@@ -44,6 +47,10 @@ export default function RootLayout() {
     // Après les polices : la centaine de sons ne doit pas ralentir l'ouverture.
     void audio.prefetch(ALL_SOUNDS);
   }, [ready]);
+
+  useEffect(() => {
+    if (ready) void prefetchArt(artStyle);
+  }, [ready, artStyle]);
 
   if (!ready) return null;
   return (

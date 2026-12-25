@@ -45,6 +45,12 @@ export const common = defineStrings({
     },
     settings: {
       title: 'Réglages',
+      art: 'Style des images',
+      artSub: 'Pour l’accueil et les neuf jeux',
+      artStyles: {
+        pellicule: { name: 'Pellicule', hint: 'Relief et lumière de cinéma' },
+        serigraphie: { name: 'Sérigraphie', hint: 'Encres et grain d’affiche' },
+      },
       music: 'Musique',
       musicSub: 'Ambiances de chaque jeu',
       effects: 'Effets sonores',

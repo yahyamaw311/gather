@@ -15,7 +15,7 @@ export const actionVerite: GameModule = {
     moods: ['rire', 'confidences'],
     keywords: ['bouteille', 'défi', 'gage', 'fête', 'vérité'],
     background: T.night,
-    label: { color: T.gold, font: T.title, size: 18 },
+    label: { color: T.gold, scrim: '#23061A', font: T.title, size: 18 },
   },
   Card,
   sounds,

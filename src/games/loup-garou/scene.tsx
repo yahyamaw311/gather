@@ -175,6 +175,12 @@ function Mist({ light, mist }: { light: Light; mist: SharedValue<number> }) {
   return <Animated.View style={[styles.mist, { bottom: '13%' }, style]}><MistBank color={COLORS[light].mist} id={`vb-b2-${light}`} /></Animated.View>;
 }
 
+/** La brume seule, qui glisse devant le décor fourni de l'écran-titre. */
+export function DriftingMist() {
+  const mist = useLoop(23000, { rest: 0.5 });
+  return <View style={[StyleSheet.absoluteFill, { overflow: 'hidden', pointerEvents: 'none' }]}><Mist light="nuit" mist={mist} /></View>;
+}
+
 function World({ light, drift, mist }: { light: Light; drift: SharedValue<number>; mist: SharedValue<number> }) {
   const a = useAnimatedStyle(() => ({ transform: [{ translateX: interpolate(mist.value, [0, 1], [-70, 60]) }] }));
   const c = COLORS[light];

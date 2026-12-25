@@ -49,7 +49,7 @@ export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { 
       <View style={[styles.title, { paddingTop: insets.top + 60, paddingBottom: insets.bottom + 18 }]}>
         <Animated.View entering={ZoomIn.duration(420)}><Globe size={g} /></Animated.View>
         <View accessible accessibilityRole="header" accessibilityLabel={S.name} style={styles.logoBox}>
-          <Txt maxFontSizeMultiplier={1} style={[styles.logo, { fontSize: f * 1.32, lineHeight: f * 1.4, letterSpacing: f * 0.3 }]}>TERRA</Txt>
+          <View style={[styles.logoLine, styles.logoTop]}><Txt maxFontSizeMultiplier={1} style={[styles.logo, { fontSize: f * 1.16, lineHeight: f * 1.24, letterSpacing: f * 0.3, marginRight: -f * 0.3 }]}>TERRA</Txt></View>
           <View style={styles.logoLine}><Txt numberOfLines={1} maxFontSizeMultiplier={1} style={[styles.logo, { fontSize: f, lineHeight: f * 1.15, color: '#FFFFFF', letterSpacing: f * 0.08 }]}>INCOGNITO</Txt></View>
         </View>
         <View style={styles.tagline}><P center>{S.tagline}</P></View>
@@ -357,12 +357,13 @@ export function EndScreen({ state, onReplay, onSetup, onQuit, onRules }: PlayPro
 }
 
 const styles = StyleSheet.create({
-  tagline: { marginTop: 10, maxWidth: 340, backgroundColor: 'rgba(255,250,236,0.86)', borderRadius: 6, paddingHorizontal: 14, paddingVertical: 6 },
+  tagline: { marginTop: 10, maxWidth: 340, backgroundColor: T.paper, borderRadius: 6, paddingHorizontal: 14, paddingVertical: 6 },
   fill: { flex: 1, zIndex: 0, backgroundColor: T.sea },
   corner: { position: 'absolute', left: 12, width: 50, height: 50, borderRadius: 25, alignItems: 'center', justifyContent: 'center', backgroundColor: T.paper, borderWidth: 3, borderColor: T.navy, zIndex: 3 },
   title: { flex: 1, alignItems: 'center', paddingHorizontal: 16 },
   logoBox: { alignItems: 'center', marginTop: -10 },
   logo: { fontFamily: T.title, color: T.navy, textAlign: 'center', paddingTop: 6 },
+  logoTop: { backgroundColor: T.paper, marginBottom: -3 },
   logoLine: { backgroundColor: '#C94722', paddingHorizontal: 16, borderRadius: 6 },
   manage: { width: 74, height: 92, borderWidth: 2.5, borderStyle: 'dashed', borderColor: T.navy, alignItems: 'center', justifyContent: 'center', borderRadius: 6 },
   open: { backgroundColor: T.paper, borderRadius: 14, borderWidth: 4, borderColor: T.navy, padding: 2, alignItems: 'center', overflow: 'hidden' },

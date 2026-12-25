@@ -23,6 +23,8 @@ export interface GameManifest {
     color: string;
     /** Couleur quand une image remplace l'illustration : le bas des affiches fournies est sombre. */
     onImage?: string;
+    /** Couleur du voile posé sous le nom quand une image est fournie. */
+    scrim: string;
     font: string;
     size: number;
   };

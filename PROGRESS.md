@@ -12,7 +12,7 @@
 
 ## Reste à faire
 - Rien dans le code. Sur un vrai téléphone : inclinaison de Tête d'affiche, sons, voix du narrateur, vibrations. L'iPhone n'a jamais été essayé.
-- Images : les 47 fichiers de `IMAGES_A_GENERER.md`. Sans eux, l'app utilise ses illustrations.
+- Images : les 47 emplacements sont fournis en deux styles, au choix dans les réglages. Aucune image ne manque.
 
 ## Pièges connus en natif
 - Une page dont le décor est à `zIndex: -1` doit avoir `zIndex: 0`. Sinon le décor passe derrière sa couleur de fond. Le web ne montre pas ce défaut.
@@ -23,4 +23,5 @@
 ## Reprendre le travail
 - Le modèle à suivre pour un jeu est `src/games/imposteur/`.
 - Sons déjà générés pour les 9 jeux (dossier `assets/` de chaque jeu).
+- Images : `src/assets/images-par-style.ts` (une ligne par image et par style), affichées par `ArtSlot`. Contrôle : `npm run assets`.
 - Parties jouées par un robot : `npx expo start --web --port 8099`, puis `node e2e/<jeu>.mjs`. Captures dans `e2e/captures/`.

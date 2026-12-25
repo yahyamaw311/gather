@@ -51,7 +51,7 @@ export const Island = memo(function Island({ width: w, height: h, leaves = true 
 /** Coco, le toucan. */
 export const Toucan = memo(function Toucan({ size, mood = 'content' }: { size: number; mood?: 'content' | 'surpris' }) {
   return (
-    <ArtSlot slot="jamais.toucan" fit="contain" style={{ width: size, height: size }}>
+    <ArtSlot slot="jamais.toucan" fit="contain" zoom={1.16} style={{ width: size, height: size }}>
       <Svg width={size} height={size} viewBox="0 0 200 200">
         <Path d="M12 176H176" stroke="#8A5A33" strokeWidth={13} strokeLinecap="round" /><Path d="M48 118Q22 150 30 190L58 184Q60 150 78 140Z" fill="#0B2B2A" />
         <Path d="M46 90Q42 34 92 32Q136 32 136 84Q140 150 96 168Q50 164 46 90Z" fill="#12383A" /><Path d="M80 62Q124 50 128 92Q128 132 100 138Q74 128 74 92Z" fill={T.sand} />

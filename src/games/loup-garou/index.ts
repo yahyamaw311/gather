@@ -15,7 +15,7 @@ export const loupGarou: GameModule = {
     moods: ['bluff', 'frisson'],
     keywords: ['village', 'nuit', 'loup', 'voyante', 'sorcière', 'rôles', 'narrateur'],
     background: T.night,
-    label: { color: T.moon, font: T.title, size: 32 },
+    label: { color: T.moon, scrim: T.deep, font: T.title, size: 32 },
   },
   Card,
   sounds,

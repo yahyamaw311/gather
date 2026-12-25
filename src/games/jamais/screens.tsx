@@ -186,7 +186,7 @@ export function useEditor() {
 
 const styles = StyleSheet.create({
   winner: { fontFamily: T.text, fontSize: 18, lineHeight: 23, color: T.ink, backgroundColor: '#FFFAEC', borderRadius: 12, paddingHorizontal: 9, marginTop: -7, overflow: 'hidden' },
-  tagline: { alignSelf: 'center', backgroundColor: 'rgba(255,241,208,0.86)', borderRadius: 22, borderTopLeftRadius: 17, paddingHorizontal: 16, paddingVertical: 7 },
+  tagline: { alignSelf: 'center', backgroundColor: T.sand, borderRadius: 22, borderTopLeftRadius: 17, paddingHorizontal: 16, paddingVertical: 7 },
   corner: { position: 'absolute', left: 12, width: 50, height: 50, borderRadius: 27, borderTopRightRadius: 22, backgroundColor: T.sand, alignItems: 'center', justifyContent: 'center', zIndex: 3 },
   plus: { width: 52, height: 52, borderRadius: 27, borderTopRightRadius: 21, borderWidth: 3, borderStyle: 'dashed', borderColor: T.ink, backgroundColor: 'rgba(255,241,208,0.75)', alignItems: 'center', justifyContent: 'center' },
   tick: { position: 'absolute', right: 2, top: -5, width: 28, height: 28, borderRadius: 14, backgroundColor: T.jungle, alignItems: 'center', justifyContent: 'center', zIndex: 2 },

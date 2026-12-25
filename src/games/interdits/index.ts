@@ -16,7 +16,7 @@ export const interdits: GameModule = {
     keywords: ['tabou', 'buzzer', 'deviner', 'équipes', 'bd'],
     background: T.cyan,
     darkStatusBar: true,
-    label: { color: T.ink, onImage: T.yellow, font: T.title, size: 34 },
+    label: { color: T.ink, onImage: T.yellow, scrim: T.ink, font: T.title, size: 34 },
   },
   Card,
   sounds,

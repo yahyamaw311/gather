@@ -1,6 +1,7 @@
 import { memo, useCallback, useRef } from 'react';
 import { StyleSheet, View, type ViewInstance } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
+import Svg, { Defs, LinearGradient, Rect as SvgRect, Stop } from 'react-native-svg';
 
 import { ArtSlot } from '@/core/ui/ArtSlot';
 import { Icon } from '@/core/ui/icons';
@@ -8,7 +9,7 @@ import { useLoop, useToggle } from '@/core/ui/motion';
 import { Tap } from '@/core/ui/Tap';
 import { Txt } from '@/core/ui/Txt';
 import type { GameModule } from '@/games/types';
-import { IMAGES, type ImageSlot } from '@/assets/images';
+import { hasImage, type ImageSlot } from '@/assets/images';
 import { common } from '@/i18n/common';
 import type { Rect } from '@/core/shell/launch';
 import { H } from './theme';
@@ -81,10 +82,12 @@ export const GameCard = memo(function GameCard({ game, width, index, favorite, h
 
 export function CardLabel({ game, width }: { game: GameModule; width: number }) {
   const { manifest } = game;
-  const { font, size, onImage } = manifest.label;
-  const color = (IMAGES[`card.${manifest.id}` as ImageSlot] ? onImage : null) ?? manifest.label.color;
+  const { font, size, onImage, scrim } = manifest.label;
+  const image = hasImage(`card.${manifest.id}` as ImageSlot);
+  const color = (image ? onImage : null) ?? manifest.label.color;
   return (
     <View style={styles.label}>
+      {image ? <Scrim id={`voile-${manifest.id}`} color={scrim} /> : null}
       <Txt
         numberOfLines={2}
         maxFontSizeMultiplier={1}
@@ -106,6 +109,22 @@ export function CardLabel({ game, width }: { game: GameModule; width: number }) 
   );
 }
 
+/** Voile en dégradé : le nom reste lisible, quel que soit le détail de l'image derrière lui. */
+const Scrim = memo(function Scrim({ id, color }: { id: string; color: string }) {
+  return (
+    <View style={styles.scrim}>
+      <Svg width="100%" height="100%">
+        <Defs>
+          <LinearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor={color} stopOpacity={0} /><Stop offset="0.42" stopColor={color} stopOpacity={0.72} /><Stop offset="1" stopColor={color} stopOpacity={0.96} />
+          </LinearGradient>
+        </Defs>
+        <SvgRect width="100%" height="100%" fill={`url(#${id})`} />
+      </Svg>
+    </View>
+  );
+});
+
 const styles = StyleSheet.create({
   shadow: { borderRadius: 22, boxShadow: '0px 6px 14px rgba(22,48,44,0.28)' },
   card: { borderRadius: 22, overflow: 'hidden' },
@@ -117,6 +136,7 @@ const styles = StyleSheet.create({
   heartDisc: { width: 34, height: 34, borderRadius: 17, backgroundColor: 'rgba(255,250,239,0.92)', alignItems: 'center', justifyContent: 'center' },
   heartOn: { backgroundColor: H.tomato },
   label: { position: 'absolute', left: 11, right: 9, bottom: 10, gap: 6 },
+  scrim: { position: 'absolute', left: -11, right: -9, top: -46, bottom: -10 },
   meta: { flexDirection: 'row', gap: 5, flexWrap: 'wrap' },
   pill: {
     flexDirection: 'row', alignItems: 'center', gap: 3, backgroundColor: 'rgba(255,250,239,0.94)',

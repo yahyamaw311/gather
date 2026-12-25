@@ -1,12 +1,9 @@
-import type { ImageSource } from 'expo-image';
+import { ART_STYLES, IMAGES_PAR_STYLE, type ArtStyle } from './images-par-style';
 
 /**
- * Registre central des images fournies.
- *
- * `null` = l'illustration SVG intégrée est utilisée. Pour la remplacer : déposer le fichier dans
- * assets/images/ puis ajouter UNE ligne ici, par exemple
- *   'card.imposteur': require('../../assets/images/card-imposteur.webp'),
- * Les noms, dimensions et prompts de chaque image sont dans IMAGES_A_GENERER.md.
+ * Emplacements d'images de l'app. Les fichiers sont branchés dans images-par-style.ts : une ligne par
+ * emplacement et par style. Un emplacement sans fichier garde l'illustration SVG dessinée dans le code.
+ * Les noms, dimensions et prompts sont dans IMAGES_A_GENERER.md.
  */
 export const IMAGE_SLOTS = [
   'hub.table',
@@ -26,12 +23,8 @@ export const IMAGE_SLOTS = [
 
 export type ImageSlot = (typeof IMAGE_SLOTS)[number];
 
-const none = Object.fromEntries(IMAGE_SLOTS.map((slot) => [slot, null])) as Record<ImageSlot, null>;
+/** Image d'un emplacement dans un style, ou null pour garder l'illustration du code. */
+export const imageFor = (slot: ImageSlot, style: ArtStyle): number | null => IMAGES_PAR_STYLE[style][slot] ?? null;
 
-export const IMAGES: Record<ImageSlot, ImageSource | number | null> = {
-  ...none,
-  // Remplacements : une ligne par image fournie.
-};
-
-/** Vrai si une image est fournie : l'illustration de secours n'est alors pas dessinée dessous. */
-export const hasImage = (slot: ImageSlot): boolean => (IMAGES[slot] ?? null) !== null;
+/** Vrai si l'emplacement a ses images : l'illustration de secours n'est alors pas dessinée dessous. */
+export const hasImage = (slot: ImageSlot): boolean => ART_STYLES.every((style) => imageFor(slot, style) !== null);

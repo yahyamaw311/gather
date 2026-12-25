@@ -68,7 +68,7 @@ export const Bulbs = memo(function Bulbs({ width, height, lit = 1, hot = false }
 /** Micro Max : illustration de secours, remplacée par front.mascotte si elle est fournie. */
 export const MicroMax = memo(function MicroMax({ size }: { size: number }) {
   return (
-    <ArtSlot slot="front.mascotte" fit="contain" style={{ width: size, height: size * 1.3 }}>
+    <ArtSlot slot="front.mascotte" fit="contain" zoom={1.24} style={{ width: size, height: size * 1.3 }}>
       <Svg width={size} height={size * 1.3} viewBox="0 0 200 260">
         <Path d="M56 150Q14 158 22 112M144 150Q190 150 182 98" stroke={T.night} strokeWidth={11} fill="none" strokeLinecap="round" /><Circle cx={22} cy={106} r={13} fill="#fff" stroke={T.night} strokeWidth={5} /><Circle cx={182} cy={92} r={13} fill="#fff" stroke={T.night} strokeWidth={5} />
         <Path d="M72 128H128L120 236H80Z" fill={T.pink} stroke={T.night} strokeWidth={6} strokeLinejoin="round" /><Path d="M66 122H134V142H66Z" fill={T.lime} stroke={T.night} strokeWidth={6} strokeLinejoin="round" />
