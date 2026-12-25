@@ -82,3 +82,22 @@ Choix faits quand le cahier des charges laissait une latitude. Le plus récent e
 - Une carte passée va sous la pile. Passer est illimité, mais le temps continue. Une faute se règle de la même façon.
 - L'acte finit avec la dernière carte. Le temps restant est perdu et l'équipe suivante ouvre l'acte suivant.
 - Égalité finale : un rappel mimé de 9 cartes, entre les équipes en tête seulement. Le nombre impair empêche une nouvelle égalité à deux.
+
+## Cartes personnelles et niveaux (Tourne-Minuit et L'Île Jamais)
+- Trois niveaux : Famille, Amis, Audacieux. « Amis » reprend aussi les cartes Famille, « Audacieux » reprend celles d'Amis. Une partie Famille ne montre jamais une carte des autres niveaux.
+- Les cartes écrites par le groupe restent sur le téléphone (200 au maximum par jeu, 140 caractères) et sortent environ une fois sur trois. On peut les couper d'une touche.
+- Aucun jeu ne parle d'alcool, ni comme règle, ni comme gage.
+
+## Tourne-Minuit (Action ou vérité)
+- **La bouteille obéit à une vraie équation de mouvement** : frottement sec de la table et frottement de l'air. L'angle est calculé par la solution exacte, donc l'arrêt est le même à 30 ou à 120 images par seconde. Le geste du doigt donne la vitesse ; un aléa de ±10 % empêche de viser.
+- **Tirage au hasard** : des lampions s'allument tour à tour. Les personnes les moins appelées ont deux chances, et personne ne passe deux fois de suite (sauf à deux).
+- **Une soirée a une fin** : 12, 20 ou 32 tours, de 20 h à minuit. Le ciel passe du couchant à la nuit. À minuit, chacun reçoit un titre bienveillant.
+- **Passer** est toujours possible, sans gage. Une autre carte peut être demandée une fois par tour.
+- Un chrono apparaît quand la carte donne une durée.
+
+## L'Île Jamais (Je n'ai jamais)
+- Deux modes : noix de coco (un aveu en coûte une, la dernière personne qui en garde gagne) ou aventures (un aveu rapporte un point, sur 15, 20 ou 30 cartes).
+- Balayer à droite valide la carte et les aveux ; balayer à gauche la saute sans rien compter. Des boutons font la même chose.
+- Les dernières personnes tombées sur la même carte partagent la victoire.
+- La dernière carte peut être annulée, y compris juste après une chute.
+- Aux points, les personnes les plus sages ont aussi leur mention : ne rien avoir fait n'est pas perdre.

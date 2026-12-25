@@ -7,7 +7,7 @@
 | 3. Valbrume (loup-garou) | Fait |
 | 4. Double Fond (undercover) et Terra Incognito (espion) | Fait |
 | 5. Tête d'affiche (front), BZZT ! (interdits), Les Trois Coups (mimes) | Fait |
-| 6. Tourne-Minuit (action ou vérité) et L'Île Jamais (je n'ai jamais) | À faire |
+| 6. Tourne-Minuit (action ou vérité) et L'Île Jamais (je n'ai jamais) | Fait |
 | 7. Passe finale, documentation, vérifications | À faire |
 
 ## Reprendre le travail

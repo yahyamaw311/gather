@@ -18,7 +18,7 @@ un hypnotiseur; un funambule; une photographe; un coiffeur bavard; un somnambule
 changer une ampoule; promener un chien trop fort; faire une crêpe; se brosser les dents; monter une tente; passer l’aspirateur; chercher ses clés; repasser une chemise; tondre la pelouse; changer une couche
 arroser les plantes; enfiler un pantalon trop serré; se maquiller; se raser; laver une voiture; traire une vache; planter un clou; scier une planche; peindre un plafond; pousser une voiture en panne
 ouvrir un bocal récalcitrant; éplucher un oignon; couper du bois; ramer; faire du vélo; sauter à la corde; faire la vaisselle; tricoter; pétrir du pain; dérouler un sac de couchage
-construire un bonhomme de neige; pelleter la neige; lancer une boule de neige; mettre des verres de contact; envoyer un message; prendre un égoportrait; jouer du violon; jouer de la batterie; diriger un avion au sol; applaudir debout
+construire un bonhomme de neige; pelleter la neige; lancer une boule de neige; mettre des verres de contact; envoyer un message; prendre un selfie; jouer du violon; jouer de la batterie; diriger un avion au sol; applaudir debout
 souffler des bougies; déballer un cadeau; attraper un moustique; marcher sur un Lego; glisser sur une peau de banane; éternuer; bâiller; ronfler; rater une marche; avoir le hoquet
 marcher contre le vent; porter une armoire; ouvrir un parapluie qui se retourne; monter à cheval; faire du ski; plonger; nager le crawl; faire du surf; tirer à l’arc; jouer aux quilles
 jongler; danser la valse; danser le tango; faire du ski nautique; escalader une montagne; faire un tour de magie; cueillir des pommes; boire un café brûlant; manger des spaghettis; manger un piment
