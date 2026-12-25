@@ -39,7 +39,7 @@ d'interface (`ui.tsx`), ses décors (`art.tsx`), sa transition d'écran (`Cover`
 ## 2. Valbrume — Loup-garou
 - **Idée** : un livre de contes gothique dont le village change avec la nuit et le jour.
 - **Palette** : nuit `#0A0F24` `#1A2450`, lune `#F6E8BF`, brume `#93A7CC`, braise `#E8893D`, aube `#F5B994`, sang `#9B1C31`.
-- **Polices** : Pirata One (titres gothiques), Alegreya (récit).
+- **Polices** : Grenze Gotisch (titres gothiques), Alegreya (récit).
 - **Formes** : arcs brisés, cartes de tarot ornées, vitraux.
 - **Mouvement** : lent, parallaxe à cinq plans, brume, lune qui monte ; fondu nuit/jour.
 - **Son** : vent, grillons, chœur, hurlement lointain ; cloche et luth le jour. L'ambiance de nuit est volontairement dense pour couvrir les gestes.

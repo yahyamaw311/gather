@@ -93,6 +93,7 @@ export function useGameSession<S, A>(engine: GameEngine<S, A>): Session<S, A> {
     (action: A) => {
       if (live.current === null) return;
       const next = engine.reduce(live.current, action);
+      setResumed(false);
       if (next !== live.current) commit(next);
     },
     [commit, engine],

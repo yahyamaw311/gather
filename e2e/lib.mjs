@@ -20,7 +20,7 @@ const NAMES = ['Alice', 'Bruno', 'Chloé', 'David', 'Emma', 'Farid', 'Gaëlle', 
 export const players = (n) => Array.from({ length: n }, (_, i) => ({ id: `e${i + 1}`, name: NAMES[i], avatar: AVATARS[i], color: COLORS[i % COLORS.length] }));
 
 /** Nouvelle page de téléphone, avec un groupe déjà enregistré. */
-export async function phone(browser, { width = 390, height = 844, group = 6, path = '/', reduced = false, storage = {} } = {}) {
+export async function phone(browser, { width = 390, height = 844, group = 6, path = '/', reduced = false, storage = {}, clock = false } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, hasTouch: true, locale: 'fr-CA', reducedMotion: reduced ? 'reduce' : 'no-preference' });
   const seed = { 'gather/players': JSON.stringify({ state: { players: players(group) }, version: 1 }), ...storage };
   await context.addInitScript((data) => {
@@ -29,6 +29,7 @@ export async function phone(browser, { width = 390, height = 844, group = 6, pat
     for (const [k, v] of Object.entries(data)) localStorage.setItem(k, v);
   }, seed);
   const page = await context.newPage();
+  if (clock) { await page.clock.install(); page.fast = true; }
   page.setDefaultTimeout(8000);
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
@@ -49,6 +50,8 @@ export const tid = (page, id) => page.getByTestId(id);
 /** Attend la fin de la transition d'écran en cours. */
 export async function settle(page) {
   await page.waitForTimeout(40);
+  // Horloge pilotée : on saute la transition au lieu de l'attendre.
+  for (let i = 0; page.fast && i < 40 && (await tid(page, 'transition').count()); i++) { await page.clock.fastForward(250); await page.waitForTimeout(12); }
   await page.waitForFunction(() => !document.querySelector('[data-testid="transition"]'), null, { timeout: 8000, polling: 40 });
 }
 /** Vrai si l'élément est à l'écran, une fois la transition finie. */

@@ -1,0 +1,16 @@
+export const sounds = {
+  ambience: require('./assets/ambience.wav') as number,
+  ambienceJour: require('./assets/ambienceJour.wav') as number,
+  tap: require('./assets/tap.wav') as number,
+  reveal: require('./assets/reveal.wav') as number,
+  tick: require('./assets/tick.wav') as number,
+  howl: require('./assets/howl.wav') as number,
+  bell: require('./assets/bell.wav') as number,
+  dawn: require('./assets/dawn.wav') as number,
+  death: require('./assets/death.wav') as number,
+  vote: require('./assets/vote.wav') as number,
+  good: require('./assets/good.wav') as number,
+  error: require('./assets/error.wav') as number,
+  victory: require('./assets/victory.wav') as number,
+  victoryLoups: require('./assets/victoryLoups.wav') as number,
+};

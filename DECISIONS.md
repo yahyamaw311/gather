@@ -22,3 +22,16 @@ Choix faits quand le cahier des charges laissait une latitude. Le plus récent e
 - Deux façons de finir : un seul vote, ou des éliminations jusqu'à ce que tous les imposteurs soient sortis ou aussi nombreux que les innocents.
 - Une égalité ouvre un second tour entre les personnes à égalité. Une deuxième égalité ne sort personne.
 - La devinette de l'imposteur accepte les accents et majuscules différents. Le groupe peut aussi accepter une réponse équivalente d'une touche.
+
+## Valbrume (loup-garou)
+- **Composition.** Une proposition équilibrée existe pour chaque taille de 6 à 16. On peut la modifier ; les villageois complètent toujours la table et une balance indique qui est avantagé. Les loups restent minoritaires au départ.
+- **Ordre de la nuit** : Garde, Voyante, Loups, Sorcière. Un rôle éliminé est encore appelé, avec une attente au hasard de 7 à 17 secondes selon le rôle.
+- **Cupidon** joue avant la première nuit, puis chacun lit en secret une lettre qui dit s'il est amoureux. Ainsi les amoureux se connaissent sans que personne ne se trahisse en ouvrant les yeux.
+- **Couple mixte** (un loup et une autre carte) : il gagne seul s'il reste les deux derniers en vie. La lettre le précise, car son but change. Un couple du même camp gagne avec son camp.
+- **Sorcière** : elle peut se sauver elle-même et utiliser ses deux potions la même nuit. La protection du Garde n'arrête pas le poison.
+- **Garde** : il peut se protéger lui-même, jamais la même personne deux nuits de suite.
+- **Petite Fille** : la règle est physique, comme autour d'une vraie table. La voix lui rappelle qu'elle peut entrouvrir les yeux pendant le tour des loups.
+- **Victoire des loups** : quand il ne reste qu'eux, ou quand ils sont au moins aussi nombreux que les autres et que plus rien ne peut les arrêter. Un Chasseur vivant, un poison restant ou un couple mixte font continuer la partie.
+- **Égalité au vote** : un second tour entre les personnes à égalité ; si elle se répète, personne n'est éliminé.
+- **Interruption de la nuit** (appel, app en arrière-plan, règles ouvertes) : retour à un écran neutre, puis le rôle en cours est rappelé depuis le début.
+- La police Grenze Gotisch a remplacé Pirata One, dont les majuscules se lisaient mal à bout de bras.
