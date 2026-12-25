@@ -59,3 +59,26 @@ Choix faits quand le cahier des charges laissait une latitude. Le plus récent e
 - L'espion peut se dévoiler à tout moment. Une fausse déclaration fait gagner l'espion, sinon elle servirait à prouver son innocence.
 - Temps écoulé : vote final à main levée, un second tour en cas d'égalité, puis l'espion s'échappe.
 - Points : voyageurs 1, plus 1 pour une accusation juste ; espion 4 (lieu trouvé, innocent condamné ou fausse déclaration) ou 2 (fuite, ou lieu trouvé après avoir été démasqué).
+
+## Tête d'affiche (Mot sur le front)
+- Les menus restent en portrait, le spectacle passe en paysage. Si le système ignore la demande de rotation (possible sur iOS 27), le jeu tourne lui-même son contenu, du bon côté.
+- La calibration est automatique : la position tenue pendant le décompte devient la position « droite ». Il faut dépasser 35° pour répondre, puis revenir sous 18° pendant un court instant avant la réponse suivante. Un délai de 600 ms évite les doubles détections.
+- Les boutons « Trouvé » et « Passer » restent toujours affichés. Sans capteur, le jeu se joue entièrement avec eux.
+- Une interruption (règles, sortie, appel) arrête le temps. À la reprise, un nouveau décompte a lieu et le mot déjà vu est remplacé.
+- Le bilan se corrige mot par mot, y compris le dernier mot affiché quand le temps s'arrête.
+
+## Équipes (BZZT ! et Les Trois Coups)
+- De 2 à 4 équipes d'au moins deux personnes, tirées au hasard, modifiables d'une touche et mémorisées. Les tailles ne diffèrent que d'une personne au tirage, mais le groupe peut les déséquilibrer.
+- La personne qui fait deviner change à chaque passage de son équipe.
+
+## BZZT ! (Mots interdits)
+- Mot trouvé : un point pour l'équipe. Mot interdit : un point pour l'équipe qui surveille, plutôt qu'un point en moins, pour que les scores ne descendent jamais.
+- Passes : 1, 3 ou 5 par tour, au choix. Aucune passe n'est rendue si la carte est ensuite corrigée au bilan.
+- Une pause cache la carte et arrête le temps : personne ne peut réfléchir gratuitement.
+- Égalité finale : le groupe peut jouer une manche de plus, autant de fois que nécessaire.
+
+## Les Trois Coups (Mimes)
+- Acte I : décrire. Acte II : un seul mot. Acte III : mimer. Le même paquet de 20, 30 ou 40 cartes est remélangé à chaque acte.
+- Une carte passée va sous la pile. Passer est illimité, mais le temps continue. Une faute se règle de la même façon.
+- L'acte finit avec la dernière carte. Le temps restant est perdu et l'équipe suivante ouvre l'acte suivant.
+- Égalité finale : un rappel mimé de 9 cartes, entre les équipes en tête seulement. Le nombre impair empêche une nouvelle égalité à deux.

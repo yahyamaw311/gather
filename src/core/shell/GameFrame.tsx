@@ -2,6 +2,7 @@ import type { ComponentType, ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
+import { CoveredContext } from '../session/covered';
 import { TapSoundContext } from '../ui/sound-context';
 import { Stage, type CoverProps } from '../ui/Stage';
 import type { GameShell } from './useGameShell';
@@ -33,7 +34,7 @@ export function GameFrame({ shell, tapSound, rules, quit, children, ...stage }: 
         accessibilityElementsHidden={covered}
         importantForAccessibility={covered ? 'no-hide-descendants' : 'auto'}
       >
-        <Stage {...stage}>{children}</Stage>
+        <CoveredContext.Provider value={covered}><Stage {...stage}>{children}</Stage></CoveredContext.Provider>
       </View>
       {shell.rulesOpen ? (
         <Animated.View entering={FadeIn.duration(180)} exiting={FadeOut.duration(140)} style={styles.over} accessibilityViewIsModal>

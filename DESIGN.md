@@ -64,7 +64,7 @@ d'interface (`ui.tsx`), ses décors (`art.tsx`), sa transition d'écran (`Cover`
 - **Signature** : dix décors d'affiche de voyage, un par famille de lieux.
 
 ## 5. Tête d'affiche — Mot sur le front
-- **Idée** : l'enseigne de l'émission, c'est toi. Toujours en paysage.
+- **Idée** : l'enseigne de l'émission, c'est toi. Menus en portrait, spectacle en paysage.
 - **Palette** : bleu studio `#1226AA`, cyan `#21D4FD`, magenta `#FF2E93`, citron `#D9FF3F`, ampoule `#FFE9A8`. Vert plein écran = trouvé, orange = passé.
 - **Polices** : Bungee (enseigne), Lexend (texte).
 - **Formes** : cadre d'ampoules, rayons, estrade en perspective.
