@@ -24,7 +24,7 @@ export function CutPlate({ children, fill, stroke, cut = 14, style, strokeWidth 
   const { w, h } = box;
   const o = strokeWidth / 2;
   return (
-    <View style={style} onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
+    <View style={[{ zIndex: 0 }, style]} onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
       {w > 0 ? (
         <View style={styles.back}><Svg width={w} height={h}>
           <Polygon
@@ -144,7 +144,7 @@ export function Choice<V extends string | number>({ label, value, options, onCha
 
 const styles = StyleSheet.create({
   back: { ...StyleSheet.absoluteFill, zIndex: -1 },
-  page: { flex: 1, backgroundColor: T.black },
+  page: { flex: 1, zIndex: 0, backgroundColor: T.black },
   content: { flexGrow: 1, paddingHorizontal: 18, paddingVertical: 12, gap: 16, width: '100%', maxWidth: 560, alignSelf: 'center' },
   foot: { paddingHorizontal: 18, paddingTop: 10, gap: 10, width: '100%', maxWidth: 560, alignSelf: 'center' },
   glow: { boxShadow: '0px 0px 22px rgba(255,36,64,0.55)' },

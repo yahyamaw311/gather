@@ -101,3 +101,9 @@ Choix faits quand le cahier des charges laissait une latitude. Le plus récent e
 - Les dernières personnes tombées sur la même carte partagent la victoire.
 - La dernière carte peut être annulée, y compris juste après une chute.
 - Aux points, les personnes les plus sages ont aussi leur mention : ne rien avoir fait n'est pas perdre.
+
+## Quitter une partie
+- La partie est enregistrée à chaque action. Quitter ne change donc rien à l'écran du jeu : il reste tel quel jusqu'au retour à l'accueil, et « Reprendre » apparaît à la prochaine ouverture.
+
+## Polices
+- Chaque police se charge séparément, avec quatre essais. Si une seule manque, les autres jeux gardent la leur et l'app s'ouvre quand même.

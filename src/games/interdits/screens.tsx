@@ -1,5 +1,5 @@
 import { useContext, useEffect, useRef, useState } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { FadeOut, SlideInLeft, SlideInRight, useAnimatedStyle, ZoomIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -17,6 +17,7 @@ import { Icon } from '@/core/ui/icons';
 import { usePulse } from '@/core/ui/motion';
 import { Tap } from '@/core/ui/Tap';
 import { fitFont, Txt } from '@/core/ui/Txt';
+import { useScreen } from '@/core/ui/useScreen';
 import { Burst, Buzzer, Fuse, Halftone } from './art';
 import { cardOf } from './content/cards';
 import { count, currentWord, judge, judgeTeam, roundOf, speaker, teamIndex, totalRounds, type Action, type Options, type Result, type State } from './logic/engine';
@@ -37,13 +38,13 @@ export interface PlayProps {
 const playerOf = (s: State, id: string): Player => s.players.find((p) => p.id === id)!;
 
 export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { canResume: boolean; onPlay: () => void; onResume: () => void; onRules: () => void; onQuit: () => void }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const insets = useSafeAreaInsets();
   const w = Math.min(width * 1.04, 560);
   const [hits, setHits] = useState(0);
   const press = usePulse(hits, 70, 240);
   return (
-    <View style={{ flex: 1, backgroundColor: T.cyan }}>
+    <View style={{ flex: 1, zIndex: 0, backgroundColor: T.cyan }}>
       <ArtSlot slot="hero.interdits" style={StyleSheet.absoluteFill}><Halftone width={width} height={height} color="#0094D6" back={T.cyan} gap={22} /></ArtSlot>
       <Tap onPress={onQuit} label={S.hub} style={[styles.corner, { top: insets.top + 6 }]} testID="quit"><Icon name="back" size={26} color={T.ink} weight={3.6} /></Tap>
       <View style={{ flex: 1, alignItems: 'center', paddingTop: insets.top + 40, paddingBottom: insets.bottom + 18 }}>
@@ -68,7 +69,7 @@ export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { 
 export function SetupScreen({ setup, onStart, onBack, onManage }: { setup: Setup<SetupOptions>; onStart: (teams: string[][]) => void; onBack: () => void; onManage: () => void }) {
   const team = useTeamSetup(setup);
   const { options: o, setOption } = setup;
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const cell = (Math.min(width, 580) - 32 - 14) / 2;
   const enough = setup.valid;
   return (
@@ -122,7 +123,7 @@ function Scores({ state }: { state: State }) {
 }
 
 export function ReadyScreen({ state, onGo, onQuit, onRules }: PlayProps & { onGo: () => void }) {
-  const { height } = useWindowDimensions();
+  const { height } = useScreen();
   const team = TEAMS[teamIndex(state)]!;
   const foe = TEAMS[judgeTeam(state)]!;
   const a = playerOf(state, speaker(state));
@@ -155,7 +156,7 @@ const SHOUT: Record<Result, { text: string; color: string; second: string }> = {
 };
 
 export function LiveScreen({ state, dispatch, sounds, onQuit, onRules, resumed }: PlayProps) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const insets = useSafeAreaInsets();
   const covered = useContext(CoveredContext);
   const active = useAppActive();
@@ -197,7 +198,7 @@ export function LiveScreen({ state, dispatch, sounds, onQuit, onRules, resumed }
   const small = height < 720;
   const buzzer = Math.min(w * 0.42, height * 0.2);
   return (
-    <View style={{ flex: 1, backgroundColor: team.color }}>
+    <View style={{ flex: 1, zIndex: 0, backgroundColor: team.color }}>
       <Halftone width={width} height={height} color={hot ? T.red : 'rgba(17,17,17,0.16)'} back={team.color} />
       <View style={[styles.liveTop, { paddingTop: insets.top + 6 }]}>
         <Tap onPress={onQuit} label={S.quitYes} style={styles.mini} testID="quit"><Icon name="back" size={24} color={T.ink} weight={3.6} /></Tap>
@@ -264,7 +265,7 @@ export function RecapScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
 }
 
 export function EndScreen({ state, dispatch, onReplay, onSetup, onQuit, onRules }: PlayProps & { onReplay: () => void; onSetup: () => void }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const best = leaders(state.scores);
   const tie = best.length > 1;
   const win = TEAMS[best[0]!]!;

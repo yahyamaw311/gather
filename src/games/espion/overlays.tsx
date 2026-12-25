@@ -59,5 +59,5 @@ export function QuitDialog({ onStay, onLeave }: { onStay: () => void; onLeave: (
 
 const styles = StyleSheet.create({
   step: { fontFamily: T.title, fontSize: 21, color: T.navy, paddingTop: 3 },
-  veil: { flex: 1, backgroundColor: 'rgba(13,35,56,0.75)', alignItems: 'center', justifyContent: 'center', padding: 20 },
+  veil: { flex: 1, zIndex: 0, backgroundColor: 'rgba(13,35,56,0.75)', alignItems: 'center', justifyContent: 'center', padding: 20 },
 });

@@ -1,11 +1,12 @@
 import { memo, useMemo } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { interpolate, useAnimatedStyle, type SharedValue } from 'react-native-reanimated';
 import Svg, { Circle, ClipPath, Defs, Ellipse, G, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 
 import { ArtSlot } from '@/core/ui/ArtSlot';
 import { useEnter, useLoop, useReduced } from '@/core/ui/motion';
 import type { CoverProps } from '@/core/ui/Stage';
+import { useScreen } from '@/core/ui/useScreen';
 import type { CardProps } from '../types';
 import type { Kind } from './logic/engine';
 import { T } from './theme';
@@ -118,7 +119,7 @@ function Piece({ i, t, width, height }: { i: number; t: SharedValue<number>; wid
 }
 /** Pluie de confettis. Absente quand les animations sont réduites. */
 export function Confetti({ count = 26 }: { count?: number }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const reduced = useReduced();
   const t = useLoop(5200, { yoyo: false });
   if (reduced) return null;
@@ -146,7 +147,7 @@ function Ring({ p, i, size }: CoverProps & { i: number; size: number }) {
 }
 /** Transition : iris de lumière chaude. */
 export function IrisCover({ p }: CoverProps) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const size = Math.ceil(Math.hypot(width, height)) + 8;
   return <View style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }]}>{IRIS.map((c, i) => <Ring key={c} p={p} i={i} size={size} />)}</View>;
 }

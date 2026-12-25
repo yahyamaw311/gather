@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { Easing, interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import type { ImageSlot } from '@/assets/images';
@@ -9,6 +9,7 @@ import { LaunchContext, type LaunchApi, type Rect } from '@/core/shell/launch';
 import { ArtSlot } from '@/core/ui/ArtSlot';
 import { useReduced } from '@/core/ui/motion';
 import { findGame } from '@/games/registry';
+import { useScreen } from '@/core/ui/useScreen';
 import { hubSounds } from './sounds';
 
 const GROW_MS = 460;
@@ -20,7 +21,7 @@ const VEIL_MS = 240;
  * Au retour, le chemin inverse la replie dans la grille.
  */
 export function LaunchProvider({ children }: { children: ReactNode }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const reduced = useReduced();
   const [flying, setFlying] = useState<string | null>(null);
   const origin = useRef<Rect | null>(null);

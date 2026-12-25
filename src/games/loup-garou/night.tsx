@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import Svg, { Path, Rect } from 'react-native-svg';
 
@@ -11,6 +11,7 @@ import { useSettings } from '@/core/settings/store';
 import { Icon } from '@/core/ui/icons';
 import { Tap } from '@/core/ui/Tap';
 import { Txt } from '@/core/ui/Txt';
+import { useScreen } from '@/core/ui/useScreen';
 import { Candle } from './art';
 import { RoleCard } from './cards';
 import { currentStep, isAwake, targets, type NightStep, type State } from './logic/engine';
@@ -226,7 +227,7 @@ function Cupid({ state, dispatch }: { state: State; dispatch: PlayProps['dispatc
 }
 
 function Vision({ state, dispatch, id }: { state: State; dispatch: PlayProps['dispatch']; id: string }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   return (
     <Page scene={null} foot={<Ribbon silent label={S.close} onPress={() => dispatch({ t: 'passe' })} testID="night-close" />}>
       <Title>{S.seerSees(nameOf(state, id))}</Title>

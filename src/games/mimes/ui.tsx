@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, useWindowDimensions, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { ScrollView, StyleSheet, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/core/players/Avatar';
@@ -8,13 +8,14 @@ import { Icon, type IconName } from '@/core/ui/icons';
 import { Tap } from '@/core/ui/Tap';
 import { fitFont, Txt } from '@/core/ui/Txt';
 import { common } from '@/i18n/common';
+import { useScreen } from '@/core/ui/useScreen';
 import { Drape, Theatre, TicketShape } from './art';
 import { S } from './strings';
 import { T } from './theme';
 
 /** Plaque de laiton gravée : le bouton principal. */
 export function Plaque({ label, onPress, icon, disabled, quiet, style, sound, testID }: { label: string; onPress: () => void; icon?: IconName; disabled?: boolean; quiet?: boolean; style?: StyleProp<ViewStyle>; sound?: string | null; testID?: string }) {
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const size = fitFont(label.replace(/ /g, '_'), { width: Math.min(width, 560) - (icon ? 112 : 78), max: quiet ? 20 : 26, min: 14, ratio: 0.6 });
   const fg = quiet ? T.cream : T.ink;
   return (
@@ -41,7 +42,7 @@ export function Ticket({ label, icon, onPress, width, height, color, fg, disable
 
 /** Tête de page posée sur le lambrequin. */
 export function Header({ title, sub, onQuit, onRules }: { title: string; sub?: string; onQuit: () => void; onRules?: () => void }) {
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const insets = useSafeAreaInsets();
   return (
     <View style={[styles.header, { paddingTop: insets.top + 5 }]}>
@@ -60,11 +61,11 @@ export function useValance(): number {
 }
 
 export function Page({ title, sub, children, foot, onQuit, onRules, center, closed }: { title: string; sub?: string; children: ReactNode; foot?: ReactNode; onQuit: () => void; onRules?: () => void; center?: boolean; closed?: boolean }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const insets = useSafeAreaInsets();
   const valance = useValance();
   return (
-    <View style={{ flex: 1, backgroundColor: T.night }}>
+    <View style={{ flex: 1, zIndex: 0, backgroundColor: T.night }}>
       <View style={{ ...StyleSheet.absoluteFill, zIndex: -1 }}>
         <Theatre width={width} height={height} valance={valance} />
         {closed ? <View style={{ ...StyleSheet.absoluteFill }}><Drape width={width} height={height * 0.94} folds={9} /><View style={{ position: 'absolute', top: 0 }}><Drape width={width} height={valance} folds={7} /></View></View> : null}

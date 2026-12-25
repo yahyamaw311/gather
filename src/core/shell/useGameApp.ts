@@ -30,7 +30,7 @@ export function useGameApp<S, A, B extends SoundBank>(
   const [menu, goTo] = useState<Menu>('titre');
   const session = useGameSession(engine);
   const sounds = useGameSounds(bank, options.ambienceVolume);
-  const { state, clear, suspend } = session;
+  const { state, clear } = session;
   const finished = state !== null && engine.isFinished(state);
 
   const own = options.onBack;
@@ -48,12 +48,7 @@ export function useGameApp<S, A, B extends SoundBank>(
     return false;
   }, [clear, finished, menu, own, state]);
 
-  const onLeave = useCallback(() => {
-    if (finished) clear();
-    else suspend();
-  }, [clear, finished, suspend]);
-
-  const shell = useGameShell({ inProgress: state !== null && !finished, onBack, onLeave });
+  const shell = useGameShell({ inProgress: state !== null && !finished, onBack });
   const tapSound = useCallback((name = 'tap') => sounds.play(name as never), [sounds]);
   return { menu, goTo, session, shell, sounds, tapSound, finished };
 }

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, useWindowDimensions, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { ScrollView, StyleSheet, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/core/players/Avatar';
@@ -8,6 +8,7 @@ import { Icon, type IconName } from '@/core/ui/icons';
 import { Tap } from '@/core/ui/Tap';
 import { fitFont, Txt } from '@/core/ui/Txt';
 import { common } from '@/i18n/common';
+import { useScreen } from '@/core/ui/useScreen';
 import { Rooftop } from './art';
 import { S } from './strings';
 import { T } from './theme';
@@ -23,7 +24,7 @@ const TONES: Record<Tone, { bg: string; fg: string; edge: string }> = {
 };
 /** Bouton galet, tout en rondeur. */
 export function Pill({ label, onPress, icon, disabled, tone = 'or', small, style, sound, testID }: { label: string; onPress: () => void; icon?: IconName; disabled?: boolean; tone?: Tone; small?: boolean; style?: StyleProp<ViewStyle>; sound?: string | null; testID?: string }) {
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const c = TONES[tone];
   const size = small ? 17 : fitFont(label.replace(/ /g, '_'), { width: Math.min(width, 540) - (icon ? 116 : 80), max: 25, min: 16, ratio: 0.62 });
   return (
@@ -35,11 +36,11 @@ export function Pill({ label, onPress, icon, disabled, tone = 'or', small, style
 }
 
 export function Page({ title, sub, children, foot, onQuit, onRules, p = 0, center, scroll = true, extra }: { title: string; sub?: string; children: ReactNode; foot?: ReactNode; onQuit: () => void; onRules?: () => void; p?: number; center?: boolean; scroll?: boolean; extra?: ReactNode }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const insets = useSafeAreaInsets();
   const body = [styles.content, center && { justifyContent: 'center' as const }];
   return (
-    <View style={{ flex: 1, backgroundColor: T.night }}>
+    <View style={{ flex: 1, zIndex: 0, backgroundColor: T.night }}>
       <Rooftop width={width} height={height} p={p} top={insets.top + 64} />
       <View style={[styles.header, { paddingTop: insets.top + 6 }]}>
         <Tap onPress={onQuit} label={common.back} style={styles.round} testID="quit"><Icon name="back" size={24} color={T.ink} weight={3.2} /></Tap>

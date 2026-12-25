@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from 'react-native';
 import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -15,6 +15,7 @@ import { Icon } from '@/core/ui/icons';
 import { Tap } from '@/core/ui/Tap';
 import { fitFont, Txt } from '@/core/ui/Txt';
 import { typo } from '@/i18n';
+import { useScreen } from '@/core/ui/useScreen';
 import { Bobbing, Coconut, Island, Pebble, Splash, Toucan } from './art';
 import { ranking, winners, wisest, type Action, type Options, type State } from './logic/engine';
 import type { sounds as bank } from './sounds';
@@ -32,12 +33,12 @@ export interface PlayProps {
 const playerOf = (s: State, id: string): Player => s.players.find((p) => p.id === id)!;
 
 export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { canResume: boolean; onPlay: () => void; onResume: () => void; onRules: () => void; onQuit: () => void }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const insets = useSafeAreaInsets();
   const w = Math.min(width - 56, 400);
   const h = Math.min(w * 0.5, height * 0.23);
   return (
-    <View style={{ flex: 1, backgroundColor: T.lagoon }}>
+    <View style={{ flex: 1, zIndex: 0, backgroundColor: T.lagoon }}>
       <ArtSlot slot="hero.jamais" style={{ ...StyleSheet.absoluteFill, zIndex: -1 }}><Island width={width} height={height} /></ArtSlot>
       <Tap onPress={onQuit} label={S.hub} style={[styles.corner, { top: insets.top + 6 }]} testID="quit"><Icon name="back" size={25} color={T.ink} weight={3.6} /></Tap>
       <View style={{ flex: 1, alignItems: 'center', paddingTop: insets.top + Math.max(66, height * 0.1), paddingBottom: insets.bottom + 18 }}>
@@ -61,7 +62,7 @@ const LOOK: Record<Level, { bg: string; fg: string; edge: string }> = { famille:
 
 export function SetupScreen({ setup, custom, onStart, onBack, onManage, onEdit }: { setup: Setup<Options>; custom: CustomCards; onStart: () => void; onBack: () => void; onManage: () => void; onEdit: () => void }) {
   const { options: o, setOption } = setup;
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const w = (Math.min(width, 540) - 36 - 20) / 3;
   return (
     <Page title={S.setupTitle} sub={setup.valid ? S.setupCount(setup.count) : S.needMore(setup.missing)} onQuit={onBack} foot={<Rock label={S.start} icon="play" onPress={onStart} disabled={!setup.valid} testID="start" />}>
@@ -128,7 +129,7 @@ export function CustomScreen({ custom, onBack }: { custom: CustomCards; onBack: 
 
 /** Une ou plusieurs personnes tombent dans le lagon. */
 export function SplashScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const fallen = state.out.at(-1)!.map((id) => playerOf(state, id));
   const size = Math.min(130, (Math.min(width, 540) - 40) / Math.min(4, fallen.length) - 12, height * 0.17);
   return (
@@ -143,7 +144,7 @@ export function SplashScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
 }
 
 export function EndScreen({ state, onReplay, onSetup, onQuit, onRules }: PlayProps & { onReplay: () => void; onSetup: () => void }) {
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const best = winners(state).map((id) => playerOf(state, id));
   const wise = wisest(state).map((id) => playerOf(state, id).name);
   const lives = state.options.mode === 'vies';

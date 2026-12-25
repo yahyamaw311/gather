@@ -1,5 +1,5 @@
 import { useContext, useRef, useState } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown, interpolate, SlideInUp, useAnimatedStyle, ZoomIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -17,6 +17,7 @@ import { Icon } from '@/core/ui/icons';
 import { useLoop, usePulse } from '@/core/ui/motion';
 import { Tap } from '@/core/ui/Tap';
 import { fitFont, Txt } from '@/core/ui/Txt';
+import { useScreen } from '@/core/ui/useScreen';
 import { Drape, Footlights, Hanging, ModeIcon, Pierrot, Theatre } from './art';
 import { currentWord, foundCount, isEncore, modeOf, star, teamIndex, totals, type Action, type Options, type State } from './logic/engine';
 import type { sounds as bank } from './sounds';
@@ -36,14 +37,14 @@ export interface PlayProps {
 const playerOf = (s: State, id: string): Player => s.players.find((p) => p.id === id)!;
 
 export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { canResume: boolean; onPlay: () => void; onResume: () => void; onRules: () => void; onQuit: () => void }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const insets = useSafeAreaInsets();
   const valance = useValance();
   const t = useLoop(2400);
   const lean = useAnimatedStyle(() => ({ transform: [{ translateX: interpolate(t.value, [0, 1], [-14, 14]) }, { rotate: `${interpolate(t.value, [0, 1], [-3, 3])}deg` }] }));
   const w = Math.min(width - 60, 400);
   return (
-    <View style={{ flex: 1, backgroundColor: T.night }}>
+    <View style={{ flex: 1, zIndex: 0, backgroundColor: T.night }}>
       <ArtSlot slot="hero.mimes" style={StyleSheet.absoluteFill}><Theatre width={width} height={height} valance={valance} /></ArtSlot>
       <Tap onPress={onQuit} label={S.hub} style={[styles.corner, { top: insets.top + 5 }]} testID="quit"><Icon name="back" size={24} color={T.ink} weight={3} /></Tap>
       <View style={{ flex: 1, alignItems: 'center', paddingTop: valance + 16, paddingBottom: insets.bottom + 16 }}>
@@ -99,7 +100,7 @@ export function SetupScreen({ setup, onStart, onBack, onManage }: { setup: Setup
 
 /** Rideau fermé : l'annonce de l'acte. */
 export function ActScreen({ state, onRaise, onQuit, onRules }: PlayProps & { onRaise: () => void }) {
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const mode = modeOf(state);
   const encore = isEncore(state);
   return (
@@ -119,7 +120,7 @@ export function ActScreen({ state, onRaise, onQuit, onRules }: PlayProps & { onR
 }
 
 export function ReadyScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const i = teamIndex(state);
   const p = playerOf(state, star(state));
   const mode = modeOf(state);
@@ -144,7 +145,7 @@ export function ReadyScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
 }
 
 export function LiveScreen({ state, dispatch, sounds, onQuit, onRules, resumed }: PlayProps) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const insets = useSafeAreaInsets();
   const valance = useValance();
   const covered = useContext(CoveredContext);
@@ -177,7 +178,7 @@ export function LiveScreen({ state, dispatch, sounds, onQuit, onRules, resumed }
   const cardH = Math.min(230, height * 0.29);
   const tickets = Math.min(width, 520) - 32;
   return (
-    <View style={{ flex: 1, backgroundColor: T.night }}>
+    <View style={{ flex: 1, zIndex: 0, backgroundColor: T.night }}>
       <View style={{ ...StyleSheet.absoluteFill, zIndex: -1 }}><Theatre width={width} height={height} valance={valance} /></View>
       <Header title={S.modes[mode].title} sub={`${S.team(TEAMS[teamIndex(state)]!.name)} · ${S.leftShort(state.pile.length)}`} onQuit={onQuit} onRules={onRules} />
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'space-between' }}>
@@ -258,7 +259,7 @@ export function IntermissionScreen({ state, dispatch, onQuit, onRules }: PlayPro
 }
 
 export function EndScreen({ state, dispatch, onReplay, onSetup, onQuit, onRules }: PlayProps & { onReplay: () => void; onSetup: () => void }) {
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const best = leaders(totals(state));
   const tie = best.length > 1;
   const people = tie ? [] : state.teams[best[0]!]!.map((id) => playerOf(state, id));

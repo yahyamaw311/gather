@@ -1,11 +1,12 @@
 import { memo, type ReactNode } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { interpolate, useAnimatedStyle } from 'react-native-reanimated';
 import Svg, { Circle, ClipPath, Defs, Ellipse, G, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
 import { ArtSlot } from '@/core/ui/ArtSlot';
 import { useLoop } from '@/core/ui/motion';
 import type { CoverProps } from '@/core/ui/Stage';
+import { useScreen } from '@/core/ui/useScreen';
 import type { CardProps } from '../types';
 import type { Mode } from './logic/engine';
 import { T } from './theme';
@@ -133,7 +134,7 @@ export function Card({ width, height, animate }: CardProps) {
 
 /** Transition : le grand rideau se ferme, puis se rouvre. */
 export function CurtainCover({ p }: CoverProps) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const half = Math.ceil(width / 2) + 1;
   const left = useAnimatedStyle(() => ({ transform: [{ translateX: interpolate(p.value, [0, 1, 2], [-half, 0, -half], 'clamp') }] }));
   const right = useAnimatedStyle(() => ({ transform: [{ translateX: interpolate(p.value, [0, 1, 2], [half, 0, half], 'clamp') }] }));

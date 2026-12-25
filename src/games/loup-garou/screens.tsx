@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { Easing, FadeIn, FadeInDown, FadeInUp, interpolate, useAnimatedStyle, useSharedValue, withTiming, ZoomIn, type SharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
@@ -20,6 +20,7 @@ import { Tap } from '@/core/ui/Tap';
 import { fitFont, Txt } from '@/core/ui/Txt';
 import { tally } from '@/core/vote';
 import { listNames } from '@/i18n';
+import { useScreen } from '@/core/ui/useScreen';
 import { HowlingWolf, Scales } from './art';
 import { CardBack, RoleCard } from './cards';
 import { ROLES } from './content/roles';
@@ -35,7 +36,7 @@ export type { PlayProps } from './parts';
 
 // --- Titre -------------------------------------------------------------------------------------------
 export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { canResume: boolean; onPlay: () => void; onResume: () => void; onRules: () => void; onQuit: () => void }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const insets = useSafeAreaInsets();
   const breathe = useLoop(4200);
   const wolf = useAnimatedStyle(() => ({ transform: [{ translateY: breathe.value * 3 }] }));
@@ -69,7 +70,7 @@ export function compositionFor(options: Options, players: number): Composition {
 }
 
 export function SetupScreen({ setup, onStart, onBack, onManage }: { setup: Setup<Options>; onStart: () => void; onBack: () => void; onManage: () => void }) {
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const { options: o, setOption, count } = setup;
   const n = Math.max(6, Math.min(16, count));
   const c = compositionFor(o, n);
@@ -161,7 +162,7 @@ export function DealScreen({ state, dispatch, sounds, onQuit, onRules }: PlayPro
   const player = playerOf(state, id);
   const role = state.roles[id]!;
   const [seen, setSeen] = useState(false);
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const w = Math.min(width * 0.62, height * 0.3, 300);
   const pack = state.players.filter((p) => p.id !== id && isWolf(state, p.id)).map((p) => p.name);
   return (
@@ -194,7 +195,7 @@ function Turned({ progress, children }: { progress: SharedValue<number>; childre
   return <Animated.View style={style}>{children}</Animated.View>;
 }
 function Named({ player, avatar }: { player: string; avatar: React.ReactNode }) {
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
       {avatar}
@@ -209,7 +210,7 @@ export function LettersScreen({ state, dispatch, sounds, onQuit, onRules, resume
   const player = playerOf(state, id);
   const lover = loverOf(state, id);
   const [seen, setSeen] = useState(false);
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const w = Math.min(width - 60, height * 0.44, 380);
   useEffect(() => {
     if (state.turn !== 0 || resumed) return;
@@ -307,7 +308,7 @@ function FateScreen(props: PlayProps) {
 }
 
 function Fate({ state, dispatch, sounds, onQuit, onRules }: PlayProps) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const { kind, deaths } = state.announce!;
   const over = !state.hunter && victory(state) !== null;
   const title = kind === 'aube'
@@ -382,7 +383,7 @@ export function HunterScreen({ state, dispatch, sounds, onQuit, onRules }: PlayP
 // --- Débat ---------------------------------------------------------------------------------------------
 export function DebateScreen({ state, dispatch, sounds, onQuit, onRules, resumed }: PlayProps) {
   const [paused, setPaused] = useState(resumed);
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const left = state.remaining;
   const total = Math.max(state.options.debateSeconds, left);
   const sun = useFollow(1 - left / total, 1000, Easing.linear);
@@ -534,7 +535,7 @@ export function CountScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
 
 // --- Fin -----------------------------------------------------------------------------------------------------
 export function EndScreen({ state, onReplay, onSetup, onQuit, onRules }: PlayProps & { onReplay: () => void; onSetup: () => void }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const winner = state.winner!;
   const day = winner === 'village' || winner === 'amoureux';
   const card = Math.min(86, (Math.min(width, 560) - 36 - 24) / 4);
@@ -586,7 +587,7 @@ function Emblem({ winner }: { winner: NonNullable<State['winner']> }) {
 
 const styles = StyleSheet.create({
   ground: { position: 'absolute', left: 0, bottom: 0, pointerEvents: 'none' },
-  fill: { flex: 1, backgroundColor: T.night },
+  fill: { flex: 1, zIndex: 0, backgroundColor: T.night },
   title: { flex: 1, alignItems: 'center', paddingHorizontal: 20 },
   logo: { fontFamily: T.title, color: T.moon, textShadowColor: '#0A0F24', textShadowRadius: 16, textShadowOffset: { width: 0, height: 4 } },
   titleButtons: { alignSelf: 'stretch', gap: 9, maxWidth: 460, width: '100%', marginHorizontal: 'auto' },

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { Easing, interpolate, useAnimatedStyle } from 'react-native-reanimated';
 
 import type { GameSounds } from '@/core/audio/useGameSounds';
@@ -7,6 +7,7 @@ import { haptic } from '@/core/haptics';
 import type { Player } from '@/core/players/types';
 import { useEnter } from '@/core/ui/motion';
 import { Tap } from '@/core/ui/Tap';
+import { useScreen } from '@/core/ui/useScreen';
 import { CardBack, RoleCard } from './cards';
 import type { Action, State } from './logic/engine';
 import type { RoleId } from './logic/roles';
@@ -29,7 +30,7 @@ export const nameOf = (s: State, id: string): string => playerOf(s, id).name;
 
 /** Les médaillons autour de la table. */
 export function Table({ state, ids, selected, onToggle, silent = false }: { state: State; ids: readonly string[]; selected: readonly string[]; onToggle: (id: string) => void; silent?: boolean }) {
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const cols = ids.length > 9 ? 4 : 3;
   const size = Math.min(84, (Math.min(width, 560) - 36 - (cols - 1) * 8) / cols - 16);
   return (

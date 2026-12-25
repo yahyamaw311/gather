@@ -43,7 +43,7 @@ export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { 
   const t = useLoop(900);
   const hop = useAnimatedStyle(() => ({ transform: [{ translateY: -t.value * 9 }, { rotate: `${t.value * 5 - 2.5}deg` }] }));
   return (
-    <View style={{ flex: 1, backgroundColor: T.blue }}>
+    <View style={{ flex: 1, zIndex: 0, backgroundColor: T.blue }}>
       <ArtSlot slot="hero.front" style={StyleSheet.absoluteFill}><Studio width={box.width} height={box.height} /></ArtSlot>
       <View style={{ position: 'absolute', left: 12, top: box.top + 6, zIndex: 3 }}><Round icon="back" label={S.hub} onPress={onQuit} testID="quit" /></View>
       <View style={{ flex: 1, alignItems: 'center', paddingTop: box.top + 66, paddingBottom: box.bottom + 16 }}>
@@ -181,7 +181,7 @@ export function LiveScreen({ state, dispatch, sounds, onQuit, onRules, resumed }
   const hot = mode === 'joue' && left <= 10;
   const fit = word ? wordSize(word, w - 96, h * 0.5) : null;
   return (
-    <View style={{ flex: 1, backgroundColor: hot ? '#6A0E2E' : T.blue, paddingLeft: box.left, paddingRight: box.right, paddingTop: box.top, paddingBottom: box.bottom }}>
+    <View style={{ flex: 1, zIndex: 0, backgroundColor: hot ? '#6A0E2E' : T.blue, paddingLeft: box.left, paddingRight: box.right, paddingTop: box.top, paddingBottom: box.bottom }}>
       <StatusBar hidden />
       {hot ? null : <Studio width={box.width} height={box.height} calm={mode === 'joue'} />}
       <View style={{ flex: 1 }}>
@@ -304,7 +304,7 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, paddingHorizontal: 36 },
   clock: { position: 'absolute', top: 30, width: 140, alignItems: 'center', zIndex: 1 },
   flash: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', zIndex: 4, pointerEvents: 'none' },
-  board: { flex: 1, backgroundColor: 'rgba(6,11,61,0.72)', borderRadius: 18, borderWidth: 2.5, borderColor: T.cyan, paddingHorizontal: 12, paddingTop: 8 },
+  board: { flex: 1, zIndex: 0, backgroundColor: 'rgba(6,11,61,0.72)', borderRadius: 18, borderWidth: 2.5, borderColor: T.cyan, paddingHorizontal: 12, paddingTop: 8 },
   chip: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 7, borderRadius: 24, paddingHorizontal: 14, maxWidth: '100%' },
   step: { alignItems: 'center', justifyContent: 'center', borderTopLeftRadius: 10, borderTopRightRadius: 10, marginTop: 4 },
   row: { minHeight: 34, flexDirection: 'row', alignItems: 'center' },

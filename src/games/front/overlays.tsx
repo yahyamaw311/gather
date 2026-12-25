@@ -62,6 +62,6 @@ export function QuitDialog({ onStay, onLeave }: { onStay: () => void; onLeave: (
 
 const styles = StyleSheet.create({
   card: { backgroundColor: 'rgba(6,11,61,0.75)', borderWidth: 2.5, borderColor: T.cyan, borderRadius: 18, padding: 10, alignItems: 'center', gap: 8 },
-  veil: { flex: 1, backgroundColor: 'rgba(6,11,61,0.82)', alignItems: 'center', justifyContent: 'center' },
+  veil: { flex: 1, zIndex: 0, backgroundColor: 'rgba(6,11,61,0.82)', alignItems: 'center', justifyContent: 'center' },
   inner: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: 10, padding: 32 },
 });

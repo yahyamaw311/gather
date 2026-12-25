@@ -55,7 +55,7 @@ export function Page({ children, foot, title, sub, onQuit, onRules, scroll = tru
   const box = useBox();
   const w = box.width - box.left - box.right;
   return (
-    <View style={{ flex: 1, backgroundColor: T.blue, paddingLeft: box.left, paddingRight: box.right }}>
+    <View style={{ flex: 1, zIndex: 0, backgroundColor: T.blue, paddingLeft: box.left, paddingRight: box.right }}>
       <Studio width={box.width} height={box.height} calm />
       <View style={[styles.top, { paddingTop: box.top + 6 }]}>
         <Round icon="back" label={common.back} onPress={onQuit} testID="quit" />

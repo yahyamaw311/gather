@@ -56,10 +56,10 @@ export function QuitDialog({ onStay, onLeave }: { onStay: () => void; onLeave: (
 }
 
 const styles = StyleSheet.create({
-  sheet: { flex: 1, backgroundColor: 'rgba(8,2,4,0.97)' },
+  sheet: { flex: 1, zIndex: 0, backgroundColor: 'rgba(8,2,4,0.97)' },
   list: { padding: 20, gap: 14 },
   step: { flexDirection: 'row', gap: 14, alignItems: 'center', padding: 16 },
   stepTitle: { fontFamily: T.title, fontSize: 25, color: T.white, letterSpacing: 0.5 },
-  veil: { flex: 1, backgroundColor: 'rgba(8,2,4,0.86)', alignItems: 'center', justifyContent: 'center', padding: 22 },
+  veil: { flex: 1, zIndex: 0, backgroundColor: 'rgba(8,2,4,0.86)', alignItems: 'center', justifyContent: 'center', padding: 22 },
   dialog: { width: '100%', maxWidth: 420, alignItems: 'center', padding: 24, gap: 12 },
 });

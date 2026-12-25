@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown, SlideInUp } from 'react-native-reanimated';
 import Svg, { Path, Rect } from 'react-native-svg';
+
+import { useScreen } from '@/core/ui/useScreen';
 
 import { ModeIcon, Pierrot } from './art';
 import { Pelmet } from './screens';
@@ -32,7 +34,7 @@ export function Rules({ onClose }: { onClose: () => void }) {
 }
 
 export function QuitDialog({ onStay, onLeave }: { onStay: () => void; onLeave: () => void }) {
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const w = Math.min(width - 44, 400);
   return (
     <View style={styles.veil}>
@@ -51,5 +53,5 @@ export function QuitDialog({ onStay, onLeave }: { onStay: () => void; onLeave: (
 }
 const styles = StyleSheet.create({
   step: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 9, borderColor: '#D9C08A' },
-  veil: { flex: 1, backgroundColor: 'rgba(20,6,10,0.78)', alignItems: 'center', justifyContent: 'center' },
+  veil: { flex: 1, zIndex: 0, backgroundColor: 'rgba(20,6,10,0.78)', alignItems: 'center', justifyContent: 'center' },
 });

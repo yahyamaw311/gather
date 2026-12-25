@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
+import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, FadeInUp, useAnimatedStyle } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path, Rect } from 'react-native-svg';
@@ -18,6 +18,7 @@ import { Tap } from '@/core/ui/Tap';
 import { fitFont, Txt } from '@/core/ui/Txt';
 import { tally } from '@/core/vote';
 import { listNames } from '@/i18n';
+import { useScreen } from '@/core/ui/useScreen';
 import { Case, Desk, Recorder } from './art';
 import { alive, blankAllowed, candidates, currentPlayer, fitOptions, maxIntruders, ranking, speakers, wordOf, type Action, type Options, type Role, type State } from './logic/engine';
 import type { sounds as bank } from './sounds';
@@ -39,7 +40,7 @@ const TILT = [-3, 2, -1.5, 3, -2.5, 1.5];
 const COLOR: Record<Role, string> = { agent: '#2F6B45', taupe: T.stamp, blanc: '#4A4A52' };
 
 export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { canResume: boolean; onPlay: () => void; onResume: () => void; onRules: () => void; onQuit: () => void }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const insets = useSafeAreaInsets();
   const w = Math.min(width - 28, 460);
   const breathe = useLoop(3800);
@@ -101,7 +102,7 @@ export function SetupScreen({ setup, onStart, onBack, onManage }: { setup: Setup
 export function DealScreen({ state, dispatch, sounds, onQuit, onRules }: PlayProps) {
   const id = currentPlayer(state)!;
   const [seen, setSeen] = useState(false);
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const w = Math.min(width - 60, height * 0.42, 380);
   const word = wordOf(state, id);
   return (
@@ -133,7 +134,7 @@ export function DealScreen({ state, dispatch, sounds, onQuit, onRules }: PlayPro
 export function CluesScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
   const order = speakers(state);
   const id = currentPlayer(state)!;
-  const { height } = useWindowDimensions();
+  const { height } = useScreen();
   const queue = order.slice(state.turn + 1, state.turn + 5);
   return (
     <Folder
@@ -155,7 +156,7 @@ export function CluesScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
 
 export function DebateScreen({ state, dispatch, sounds, onQuit, onRules, resumed }: PlayProps) {
   const [paused, setPaused] = useState(resumed);
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const left = state.remaining;
   const total = Math.max(state.options.debateSeconds, left);
   useTicker(!paused, () => {
@@ -185,7 +186,7 @@ export function DebateScreen({ state, dispatch, sounds, onQuit, onRules, resumed
 }
 
 function Board({ state, ids, selected, onToggle }: { state: State; ids: readonly string[]; selected: readonly string[]; onToggle: (id: string) => void }) {
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const cols = ids.length > 6 ? 4 : 3;
   const w = Math.min(112, (Math.min(width, 580) - 92 - (cols - 1) * 12) / cols);
   return (
@@ -270,7 +271,7 @@ export function CountScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
 export function VerdictScreen({ state, dispatch, sounds, onQuit, onRules }: PlayProps) {
   const id = state.accused!;
   const role = state.roles[id]!;
-  const { height } = useWindowDimensions();
+  const { height } = useScreen();
   const [shown, setShown] = useState(false);
   useEffect(() => {
     const timer = setTimeout(() => { setShown(true); sounds.play('stamp'); haptic('heavy'); }, 1500);
@@ -371,7 +372,7 @@ export function EndScreen({ state, onReplay, onSetup, onQuit, onRules }: PlayPro
 }
 
 const styles = StyleSheet.create({
-  fill: { flex: 1, backgroundColor: T.desk },
+  fill: { flex: 1, zIndex: 0, backgroundColor: T.desk },
   corner: { position: 'absolute', left: 10, width: 50, height: 50, borderRadius: 25, alignItems: 'center', justifyContent: 'center', backgroundColor: T.deskDark, borderWidth: 2, borderColor: T.brass, zIndex: 3 },
   title: { flex: 1, alignItems: 'center', paddingHorizontal: 14 },
   cover: { backgroundColor: T.kraft, borderWidth: 3, borderColor: T.kraftDark, borderRadius: 6, padding: 20, paddingBottom: 34, transform: [{ rotate: '-2deg' }], boxShadow: '0px 12px 26px rgba(0,0,0,0.5)' },

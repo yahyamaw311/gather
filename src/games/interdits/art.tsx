@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { interpolate, useAnimatedStyle, type SharedValue } from 'react-native-reanimated';
 import Svg, { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
 
@@ -7,6 +7,7 @@ import { ArtSlot } from '@/core/ui/ArtSlot';
 import { useLoop } from '@/core/ui/motion';
 import type { CoverProps } from '@/core/ui/Stage';
 import { Txt } from '@/core/ui/Txt';
+import { useScreen } from '@/core/ui/useScreen';
 import type { CardProps } from '../types';
 import { T } from './theme';
 
@@ -90,7 +91,7 @@ function teeth(width: number, up: boolean): string {
 }
 /** Transition : la case claque en deux morceaux, avec un éclat au centre. */
 export function SlamCover({ p }: CoverProps) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const half = height / 2 + 2;
   const top = useAnimatedStyle(() => ({ transform: [{ translateY: interpolate(p.value, [0, 0.8, 1.15, 2], [-half - 50, 0, 0, -half - 50], 'clamp') }] }));
   const bottom = useAnimatedStyle(() => ({ transform: [{ translateY: interpolate(p.value, [0, 0.8, 1.15, 2], [half + 10, 0, 0, half + 10], 'clamp') }] }));

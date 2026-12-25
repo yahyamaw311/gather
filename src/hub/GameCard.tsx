@@ -8,7 +8,7 @@ import { useLoop, useToggle } from '@/core/ui/motion';
 import { Tap } from '@/core/ui/Tap';
 import { Txt } from '@/core/ui/Txt';
 import type { GameModule } from '@/games/types';
-import type { ImageSlot } from '@/assets/images';
+import { IMAGES, type ImageSlot } from '@/assets/images';
 import { common } from '@/i18n/common';
 import type { Rect } from '@/core/shell/launch';
 import { H } from './theme';
@@ -81,11 +81,13 @@ export const GameCard = memo(function GameCard({ game, width, index, favorite, h
 
 export function CardLabel({ game, width }: { game: GameModule; width: number }) {
   const { manifest } = game;
-  const { color, font, size } = manifest.label;
+  const { font, size, onImage } = manifest.label;
+  const color = (IMAGES[`card.${manifest.id}` as ImageSlot] ? onImage : null) ?? manifest.label.color;
   return (
     <View style={styles.label}>
       <Txt
         numberOfLines={2}
+        maxFontSizeMultiplier={1}
         style={{ color, fontFamily: font, fontSize: size * (width / 170), lineHeight: size * (width / 170) * 1.12 }}
       >
         {manifest.name}

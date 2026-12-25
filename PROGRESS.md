@@ -8,7 +8,17 @@
 | 4. Double Fond (undercover) et Terra Incognito (espion) | Fait |
 | 5. Tête d'affiche (front), BZZT ! (interdits), Les Trois Coups (mimes) | Fait |
 | 6. Tourne-Minuit (action ou vérité) et L'Île Jamais (je n'ai jamais) | Fait |
-| 7. Passe finale, documentation, vérifications | À faire |
+| 7. Passe finale, documentation, vérifications | Fait |
+
+## Reste à faire
+- Rien dans le code. Sur un vrai téléphone : inclinaison de Tête d'affiche, sons, voix du narrateur, vibrations. L'iPhone n'a jamais été essayé.
+- Images : les 47 fichiers de `IMAGES_A_GENERER.md`. Sans eux, l'app utilise ses illustrations.
+
+## Pièges connus en natif
+- Une page dont le décor est à `zIndex: -1` doit avoir `zIndex: 0`. Sinon le décor passe derrière sa couleur de fond. Le web ne montre pas ce défaut.
+- Mesurer l'écran avec `useScreen()`, jamais avec `useWindowDimensions()` : sur Android, celui-ci retranche les barres du système.
+- Ne pas changer l'écran d'un jeu au moment où l'on revient à l'accueil : Reanimated 4.7 plante sur Android.
+- Une police sans espace insécable (Titan One) dessine la ponctuation qui suit dans une autre police.
 
 ## Reprendre le travail
 - Le modèle à suivre pour un jeu est `src/games/imposteur/`.

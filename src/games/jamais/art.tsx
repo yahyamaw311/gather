@@ -1,11 +1,12 @@
 import { memo, type ReactNode } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { interpolate, useAnimatedStyle } from 'react-native-reanimated';
 import Svg, { Circle, Defs, Ellipse, G, LinearGradient, Path, Stop } from 'react-native-svg';
 
 import { ArtSlot } from '@/core/ui/ArtSlot';
 import { useLoop } from '@/core/ui/motion';
 import type { CoverProps } from '@/core/ui/Stage';
+import { useScreen } from '@/core/ui/useScreen';
 import type { CardProps } from '../types';
 import { T } from './theme';
 
@@ -99,7 +100,7 @@ export function Card({ width, height, animate }: CardProps) {
 const SWEEP = ['#0A5A43', T.jungle, '#128A63', '#1FA77D'];
 /** Transition : une vague monte pendant que de grandes feuilles se referment. */
 export function LeafCover({ p }: CoverProps) {
-  const { width: w, height: h } = useWindowDimensions();
+  const { width: w, height: h } = useScreen();
   const wave = useAnimatedStyle(() => ({ transform: [{ translateY: interpolate(p.value, [0, 1, 2], [h + 60, -50, h + 60], 'clamp') }] }));
   const left = useAnimatedStyle(() => ({ transform: [{ translateX: interpolate(p.value, [0, 1, 2], [-w, 0, -w], 'clamp') }, { rotate: `${interpolate(p.value, [0, 1, 2], [-24, 0, -24], 'clamp')}deg` }] }));
   const right = useAnimatedStyle(() => ({ transform: [{ translateX: interpolate(p.value, [0, 1, 2], [w, 0, w], 'clamp') }, { rotate: `${interpolate(p.value, [0, 1, 2], [24, 0, 24], 'clamp')}deg` }] }));

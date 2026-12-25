@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, FadeInUp, ZoomIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, G, Path, Rect } from 'react-native-svg';
@@ -16,6 +16,7 @@ import { Icon } from '@/core/ui/icons';
 import { Tap } from '@/core/ui/Tap';
 import { fitFont, Txt } from '@/core/ui/Txt';
 import { listNames } from '@/i18n';
+import { useScreen } from '@/core/ui/useScreen';
 import { Chart, Globe, Route } from './art';
 import { placeOf } from './content/places';
 import { canAccuse, currentPlayer, finalists, passes, ranking, voters, type Action, type Options, type State } from './logic/engine';
@@ -37,10 +38,10 @@ const playerOf = (s: State, id: string): Player => s.players.find((p) => p.id ==
 const nameOf = (s: State, id: string) => playerOf(s, id).name;
 
 export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { canResume: boolean; onPlay: () => void; onResume: () => void; onRules: () => void; onQuit: () => void }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const insets = useSafeAreaInsets();
   const g = Math.min(width * 0.82, height * 0.4, 420);
-  const f = Math.min(width * 0.135, 66);
+  const f = Math.min((width * 0.94 - 36) / 6.9, 66);
   return (
     <View style={styles.fill}>
       <ArtSlot slot="hero.espion" style={StyleSheet.absoluteFill}><Chart /></ArtSlot>
@@ -49,7 +50,7 @@ export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { 
         <Animated.View entering={ZoomIn.duration(420)}><Globe size={g} /></Animated.View>
         <View accessible accessibilityRole="header" accessibilityLabel={S.name} style={styles.logoBox}>
           <Txt maxFontSizeMultiplier={1} style={[styles.logo, { fontSize: f * 1.32, lineHeight: f * 1.4, letterSpacing: f * 0.3 }]}>TERRA</Txt>
-          <View style={styles.logoLine}><Txt maxFontSizeMultiplier={1} style={[styles.logo, { fontSize: f, lineHeight: f * 1.15, color: '#FFFFFF', letterSpacing: f * 0.08 }]}>INCOGNITO</Txt></View>
+          <View style={styles.logoLine}><Txt numberOfLines={1} maxFontSizeMultiplier={1} style={[styles.logo, { fontSize: f, lineHeight: f * 1.15, color: '#FFFFFF', letterSpacing: f * 0.08 }]}>INCOGNITO</Txt></View>
         </View>
         <View style={styles.tagline}><P center>{S.tagline}</P></View>
         <View style={{ flex: 1 }} />
@@ -98,7 +99,7 @@ function PassportCover({ width, height }: { width: number; height: number }) {
 export function BoardingScreen({ state, dispatch, sounds, onQuit, onRules }: PlayProps) {
   const id = currentPlayer(state)!;
   const player = playerOf(state, id);
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const [seen, setSeen] = useState(false);
   const w = Math.min(width - 56, 360);
   const h = Math.min(w * 1.16, height * 0.46);
@@ -143,7 +144,7 @@ export function BoardingScreen({ state, dispatch, sounds, onQuit, onRules }: Pla
 
 export function QuestionsScreen({ state, dispatch, sounds, onQuit, onRules, onPlaces, resumed }: PlayProps & { onPlaces: () => void }) {
   const [paused, setPaused] = useState(resumed);
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const left = state.remaining;
   const total = Math.max(state.options.seconds, left);
   const spent = total - left;
@@ -190,7 +191,7 @@ export function QuestionsScreen({ state, dispatch, sounds, onQuit, onRules, onPl
 }
 
 function People({ state, ids, selected, onToggle, prefix, multi = false }: { state: State; ids: readonly string[]; selected: readonly string[]; onToggle: (id: string) => void; prefix: string; multi?: boolean }) {
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const cols = ids.length > 6 ? 4 : 3;
   const size = Math.min(104, (Math.min(width, 580) - 32 - (cols - 1) * 14) / cols);
   return (
@@ -268,7 +269,7 @@ export function FinalScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
 export function VerdictScreen({ state, dispatch, sounds, onQuit, onRules }: PlayProps) {
   const id = state.suspect!;
   const spy = id === state.spy;
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const [shown, setShown] = useState(false);
   useEffect(() => {
     const timer = setTimeout(() => { setShown(true); sounds.play('stamp'); haptic(spy ? 'success' : 'error'); }, 1500);
@@ -313,7 +314,7 @@ export function GuessScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
 }
 
 export function ReportScreen({ state, dispatch, onNext, onQuit, onRules }: PlayProps & { onNext: () => void }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const place = placeOf(state.place);
   const w = Math.min(width - 32, 548);
   return (
@@ -357,7 +358,7 @@ export function EndScreen({ state, onReplay, onSetup, onQuit, onRules }: PlayPro
 
 const styles = StyleSheet.create({
   tagline: { marginTop: 10, maxWidth: 340, backgroundColor: 'rgba(255,250,236,0.86)', borderRadius: 6, paddingHorizontal: 14, paddingVertical: 6 },
-  fill: { flex: 1, backgroundColor: T.sea },
+  fill: { flex: 1, zIndex: 0, backgroundColor: T.sea },
   corner: { position: 'absolute', left: 12, width: 50, height: 50, borderRadius: 25, alignItems: 'center', justifyContent: 'center', backgroundColor: T.paper, borderWidth: 3, borderColor: T.navy, zIndex: 3 },
   title: { flex: 1, alignItems: 'center', paddingHorizontal: 16 },
   logoBox: { alignItems: 'center', marginTop: -10 },

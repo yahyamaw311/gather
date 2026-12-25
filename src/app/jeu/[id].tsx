@@ -1,4 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { createElement, useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -31,6 +32,7 @@ export default function GameRoute() {
   }
   return (
     <View style={{ flex: 1, backgroundColor: game.manifest.background }}>
+      <StatusBar style={game.manifest.darkStatusBar ? 'dark' : 'light'} />
       {createElement(game.load())}
     </View>
   );

@@ -34,6 +34,7 @@ Neuf jeux de groupe sur un seul téléphone. Gratuit, sans publicité, sans comp
 
 Si le téléphone ne trouve pas l'ordinateur (Wi-Fi public, pare-feu), utilise `npx expo start --tunnel`.
 Une fois l'app chargée, aucun jeu n'a besoin d'Internet.
+La petite roue grise qui flotte à l'écran appartient à Expo Go, pas à l'app. Elle se déplace du doigt.
 
 ## Commandes
 

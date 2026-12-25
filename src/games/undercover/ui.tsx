@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { ScrollView, StyleSheet, useWindowDimensions, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { ScrollView, StyleSheet, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
@@ -11,6 +11,7 @@ import { useEnter, useReduced } from '@/core/ui/motion';
 import { Tap } from '@/core/ui/Tap';
 import { fitFont, Txt } from '@/core/ui/Txt';
 import { common } from '@/i18n/common';
+import { useScreen } from '@/core/ui/useScreen';
 import { Desk } from './art';
 import { S } from './strings';
 import { T } from './theme';
@@ -21,7 +22,7 @@ export function Label({ label, onPress, icon, disabled, tone = 'rouge', small, s
 }) {
   const bg = tone === 'rouge' ? T.stamp : tone === 'noir' ? '#1F1C18' : T.paper;
   const fg = tone === 'papier' ? T.ink : '#FFF8E8';
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const size = fitFont(label.replace(/ /g, '_'), { width: Math.min(width, 560) - (icon ? 130 : 90), max: small ? 19 : 24, min: 14, ratio: 0.66 });
   return (
     <Tap onPress={onPress} disabled={disabled} label={label} sound={sound} sink={3} style={[styles.label, small && { minHeight: 50 }, { backgroundColor: bg, borderColor: tone === 'papier' ? T.kraftDark : 'rgba(255,255,255,0.18)' }, disabled && { opacity: 0.45 }, style]} testID={testID}>
@@ -34,7 +35,7 @@ export function Label({ label, onPress, icon, disabled, tone = 'rouge', small, s
 /** Chemise cartonnée avec onglet : le cadre de tous les écrans. */
 export function Folder({ tab, sub, children, foot, onQuit, onRules, center }: { tab: string; sub?: string; children: ReactNode; foot?: ReactNode; onQuit: () => void; onRules?: () => void; center?: boolean }) {
   const insets = useSafeAreaInsets();
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   return (
     <View style={styles.page}>
       <Desk width={width} height={height} />
@@ -105,7 +106,7 @@ export function Photo({ player, width, ring = false, off = false, gone = false, 
 
 /** Coup de tampon : arrive de haut, s'écrase, reste de travers. */
 export function Stamp({ text, delay = 300, size: max = 40, tone = T.stamp }: { text: string; delay?: number; size?: number; tone?: string }) {
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const size = fitFont(text.replace(/ /g, '_'), { width: Math.min(width, 580) - 150, max, min: 18, ratio: 0.7 });
   const t = useEnter(240, delay);
   const style = useAnimatedStyle(() => ({ opacity: t.value < 0.02 ? 0 : 0.35 + t.value * 0.6, transform: [{ rotate: '-9deg' }, { scale: 2.3 - t.value * 1.3 }] }));
@@ -138,14 +139,14 @@ export function Boxes<V extends string | number | boolean>({ label, help, value,
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: T.desk },
+  page: { flex: 1, zIndex: 0, backgroundColor: T.desk },
   // La chemise remonte entre les deux boutons : ils doivent rester au-dessus pour recevoir l'appui.
   top: { flexDirection: 'row', paddingHorizontal: 10, paddingBottom: 4, zIndex: 2, pointerEvents: 'box-none' },
   round: { width: 50, height: 50, borderRadius: 25, alignItems: 'center', justifyContent: 'center', backgroundColor: T.deskDark, borderWidth: 2, borderColor: T.brass },
   folder: { flex: 1, width: '100%', maxWidth: 580, alignSelf: 'center', paddingHorizontal: 12, marginTop: -38 },
   tab: { alignSelf: 'center', minHeight: 44, paddingHorizontal: 20, paddingTop: 8, justifyContent: 'center', backgroundColor: T.kraft, borderTopLeftRadius: 12, borderTopRightRadius: 12, borderWidth: 2, borderBottomWidth: 0, borderColor: T.kraftDark, marginBottom: -2, zIndex: 1 },
   tabText: { fontFamily: T.title, color: T.ink, letterSpacing: 0.6 },
-  sheet: { flex: 1, backgroundColor: T.kraft, borderWidth: 2, borderColor: T.kraftDark, borderRadius: 8, padding: 9, boxShadow: '0px 10px 22px rgba(0,0,0,0.45)' },
+  sheet: { flex: 1, zIndex: 0, backgroundColor: T.kraft, borderWidth: 2, borderColor: T.kraftDark, borderRadius: 8, padding: 9, boxShadow: '0px 10px 22px rgba(0,0,0,0.45)' },
   sub: { fontFamily: T.bold, fontSize: 16, lineHeight: 20, color: '#4A3515', textAlign: 'center', paddingBottom: 7 },
   content: { flexGrow: 1, backgroundColor: T.paper, padding: 15, gap: 14, borderWidth: 1, borderColor: '#D9C79E' },
   foot: { paddingHorizontal: 14, paddingTop: 12, gap: 9, width: '100%', maxWidth: 580, alignSelf: 'center' },

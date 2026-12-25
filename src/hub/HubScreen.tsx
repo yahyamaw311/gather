@@ -1,6 +1,6 @@
 import { router, useIsFocused } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, TextInput, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
+import { ScrollView, StyleSheet, TextInput, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
 
@@ -18,6 +18,7 @@ import { Txt } from '@/core/ui/Txt';
 import { GAMES } from '@/games/registry';
 import type { Mood } from '@/games/types';
 import { common } from '@/i18n/common';
+import { useScreen } from '@/core/ui/useScreen';
 import { matches, NO_FILTER, type HubFilter } from './filter';
 import { CARD_RATIO, GameCard } from './GameCard';
 import { hubSounds } from './sounds';
@@ -31,7 +32,7 @@ const GAP = 14;
 const SIDE = 16;
 
 export function HubScreen() {
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const insets = useSafeAreaInsets();
   const focused = useIsFocused();
   const reduced = useReduced();
@@ -194,6 +195,7 @@ export function HubScreen() {
             {visible.length === 0 ? <Empty onReset={() => setFilter(NO_FILTER)} /> : null}
           </View>
         </ScrollView>
+        <View style={[styles.statusStrip, { height: insets.top }]} />
       </View>
     </TapSoundContext.Provider>
   );
@@ -252,6 +254,8 @@ function Empty({ onReset }: { onReset: () => void }) {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: H.cream },
   top: { backgroundColor: H.green, alignItems: 'center' },
+  /** Garde l'heure et la batterie lisibles quand la grille défile dessous. */
+  statusStrip: { position: 'absolute', left: 0, right: 0, top: 0, backgroundColor: H.green, pointerEvents: 'none' },
   bar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: SIDE, marginBottom: 6 },
   logo: { flexDirection: 'row', alignItems: 'center', gap: 9 },
   logoText: { fontFamily: H.title, fontSize: 34, color: H.paper, letterSpacing: -0.8 },

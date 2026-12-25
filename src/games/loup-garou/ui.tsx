@@ -18,7 +18,7 @@ import { T } from './theme';
 function Drawn({ children, style, draw }: { children: ReactNode; style?: StyleProp<ViewStyle>; draw: (w: number, h: number) => ReactNode }) {
   const [box, setBox] = useState({ w: 0, h: 0 });
   return (
-    <View style={style} onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
+    <View style={[{ zIndex: 0 }, style]} onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
       {box.w > 0 ? <View style={styles.back}><Svg width={box.w} height={box.h}>{draw(box.w, box.h)}</Svg></View> : null}
       {children}
     </View>
@@ -82,7 +82,7 @@ export function Tale({ children, style }: { children: ReactNode; style?: StylePr
 export function Crest({ title, sub, onQuit, onRules }: { title?: string; sub?: string; onQuit: () => void; onRules?: () => void }) {
   const insets = useSafeAreaInsets();
   return (
-    <View style={[styles.crest, { paddingTop: insets.top + 8 }]}>
+    <View style={[styles.crest, { zIndex: 0, paddingTop: insets.top + 8 }]}>
       {title ? <Svg width="100%" height={insets.top + 104} style={styles.shade}><Defs><LinearGradient id="vb-tete" x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor="#0A0F24" stopOpacity={0.72} /><Stop offset="0.6" stopColor="#0A0F24" stopOpacity={0.45} /><Stop offset="1" stopColor="#0A0F24" stopOpacity={0} /></LinearGradient></Defs><Rect width="100%" height="100%" fill="url(#vb-tete)" /></Svg> : null}
       <Tap onPress={onQuit} label={common.back} style={styles.medal} testID="quit"><Icon name="back" size={24} color={T.moon} /></Tap>
       <View style={{ flex: 1, alignItems: 'center' }}>
@@ -151,7 +151,7 @@ export function Banners<V extends string | number>({ label, value, options, onCh
 
 const styles = StyleSheet.create({
   back: { ...StyleSheet.absoluteFill, zIndex: -1 },
-  page: { flex: 1 },
+  page: { flex: 1, zIndex: 0 },
   content: { flexGrow: 1, paddingHorizontal: 18, paddingVertical: 10, gap: 14, width: '100%', maxWidth: 560, alignSelf: 'center' },
   foot: { paddingHorizontal: 18, paddingTop: 8, gap: 9, width: '100%', maxWidth: 560, alignSelf: 'center' },
   ribbon: { minHeight: 60, paddingHorizontal: 28, paddingVertical: 9, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },

@@ -1,10 +1,11 @@
 import { memo, useId } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { Easing, interpolate, useAnimatedStyle } from 'react-native-reanimated';
 import Svg, { Circle, ClipPath, Defs, G, Path, Rect } from 'react-native-svg';
 
 import { useFollow, useLoop } from '@/core/ui/motion';
 import type { CoverProps } from '@/core/ui/Stage';
+import { useScreen } from '@/core/ui/useScreen';
 import type { CardProps } from '../types';
 import { T } from './theme';
 
@@ -12,7 +13,7 @@ const LAND = 'M-40 60Q40 10 90 60Q120 100 70 130Q90 180 40 210Q-20 200 -40 150ZM
 
 /** La carte marine : le fond de tous les écrans, sur deux plans qui dérivent. */
 export const Chart = memo(function Chart() {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const t = useLoop(26000);
   const drift = useAnimatedStyle(() => ({ transform: [{ translateX: interpolate(t.value, [0, 1], [-14, 14]) }, { translateY: interpolate(t.value, [0, 1], [8, -8]) }] }));
   const W = width + 60;
@@ -74,7 +75,7 @@ export function Card({ width, height, animate }: CardProps) {
 
 /** Transition : un avion traverse l'écran et tire la mer derrière lui. */
 export function PlaneCover({ p }: CoverProps) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const w = width + 120;
   const move = useAnimatedStyle(() => ({ transform: [{ translateX: interpolate(p.value, [0, 1, 2], [-w - 130, -60, width + 70]) }] }));
   const edge = `M0 0H40${Array.from({ length: Math.ceil(height / 80) }, (_, i) => `Q${i % 2 ? 0 : 44} ${i * 80 + 40} 22 ${i * 80 + 80}`).join('')}V${height}H0Z`;

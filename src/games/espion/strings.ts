@@ -4,7 +4,7 @@ import type { Majority, Reason, Winner } from './logic/engine';
 export const S = defineStrings({
   fr: {
     name: 'Terra Incognito',
-    tagline: 'Tout le monde sait où on est. Sauf un.',
+    tagline: 'Tout le monde sait où on est.\nSauf un.',
     play: 'Nouveau voyage',
     resume: 'Reprendre le vol',
     rules: 'Guide de voyage',

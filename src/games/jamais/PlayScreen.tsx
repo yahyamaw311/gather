@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { FadeIn, interpolate, useAnimatedStyle, useSharedValue, withSpring, withTiming, ZoomIn } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
@@ -12,6 +12,7 @@ import { Icon } from '@/core/ui/icons';
 import { useReduced } from '@/core/ui/motion';
 import { Tap } from '@/core/ui/Tap';
 import { fitFont, Txt } from '@/core/ui/Txt';
+import { useScreen } from '@/core/ui/useScreen';
 import { Coconut, Pebble, Toucan } from './art';
 import { inPlay, reader, type State } from './logic/engine';
 import type { PlayProps } from './screens';
@@ -47,7 +48,7 @@ function Person({ player, on, amount, lives, size, onPress }: { player: Player; 
 
 /** Une carte et ses aveux. Montée à neuf pour chaque carte : aucune sélection ne traîne. */
 function Round({ state, onNext, onSkip, sounds, dispatch }: PlayProps & { onNext: (who: string[]) => void; onSkip: () => void }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const reduced = useReduced();
   const [who, setWho] = useState<string[]>([]);
   const people = inPlay(state);

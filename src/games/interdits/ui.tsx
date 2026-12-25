@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, useWindowDimensions, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { ScrollView, StyleSheet, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
@@ -9,6 +9,7 @@ import { Icon, type IconName } from '@/core/ui/icons';
 import { Tap } from '@/core/ui/Tap';
 import { fitFont, Txt } from '@/core/ui/Txt';
 import { common } from '@/i18n/common';
+import { useScreen } from '@/core/ui/useScreen';
 import { Halftone } from './art';
 import { S } from './strings';
 import { T } from './theme';
@@ -24,7 +25,7 @@ export function Panel({ children, color = T.paper, tilt = 0, style }: { children
 export function Pow({ label, onPress, icon, disabled, color = T.yellow, fg = T.ink, small, style, sound, testID }: {
   label: string; onPress: () => void; icon?: IconName; disabled?: boolean; color?: string; fg?: string; small?: boolean; style?: StyleProp<ViewStyle>; sound?: string | null; testID?: string;
 }) {
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const size = fitFont(label.replace(/ /g, '_'), { width: Math.min(width, 560) - (icon ? 110 : 70), max: small ? 24 : 33, min: 16, ratio: 0.5 });
   return (
     <Tap onPress={onPress} disabled={disabled} label={label} sound={sound} sink={5} style={[styles.pow, { backgroundColor: color, minHeight: small ? 50 : 62 }, disabled && { opacity: 0.4 }, style]} testID={testID}>
@@ -35,10 +36,10 @@ export function Pow({ label, onPress, icon, disabled, color = T.yellow, fg = T.i
 }
 
 export function Page({ title, sub, children, foot, onQuit, onRules, back = '#8ADCFB', dot = '#4FC6F2', center }: { title: string; sub?: string; children: ReactNode; foot?: ReactNode; onQuit: () => void; onRules?: () => void; back?: string; dot?: string; center?: boolean }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const insets = useSafeAreaInsets();
   return (
-    <View style={{ flex: 1, backgroundColor: back }}>
+    <View style={{ flex: 1, zIndex: 0, backgroundColor: back }}>
       <Halftone width={width} height={height} color={dot} back={back} />
       <View style={[styles.top, { paddingTop: insets.top + 6 }]}>
         <Tap onPress={onQuit} label={common.back} style={styles.square} testID="quit"><Icon name="back" size={25} color={T.ink} weight={3.6} /></Tap>

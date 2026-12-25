@@ -1,7 +1,9 @@
 import * as ScreenOrientation from 'expo-screen-orientation';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Platform, useWindowDimensions, View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { useSafeAreaInsets, type EdgeInsets } from 'react-native-safe-area-context';
+
+import { useScreen } from '@/core/ui/useScreen';
 
 export interface Box extends EdgeInsets {
   width: number;
@@ -11,7 +13,7 @@ const BoxContext = createContext<Box | null>(null);
 
 /** Dimensions utiles de l'écran, dans le sens de lecture : la fenêtre, ou la scène paysage qui l'habille. */
 export function useBox(): Box {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const insets = useSafeAreaInsets();
   const box = useContext(BoxContext);
   return box ?? { width, height, ...insets };
@@ -47,7 +49,7 @@ export function useLandscapeLock(on: boolean, delayMs: number): boolean {
  * `side` : bord du téléphone tourné vers le sol, 1 = droit, -1 = gauche.
  */
 export function Landscape({ on = true, side = 1, children }: { on?: boolean; side?: 1 | -1; children: ReactNode }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const insets = useSafeAreaInsets();
   const turned = on && width < height;
   const box = useMemo<Box>(() => {

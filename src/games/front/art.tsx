@@ -1,11 +1,12 @@
 import { memo } from 'react';
-import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { interpolate, useAnimatedStyle } from 'react-native-reanimated';
 import Svg, { Circle, Defs, G, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
 import { ArtSlot } from '@/core/ui/ArtSlot';
 import { useLoop } from '@/core/ui/motion';
 import type { CoverProps } from '@/core/ui/Stage';
+import { useScreen } from '@/core/ui/useScreen';
 import type { CardProps } from '../types';
 import type { Category } from './content/words';
 import { T } from './theme';
@@ -122,7 +123,7 @@ export function Card({ width, height, animate }: CardProps) {
 const RINGS = [T.pink, T.lime, T.cyan, T.deep];
 /** Transition : quatre anneaux grandissent depuis le centre, puis la scène se lève. */
 export function RingsCover({ p }: CoverProps) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const d = Math.hypot(width, height) + 40;
   const lift = useAnimatedStyle(() => ({ transform: [{ translateY: interpolate(p.value, [1, 2], [0, -(height / 2 + d / 2 + 20)], 'clamp') }] }));
   return (

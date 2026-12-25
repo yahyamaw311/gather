@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, useAnimatedReaction, useAnimatedStyle, useDerivedValue, useSharedValue, withTiming, ZoomIn, type SharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
@@ -8,6 +8,7 @@ import { haptic } from '@/core/haptics';
 import type { Player } from '@/core/players/types';
 import { useReduced } from '@/core/ui/motion';
 import { fitFont, Txt } from '@/core/ui/Txt';
+import { useScreen } from '@/core/ui/useScreen';
 import { Bottle, Lantern, Table } from './art';
 import { drawPerson, hour, night } from './logic/engine';
 import { angleAt, duration, flick, launch, pointed, restAngle, seatAngle } from './logic/spin';
@@ -31,7 +32,7 @@ function Seat({ player, index, count, radius, center, size, at, named }: { playe
 
 /** Le cercle : la bouteille (ou les lampions) désigne la prochaine personne. */
 export function SpinScreen({ state, dispatch, sounds, onQuit, onRules }: PlayProps) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const reduced = useReduced();
   const bottle = state.options.draw === 'bouteille';
   const n = state.players.length;

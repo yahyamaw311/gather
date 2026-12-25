@@ -204,6 +204,6 @@ export const Card = memo(function Card({ width, height, animate }: CardProps) {
 });
 
 const styles = StyleSheet.create({
-  slatFill: { flex: 1, backgroundColor: '#080203' },
+  slatFill: { flex: 1, zIndex: 0, backgroundColor: '#080203' },
   slatEdge: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 3, backgroundColor: T.bloodSoft },
 });

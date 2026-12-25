@@ -44,8 +44,6 @@ export interface Session<S, A> {
   start: (state: S) => void;
   dispatch: (action: A) => void;
   resume: () => void;
-  /** Retour au menu en gardant la partie. */
-  suspend: () => void;
   /** Efface la partie. */
   clear: () => void;
 }
@@ -106,20 +104,13 @@ export function useGameSession<S, A>(engine: GameEngine<S, A>): Session<S, A> {
     commit(parked);
   }, [commit, parked]);
 
-  const suspend = useCallback(() => {
-    const current = live.current;
-    setParked(current !== null && !engine.isFinished(current) ? current : null);
-    live.current = null;
-    setState(null);
-  }, [engine]);
-
   const clear = useCallback(() => {
     setParked(null);
     commit(null);
   }, [commit]);
 
   return useMemo(
-    () => ({ loading, state, canResume: parked !== null, resumed, start, dispatch, resume, suspend, clear }),
-    [loading, state, parked, resumed, start, dispatch, resume, suspend, clear],
+    () => ({ loading, state, canResume: parked !== null, resumed, start, dispatch, resume, clear }),
+    [loading, state, parked, resumed, start, dispatch, resume, clear],
   );
 }

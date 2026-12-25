@@ -1,5 +1,5 @@
 import { memo, useMemo, useState, type ReactNode } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { interpolate, useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import Svg, { Circle, ClipPath, Defs, Ellipse, G, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 
@@ -7,6 +7,7 @@ import { hasImage } from '@/assets/images';
 import { seeded } from '@/core/random';
 import { ArtSlot } from '@/core/ui/ArtSlot';
 import { useLoop } from '@/core/ui/motion';
+import { useScreen } from '@/core/ui/useScreen';
 import { T } from './theme';
 
 type Light = 'nuit' | 'jour';
@@ -216,7 +217,7 @@ export function Valley({ light, night = 1, sun, still = false, dim = 0, lift = 0
   /** Lune estompée, quand un nom ou une carte se pose devant elle. */
   calm?: boolean;
 }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const drift = useLoop(17000, { rest: 0.5, active: !still });
   const mist = useLoop(23000, { rest: 0.5, active: !still });
   const fixed = useSharedValue(typeof light === 'number' ? light : 0);

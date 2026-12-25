@@ -15,7 +15,7 @@ export const jamais: GameModule = {
     moods: ['confidences', 'rire'],
     keywords: ['aveu', 'secret', 'cartes', 'tropical', 'noix de coco'],
     background: T.jungle,
-    label: { color: T.sand, font: T.title, size: 26 },
+    label: { color: T.ink, onImage: T.sand, font: T.title, size: 26 },
   },
   Card,
   sounds,

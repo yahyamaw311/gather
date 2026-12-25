@@ -1,8 +1,9 @@
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { FadeInLeft } from 'react-native-reanimated';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 import { Txt } from '@/core/ui/Txt';
+import { useScreen } from '@/core/ui/useScreen';
 import { Case } from './art';
 import { S } from './strings';
 import { T } from './theme';
@@ -33,7 +34,7 @@ export function Rules({ onClose }: { onClose: () => void }) {
 }
 
 export function QuitDialog({ onStay, onLeave }: { onStay: () => void; onLeave: () => void }) {
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   return (
     <View style={styles.veil}>
       <View style={styles.box}>
@@ -52,6 +53,6 @@ export function QuitDialog({ onStay, onLeave }: { onStay: () => void; onLeave: (
 const styles = StyleSheet.create({
   step: { flexDirection: 'row', gap: 13, alignItems: 'center' },
   stepTitle: { fontFamily: T.title, fontSize: 21, color: T.ink },
-  veil: { flex: 1, backgroundColor: 'rgba(20,12,7,0.8)', alignItems: 'center', justifyContent: 'center', padding: 20 },
+  veil: { flex: 1, zIndex: 0, backgroundColor: 'rgba(20,12,7,0.8)', alignItems: 'center', justifyContent: 'center', padding: 20 },
   box: { width: '100%', maxWidth: 420, backgroundColor: T.paper, borderWidth: 10, borderColor: T.kraft, padding: 20, alignItems: 'center', gap: 12 },
 });

@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, SlideInLeft, SlideInRight, useAnimatedStyle, ZoomIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -16,6 +16,7 @@ import { useLoop } from '@/core/ui/motion';
 import { Tap } from '@/core/ui/Tap';
 import { fitFont, Txt } from '@/core/ui/Txt';
 import { typo } from '@/i18n';
+import { useScreen } from '@/core/ui/useScreen';
 import { Bottle, Coaster, Confetti, KindIcon, MidnightClock, Rooftop, Table } from './art';
 import { badges, hour, night, secondsIn, type Action, type Kind, type Options, type State } from './logic/engine';
 import type { sounds as bank } from './sounds';
@@ -32,17 +33,17 @@ export interface PlayProps {
 }
 
 export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { canResume: boolean; onPlay: () => void; onResume: () => void; onRules: () => void; onQuit: () => void }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const insets = useSafeAreaInsets();
   const t = useLoop(9000, { yoyo: false });
   const turn = useAnimatedStyle(() => ({ transform: [{ rotate: `${24 + 360 * t.value}deg` }] }));
   const s = Math.min(width * 0.82, height * 0.4);
   return (
-    <View style={{ flex: 1, backgroundColor: T.night }}>
+    <View style={{ flex: 1, zIndex: 0, backgroundColor: T.night }}>
       <ArtSlot slot="hero.action-verite" style={{ ...StyleSheet.absoluteFill, zIndex: -1 }}><Rooftop width={width} height={height} p={0.12} top={insets.top + 8} /></ArtSlot>
       <Tap onPress={onQuit} label={S.hub} style={[styles.corner, { top: insets.top + 6 }]} testID="quit"><Icon name="back" size={24} color={T.ink} weight={3.2} /></Tap>
       <View style={{ flex: 1, alignItems: 'center', paddingTop: insets.top + Math.max(78, height * 0.11), paddingBottom: insets.bottom + 18 }}>
-        <Animated.View entering={FadeInDown.duration(500)}><Txt accessibilityRole="header" maxFontSizeMultiplier={1} style={[styles.logo, { fontSize: Math.min(width * 0.128, 60), lineHeight: Math.min(width * 0.17, 80) }]}>{S.name}</Txt></Animated.View>
+        <Animated.View entering={FadeInDown.duration(500)}><Txt accessibilityRole="header" numberOfLines={1} maxFontSizeMultiplier={1} style={[styles.logo, { fontSize: Math.min(width * 0.11, 60), lineHeight: Math.min(width * 0.17, 80) }]}>{S.name}</Txt></Animated.View>
         <View style={{ flex: 1, justifyContent: 'center' }}>
           <View style={{ width: s, height: s, alignItems: 'center', justifyContent: 'center' }}><View style={StyleSheet.absoluteFill}><Table size={s} /></View><Animated.View style={turn}><Bottle length={s * 0.74} /></Animated.View></View>
         </View>
@@ -61,7 +62,7 @@ const LEVEL_LOOK: Record<Level, { bg: string; fg: string }> = { famille: { bg: T
 
 export function SetupScreen({ setup, custom, onStart, onBack, onManage, onEdit }: { setup: Setup<Options>; custom: CustomCards; onStart: () => void; onBack: () => void; onManage: () => void; onEdit: () => void }) {
   const { options: o, setOption } = setup;
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const d = Math.min(128, (Math.min(width, 540) - 36) / 3 + 4);
   return (
     <Page title={S.setupTitle} sub={setup.valid ? S.setupCount(setup.count) : S.needMore(setup.missing)} onQuit={onBack} foot={<Pill label={S.start} icon="play" onPress={onStart} disabled={!setup.valid} testID="start" />}>
@@ -131,7 +132,7 @@ export function CustomScreen({ custom, onBack }: { custom: CustomCards; onBack: 
 
 /** Le choix : deux grands disques qui se touchent. */
 function Choice({ state, dispatch, onKind, onQuit, onRules }: PlayProps & { onKind: (k: Kind) => void }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const player = state.players.find((p) => p.id === state.current)!;
   const d = Math.min(width * 0.6, height * 0.29, 300);
   const disc = (k: Kind) => (
@@ -171,7 +172,7 @@ function Timer({ seconds, sounds }: { seconds: number; sounds: PlayProps['sounds
 }
 
 function Drawn({ state, dispatch, sounds, onOther, onQuit, onRules }: PlayProps & { onOther: () => void }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const player = state.players.find((p) => p.id === state.current)!;
   const card = state.card!;
   const action = card.kind === 'action';
@@ -202,7 +203,7 @@ export function TurnScreen(props: PlayProps & { onKind: (k: Kind) => void; onOth
 }
 
 export function EndScreen({ state, onReplay, onSetup, onQuit, onRules }: PlayProps & { onReplay: () => void; onSetup: () => void }) {
-  const { height } = useWindowDimensions();
+  const { height } = useScreen();
   const all = badges(state);
   const stars = state.players.filter((p) => all[p.id] === 'etoile');
   return (

@@ -1,4 +1,3 @@
-import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as ScreenOrientation from 'expo-screen-orientation';
 import * as SplashScreen from 'expo-splash-screen';
@@ -10,6 +9,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { audio } from '@/core/audio/engine';
 import { stopNarration } from '@/core/audio/narrator';
+import { useAppFonts } from '@/core/ui/fonts';
 import { GAMES } from '@/games/registry';
 import { LaunchProvider } from '@/hub/LaunchProvider';
 import { hubSounds } from '@/hub/sounds';
@@ -21,12 +21,10 @@ const ALL_FONTS: Record<string, number> = Object.assign({}, hubFonts, ...GAMES.m
 const ALL_SOUNDS = [hubSounds, ...GAMES.map((g) => g.sounds)].flatMap((bank) => Object.values(bank));
 
 export default function RootLayout() {
-  const [fontsReady, fontError] = useFonts(ALL_FONTS);
-  const ready = fontsReady || fontError !== null;
+  const ready = useAppFonts(ALL_FONTS);
 
   useEffect(() => {
     audio.init();
-    void audio.prefetch(ALL_SOUNDS);
     if (Platform.OS !== 'web') {
       ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP).catch(() => undefined);
     }
@@ -41,7 +39,10 @@ export default function RootLayout() {
   }, []);
 
   useEffect(() => {
-    if (ready) SplashScreen.hideAsync().catch(() => undefined);
+    if (!ready) return;
+    SplashScreen.hideAsync().catch(() => undefined);
+    // Après les polices : la centaine de sons ne doit pas ralentir l'ouverture.
+    void audio.prefetch(ALL_SOUNDS);
   }, [ready]);
 
   if (!ready) return null;

@@ -46,4 +46,4 @@ export function QuitDialog({ onStay, onLeave }: { onStay: () => void; onLeave: (
     </View>
   );
 }
-const styles = StyleSheet.create({ veil: { flex: 1, backgroundColor: 'rgba(30,5,18,0.8)', alignItems: 'center', justifyContent: 'center', padding: 22 } });
+const styles = StyleSheet.create({ veil: { flex: 1, zIndex: 0, backgroundColor: 'rgba(30,5,18,0.8)', alignItems: 'center', justifyContent: 'center', padding: 22 } });

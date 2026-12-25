@@ -79,7 +79,7 @@ export function QuitDialog({ onStay, onLeave }: { onStay: () => void; onLeave: (
 }
 
 const styles = StyleSheet.create({
-  sheet: { flex: 1, backgroundColor: T.deep },
+  sheet: { flex: 1, zIndex: 0, backgroundColor: T.deep },
   tabs: { flexDirection: 'row', justifyContent: 'center', gap: 8, paddingVertical: 8 },
   tab: { minHeight: 48, minWidth: 130, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: T.gold, borderTopLeftRadius: 24, borderTopRightRadius: 24, backgroundColor: 'rgba(20,28,64,0.9)' },
   tabOn: { backgroundColor: T.ember },
@@ -88,5 +88,5 @@ const styles = StyleSheet.create({
   step: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: 'rgba(201,162,90,0.35)' },
   stepTitle: { fontFamily: T.title, fontSize: 26, lineHeight: 30, color: T.moon },
   stepText: { textAlign: 'left', fontSize: 18, lineHeight: 22 },
-  veil: { flex: 1, backgroundColor: 'rgba(6,9,24,0.82)', alignItems: 'center', justifyContent: 'center', padding: 22 },
+  veil: { flex: 1, zIndex: 0, backgroundColor: 'rgba(6,9,24,0.82)', alignItems: 'center', justifyContent: 'center', padding: 22 },
 });

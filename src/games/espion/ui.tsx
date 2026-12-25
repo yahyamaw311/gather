@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, useWindowDimensions, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { ScrollView, StyleSheet, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
@@ -11,6 +11,7 @@ import { useEnter } from '@/core/ui/motion';
 import { Tap } from '@/core/ui/Tap';
 import { fitFont, Txt } from '@/core/ui/Txt';
 import { common } from '@/i18n/common';
+import { useScreen } from '@/core/ui/useScreen';
 import { Chart } from './art';
 import { placeOf } from './content/places';
 import { Scene } from './scenes';
@@ -23,11 +24,11 @@ export function Pass({ label, onPress, icon = 'forward', disabled, tone = 'corai
 }) {
   const bg = tone === 'corail' ? '#C94722' : tone === 'marine' ? T.navy : T.paper;
   const fg = tone === 'papier' ? T.navy : '#FFFFFF';
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const stub = small ? 44 : 58;
   const size = fitFont(label.replace(/ /g, '_'), { width: Math.min(width, 560) - 60 - stub, max: small ? 20 : 25, min: 15, ratio: 0.56 });
   return (
-    <Tap onPress={onPress} disabled={disabled} label={label} sound={sound} sink={3} style={[styles.pass, { backgroundColor: bg, minHeight: small ? 50 : 60 }, tone === 'papier' && { borderColor: T.navy, borderWidth: 2 }, disabled && { opacity: 0.45 }, style]} testID={testID}>
+    <Tap onPress={onPress} disabled={disabled} label={label} sound={sound} sink={3} style={[styles.pass, { backgroundColor: bg, minHeight: small ? 50 : 60 }, tone === 'papier' && { borderColor: T.navy, borderWidth: 2 }, disabled && { backgroundColor: '#D9A48E' }, style]} testID={testID}>
       <View style={{ flex: 1, alignItems: 'center', paddingHorizontal: 8 }}><Txt numberOfLines={1} style={{ fontFamily: T.title, fontSize: size, color: fg, paddingTop: size * 0.18 }}>{label}</Txt></View>
       <View style={[styles.perfo, { borderColor: fg }]} />
       <View style={{ width: stub, alignItems: 'center' }}><Icon name={icon} size={small ? 20 : 24} color={fg} weight={2.8} /></View>
@@ -37,7 +38,7 @@ export function Pass({ label, onPress, icon = 'forward', disabled, tone = 'corai
 
 export function Page({ title, sub, children, foot, onQuit, onRules, center }: { title: string; sub?: string; children: ReactNode; foot?: ReactNode; onQuit: () => void; onRules?: () => void; center?: boolean }) {
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   return (
     <View style={styles.page}>
       <Chart />
@@ -77,7 +78,7 @@ export function PostStamp({ player, size, on = false, off = false }: { player: P
     <View style={{ width: size, height: h, opacity: off ? 0.45 : 1, transform: [{ scale: on ? 1.05 : 1 }] }}>
       <View style={{ ...StyleSheet.absoluteFill, backgroundColor: on ? '#C94722' : T.paper }} />
       <View style={{ position: 'absolute', left: size * 0.09, right: size * 0.09, top: size * 0.09, height: size * 0.82, backgroundColor: player.color, alignItems: 'center', justifyContent: 'flex-end', overflow: 'hidden' }}><Avatar avatar={player.avatar} color={player.color} size={size * 0.8} shape="bare" /></View>
-      <View style={{ position: 'absolute', left: 2, right: 2, top: size * 0.91, bottom: size * 0.05, alignItems: 'center', justifyContent: 'center' }}><Txt numberOfLines={1} maxFontSizeMultiplier={1.1} style={{ fontFamily: T.title, color: on ? '#FFFFFF' : T.navy, paddingTop: size * 0.03, fontSize: fitFont(player.name, { width: size * 0.84, max: size * 0.22, min: 9, ratio: 0.58 }) }}>{player.name}</Txt></View>
+      <View style={{ position: 'absolute', left: 2, right: 2, top: size * 0.91, bottom: size * 0.05, alignItems: 'center', justifyContent: 'center' }}><Txt numberOfLines={1} maxFontSizeMultiplier={1.1} style={{ fontFamily: T.title, color: on ? '#FFFFFF' : T.navy, paddingTop: size * 0.03, includeFontPadding: false, lineHeight: size * 0.25, fontSize: fitFont(player.name, { width: size * 0.84, max: size * 0.22, min: 9, ratio: 0.58 }) }}>{player.name}</Txt></View>
       <Svg width={size} height={h} style={StyleSheet.absoluteFill}>{teeth}</Svg>
       {on ? <View style={styles.tick}><Icon name="check" size={16} color="#FFFFFF" weight={3.4} /></View> : null}
     </View>
@@ -119,7 +120,7 @@ export function Tags<V extends string | number | boolean>({ label, help, value, 
 
 /** Tableau des destinations possibles, en vignettes ; sélectionnable pour l'espion. */
 export function Destinations({ board, selected, onPick }: { board: readonly string[]; selected?: string | null; onPick?: (id: string) => void }) {
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const w = Math.floor((Math.min(width, 580) - 32 - 10) / 2);
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
@@ -139,7 +140,7 @@ export function Destinations({ board, selected, onPick }: { board: readonly stri
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: T.sea },
+  page: { flex: 1, zIndex: 0, backgroundColor: T.sea },
   top: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, gap: 8, paddingBottom: 6 },
   round: { width: 50, height: 50, borderRadius: 25, alignItems: 'center', justifyContent: 'center', backgroundColor: T.paper, borderWidth: 3, borderColor: T.navy },
   banner: { flex: 1, minHeight: 50, alignItems: 'center', justifyContent: 'center', backgroundColor: T.navy, borderRadius: 25, paddingHorizontal: 10, paddingBottom: 2 },

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, TextInput, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, FadeInUp, interpolate, useAnimatedStyle, ZoomIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, G, Line, Path, Rect } from 'react-native-svg';
@@ -19,6 +19,7 @@ import { Tap } from '@/core/ui/Tap';
 import { fitFont, Txt } from '@/core/ui/Txt';
 import { tally } from '@/core/vote';
 import { listNames } from '@/i18n';
+import { useScreen } from '@/core/ui/useScreen';
 import { Flicker, LineupWall, MaskMan, SwingLamp } from './art';
 import { CATEGORIES, categoryLabel } from './content/words';
 import { alive, candidates, currentPlayer, isImpostor, maxImpostors, speakers, type Action, type Options, type State } from './logic/engine';
@@ -39,7 +40,7 @@ export interface PlayProps {
 }
 
 function Wall({ floor }: { floor?: number }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   return <LineupWall width={width} height={height} floor={floor} />;
 }
 
@@ -48,7 +49,7 @@ const playerOf = (s: State, id: string) => s.players.find((p) => p.id === id)!;
 
 // --- Titre ---------------------------------------------------------------------------------------
 export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { canResume: boolean; onPlay: () => void; onResume: () => void; onRules: () => void; onQuit: () => void }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const insets = useSafeAreaInsets();
   const art = Math.min(width * 0.82, height * 0.4);
   const breathe = useLoop(2600);
@@ -85,7 +86,7 @@ export function SetupScreen({ setup, onStart, onBack, onManage }: { setup: Setup
   const { options: o, setOption } = setup;
   const max = maxImpostors(setup.count);
   const impostors = Math.min(o.impostors, max);
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const cell = Math.min(104, (Math.min(width, 560) - 36 - 24) / 3.4);
   const toggleCategory = (id: string) => {
     const next = o.categories.includes(id) ? o.categories.filter((c) => c !== id) : [...o.categories, id];
@@ -142,7 +143,7 @@ export function DealScreen({ state, dispatch, sounds, onQuit, onRules }: PlayPro
   const id = currentPlayer(state)!;
   const player = playerOf(state, id);
   const [seen, setSeen] = useState(false);
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const w = Math.min(width - 36, 520);
   const h = Math.min(height * 0.46, 420);
   return (
@@ -206,7 +207,7 @@ function Mirror({ held, progress, width, height, state, id }: { held: boolean; p
 
 // --- Tour d'indices ---------------------------------------------------------------------------------
 export function CluesScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const order = speakers(state);
   const id = currentPlayer(state)!;
   const queue = [...order.slice(state.turn + 1), ...order.slice(0, state.turn)].slice(0, 5);
@@ -234,7 +235,7 @@ export function CluesScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
 // --- Débat minuté -----------------------------------------------------------------------------------
 export function DebateScreen({ state, dispatch, sounds, onQuit, onRules, resumed }: PlayProps) {
   const [paused, setPaused] = useState(resumed);
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const left = state.remaining;
   const hot = left <= 10;
   useTicker(!paused, () => {
@@ -295,7 +296,7 @@ export function VoteScreen(props: PlayProps) {
 }
 
 function Grid({ state, ids, selected, onSelect }: { state: State; ids: string[]; selected: string | null; onSelect: (id: string) => void }) {
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const cols = ids.length > 6 ? 4 : 3;
   const w = (Math.min(width, 560) - 36 - (cols - 1) * 8) / cols;
   return (
@@ -427,7 +428,7 @@ function Scales() {
 
 // --- Révélation de l'identité ------------------------------------------------------------------------
 export function IdentityScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const guilty = isImpostor(state, state.accused!);
   const player = playerOf(state, state.accused!);
   const drop = useEnter(900, 700);
@@ -486,7 +487,7 @@ export function GuessScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
 }
 
 export function AnswerScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const right = state.guess?.right ?? false;
   return (
     <Page
@@ -523,7 +524,7 @@ function NeonWord({ word, width }: { word: string; width: number }) {
 
 // --- Fin -----------------------------------------------------------------------------------------------
 export function EndScreen({ state, onReplay, onSetup, onQuit, onRules }: PlayProps & { onReplay: () => void; onSetup: () => void }) {
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const crew = state.winner === 'innocents';
   const w = Math.min(92, (Math.min(width, 560) - 36 - 24) / 4);
   const ordered = useMemo<Player[]>(() => [...state.players].sort((a, b) => Number(isImpostor(state, b.id)) - Number(isImpostor(state, a.id))), [state]);
@@ -560,7 +561,7 @@ export function EndScreen({ state, onReplay, onSetup, onQuit, onRules }: PlayPro
 }
 
 const styles = StyleSheet.create({
-  fill: { flex: 1, backgroundColor: T.black },
+  fill: { flex: 1, zIndex: 0, backgroundColor: T.black },
   corner: { position: 'absolute', left: 8, width: 50, height: 50, alignItems: 'center', justifyContent: 'center', zIndex: 3 },
   title: { flex: 1, alignItems: 'center', paddingHorizontal: 22 },
   sign: { alignItems: 'center', paddingHorizontal: 22, paddingVertical: 6, borderWidth: 4, borderColor: '#FF7C8A', borderRadius: 18, boxShadow: '0px 0px 26px rgba(255,36,64,0.7), inset 0px 0px 18px rgba(255,36,64,0.35)' },
@@ -590,7 +591,7 @@ const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' },
   countRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   countName: { width: 92, fontFamily: T.head, fontSize: 20, color: T.white },
-  countTrack: { flex: 1, backgroundColor: 'rgba(246,236,234,0.1)' },
+  countTrack: { flex: 1, zIndex: 0, backgroundColor: 'rgba(246,236,234,0.1)' },
   countValue: { width: 34, fontFamily: T.title, fontSize: 28, color: T.white, textAlign: 'right' },
   verdict: { fontFamily: T.title, fontSize: 64, lineHeight: 68, textAlign: 'center' },
   input: { minHeight: 64, borderWidth: 3, borderColor: T.neon, backgroundColor: '#12040A', color: T.white, fontFamily: T.head, fontSize: 28, textAlign: 'center', paddingHorizontal: 14 },

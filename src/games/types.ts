@@ -16,8 +16,16 @@ export interface GameManifest {
   keywords: string[];
   /** Couleur de fond pendant l'ouverture. */
   background: string;
+  /** Heure et batterie en foncé, pour un jeu dont le haut d'écran est clair. */
+  darkStatusBar?: boolean;
   /** Couleurs de l'étiquette sur l'affiche du hub. */
-  label: { color: string; font: string; size: number };
+  label: {
+    color: string;
+    /** Couleur quand une image remplace l'illustration : le bas des affiches fournies est sombre. */
+    onImage?: string;
+    font: string;
+    size: number;
+  };
 }
 
 export interface CardProps {

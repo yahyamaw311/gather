@@ -87,6 +87,7 @@ function Fade({ p, color }: CoverProps & { color: string }) {
 }
 
 const styles = StyleSheet.create({
-  fill: { flex: 1 },
+  // zIndex : en natif, isole les décors placés à -1 (sur le web, chaque vue le fait d'office).
+  fill: { flex: 1, zIndex: 0 },
   locked: { pointerEvents: 'none' },
 });

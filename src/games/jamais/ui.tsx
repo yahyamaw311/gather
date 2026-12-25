@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { ScrollView, StyleSheet, useWindowDimensions, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { ScrollView, StyleSheet, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
@@ -9,6 +9,7 @@ import { Icon, type IconName } from '@/core/ui/icons';
 import { Tap } from '@/core/ui/Tap';
 import { fitFont, Txt } from '@/core/ui/Txt';
 import { common } from '@/i18n/common';
+import { useScreen } from '@/core/ui/useScreen';
 import { Island, Pebble } from './art';
 import { S } from './strings';
 import { T } from './theme';
@@ -21,11 +22,14 @@ const TONES: Record<Tone, { bg: string; fg: string; edge: string }> = {
   sable: { bg: T.sand, fg: T.ink, edge: '#D6AE68' },
 };
 
+/** Titan One n'a pas d'espace insécable : Android dessinait la ponctuation qui suit dans une autre police. */
+const plain = (text: string) => text.replace(/\u00a0/g, ' ');
+
 /** Panneau en forme de galet : mesure son contenu, puis dessine le galet derrière. */
 export function Stone({ children, color = T.sand, edge = '#D6AE68', style }: { children: ReactNode; color?: string; edge?: string; style?: StyleProp<ViewStyle> }) {
   const [box, setBox] = useState<{ w: number; h: number } | null>(null);
   return (
-    <View style={[{ paddingHorizontal: 24, paddingVertical: 20 }, style]} onLayout={(e) => { const { width, height } = e.nativeEvent.layout; if (!box || Math.abs(box.w - width) > 1 || Math.abs(box.h - height) > 1) setBox({ w: width, h: height }); }}>
+    <View style={[{ zIndex: 0, paddingHorizontal: 24, paddingVertical: 20 }, style]} onLayout={(e) => { const { width, height } = e.nativeEvent.layout; if (!box || Math.abs(box.w - width) > 1 || Math.abs(box.h - height) > 1) setBox({ w: width, h: height }); }}>
       {box ? <View style={{ ...StyleSheet.absoluteFill, zIndex: -1, pointerEvents: 'none' }}><Pebble width={box.w} height={box.h} color={color} edge={edge} /></View> : null}
       {children}
     </View>
@@ -34,28 +38,28 @@ export function Stone({ children, color = T.sand, edge = '#D6AE68', style }: { c
 
 /** Bouton galet : un bord plus gonflé que l'autre, jamais un rectangle. */
 export function Rock({ label, onPress, icon, disabled, tone = 'mangue', small, style, sound, testID }: { label: string; onPress: () => void; icon?: IconName; disabled?: boolean; tone?: Tone; small?: boolean; style?: StyleProp<ViewStyle>; sound?: string | null; testID?: string }) {
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const c = TONES[tone];
   const size = small ? 18 : fitFont(label.replace(/ /g, '_'), { width: Math.min(width, 540) - (icon ? 120 : 84), max: 26, min: 16, ratio: 0.6 });
   return (
     <Tap onPress={onPress} disabled={disabled} label={label} sound={sound} sink={4} style={[styles.rock, small ? styles.rockSmall : styles.rockBig, { backgroundColor: c.bg, boxShadow: `0px 6px 0px ${c.edge}` }, disabled && { opacity: 0.42 }, style]} testID={testID}>
       {icon ? <Icon name={icon} size={small ? 21 : 27} color={c.fg} weight={3.6} /> : null}
-      <Txt numberOfLines={1} style={{ fontFamily: small ? T.text : T.title, fontSize: size, lineHeight: size * 1.3, color: c.fg }}>{label}</Txt>
+      <Txt numberOfLines={1} style={{ fontFamily: small ? T.text : T.title, fontSize: size, lineHeight: size * 1.3, color: c.fg }}>{plain(label)}</Txt>
     </Tap>
   );
 }
 
 export function Page({ title, sub, children, foot, onQuit, onRules, center, scroll = true, side }: { title: string; sub?: string; children: ReactNode; foot?: ReactNode; onQuit: () => void; onRules?: () => void; center?: boolean; scroll?: boolean; side?: ReactNode }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreen();
   const insets = useSafeAreaInsets();
   const body = [styles.content, center && { justifyContent: 'center' as const }];
   return (
-    <View style={{ flex: 1, backgroundColor: T.lagoon }}>
+    <View style={{ flex: 1, zIndex: 0, backgroundColor: T.lagoon }}>
       <Island width={width} height={height} />
       <View style={[styles.header, { paddingTop: insets.top + 6 }]}>
         <Tap onPress={onQuit} label={common.back} style={styles.round} testID="quit"><Icon name="back" size={25} color={T.ink} weight={3.6} /></Tap>
         <View style={styles.sign}>
-          <Txt accessibilityRole="header" numberOfLines={1} style={{ fontFamily: T.title, color: T.sand, lineHeight: 29, fontSize: fitFont(title.replace(/ /g, '_'), { width: Math.min(width, 560) - 180, max: 24, min: 15, ratio: 0.62 }) }}>{title}</Txt>
+          <Txt accessibilityRole="header" numberOfLines={1} style={{ fontFamily: T.title, color: T.sand, lineHeight: 29, fontSize: fitFont(title.replace(/ /g, '_'), { width: Math.min(width, 560) - 180, max: 24, min: 15, ratio: 0.62 }) }}>{plain(title)}</Txt>
           {sub ? <Txt numberOfLines={1} style={{ fontFamily: T.text, color: '#D8FFF2', fontSize: 15, lineHeight: 19 }}>{sub}</Txt> : null}
           <Svg width={34} height={26} viewBox="0 0 34 26" style={{ position: 'absolute', right: -8, top: -9 }}><Path d="M17 13Q6 2 12 -1T17 10Q24 -4 28 3T20 12Q36 12 32 19T19 15Q22 28 14 26T15 15Q2 22 2 14T17 13" fill={T.hibiscus} /><Path d="M17 13l3 1" stroke={T.mango} strokeWidth={6} strokeLinecap="round" /></Svg>
         </View>
@@ -70,7 +74,7 @@ export function P({ children, style, center }: { children: ReactNode; style?: St
   return <Txt style={[styles.p, center && { textAlign: 'center' }, style]}>{children}</Txt>;
 }
 export function H({ children, size = 27, color = T.ink, style, testID }: { children: ReactNode; size?: number; color?: string; style?: StyleProp<TextStyle>; testID?: string }) {
-  return <Txt accessibilityRole="header" testID={testID} style={[{ fontFamily: T.title, fontSize: size, lineHeight: size * 1.24, color, textAlign: 'center' }, style]}>{children}</Txt>;
+  return <Txt accessibilityRole="header" testID={testID} style={[{ fontFamily: T.title, fontSize: size, lineHeight: size * 1.24, color, textAlign: 'center' }, style]}>{typeof children === 'string' ? plain(children) : children}</Txt>;
 }
 /** Portrait dans un galet incliné. */
 export function Face({ player, size, ring = T.sand }: { player: Player; size: number; ring?: string }) {

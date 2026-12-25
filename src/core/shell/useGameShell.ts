@@ -9,8 +9,6 @@ interface ShellOptions {
   inProgress: boolean;
   /** Retour propre au jeu (fermer une page, revenir au titre). Renvoie true si l'appui est géré. */
   onBack?: () => boolean;
-  /** Sauvegarde et quitte la partie avant de revenir au hub. */
-  onLeave?: () => void;
 }
 
 export interface GameShell {
@@ -23,16 +21,14 @@ export interface GameShell {
   closeRules: () => void;
 }
 
-export function useGameShell({ inProgress, onBack, onLeave }: ShellOptions): GameShell {
+export function useGameShell({ inProgress, onBack }: ShellOptions): GameShell {
   const { close } = useLaunch();
   const [quitting, setQuitting] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
 
-  const leave = useCallback(() => {
-    setQuitting(false);
-    onLeave?.();
-    close();
-  }, [close, onLeave]);
+  // La partie est enregistrée à chaque action : il n'y a rien à ranger. On laisse l'écran tel quel jusqu'à son
+  // démontage ; le changer en même temps que la navigation fait planter Reanimated sur Android.
+  const leave = close;
 
   const askQuit = useCallback(() => {
     if (inProgress) setQuitting(true);
