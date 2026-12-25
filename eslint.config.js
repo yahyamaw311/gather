@@ -8,5 +8,15 @@ module.exports = defineConfig([
     files: ['src/games/*/index.ts'],
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
+  {
+    files: ['src/**/*.tsx'],
+    ignores: ['src/core/ui/Enter.tsx'],
+    rules: {
+      'no-restricted-syntax': ['error', {
+        selector: "JSXOpeningElement[name.object.name='Animated'] > JSXAttribute[name.name=/^(entering|exiting)$/]",
+        message: 'Utiliser <Enter> : sinon la vue reste invisible quand Android supprime les animations.',
+      }],
+    },
+  },
   { ignores: ['dist/*', '.expo/*', 'node_modules/*'] },
 ]);

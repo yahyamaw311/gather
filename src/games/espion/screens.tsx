@@ -1,15 +1,18 @@
+import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, FadeInDown, FadeInUp, ZoomIn } from 'react-native-reanimated';
+import { FadeIn, FadeInDown, FadeInUp, ZoomIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, G, Path, Rect } from 'react-native-svg';
 
+import { hasImage } from '@/assets/images';
 import type { GameSounds } from '@/core/audio/useGameSounds';
 import { haptic } from '@/core/haptics';
 import type { Player } from '@/core/players/types';
 import type { Setup } from '@/core/session/setup';
 import { useTicker } from '@/core/session/useTicker';
 import { clock } from '@/core/time';
+import { Enter } from '@/core/ui/Enter';
 import { ArtSlot } from '@/core/ui/ArtSlot';
 import { HoldSecret } from '@/core/ui/HoldSecret';
 import { Icon } from '@/core/ui/icons';
@@ -45,11 +48,13 @@ export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { 
   return (
     <View style={styles.fill}>
       <ArtSlot slot="hero.espion" style={StyleSheet.absoluteFill}><Chart /></ArtSlot>
+      {/* Le haut de l'image est sombre, la carte des autres écrans est claire. */}
+      {hasImage('hero.espion') ? <StatusBar style="light" /> : null}
       <Tap onPress={onQuit} label={S.hub} style={[styles.corner, { top: insets.top + 6 }]} testID="quit"><Icon name="back" size={26} color={T.navy} /></Tap>
       <View style={[styles.title, { paddingTop: insets.top + 60, paddingBottom: insets.bottom + 18 }]}>
-        <Animated.View entering={ZoomIn.duration(420)}><Globe size={g} /></Animated.View>
+        <Enter entering={ZoomIn.duration(420)}><Globe size={g} /></Enter>
         <View accessible accessibilityRole="header" accessibilityLabel={S.name} style={styles.logoBox}>
-          <View style={[styles.logoLine, styles.logoTop]}><Txt maxFontSizeMultiplier={1} style={[styles.logo, { fontSize: f * 1.16, lineHeight: f * 1.24, letterSpacing: f * 0.3, marginRight: -f * 0.3 }]}>TERRA</Txt></View>
+          <View style={[styles.logoLine, styles.logoTop]}><Txt maxFontSizeMultiplier={1} style={[styles.logo, { fontSize: f * 1.16, lineHeight: f * 1.24, letterSpacing: f * 0.26, paddingLeft: f * 0.26 }]}>TERRA</Txt></View>
           <View style={styles.logoLine}><Txt numberOfLines={1} maxFontSizeMultiplier={1} style={[styles.logo, { fontSize: f, lineHeight: f * 1.15, color: '#FFFFFF', letterSpacing: f * 0.08 }]}>INCOGNITO</Txt></View>
         </View>
         <View style={styles.tagline}><P center>{S.tagline}</P></View>
@@ -179,7 +184,7 @@ export function QuestionsScreen({ state, dispatch, sounds, onQuit, onRules, onPl
           <View style={{ flex: 1, gap: 2 }}><P style={{ fontFamily: T.title }}>{S.firstAsk(nameOf(state, state.first))}</P><P style={{ fontSize: 17, lineHeight: 21 }}>{S.firstHelp}</P></View>
         </View>
       ) : (
-        <Animated.View key={example} entering={FadeIn.duration(400)} style={styles.example}><Txt style={styles.roleLabel}>{S.example}</Txt><P center style={{ fontSize: 22, lineHeight: 27 }}>{example}</P></Animated.View>
+        <Enter key={example} entering={FadeIn.duration(400)} style={styles.example}><Txt style={styles.roleLabel}>{S.example}</Txt><P center style={{ fontSize: 22, lineHeight: 27 }}>{example}</P></Enter>
       )}
       <Tap onPress={onPlaces} label={S.places} style={styles.placesBtn} testID="places">
         <View style={{ flexDirection: 'row' }}>{(['mer', 'ville', 'histoire'] as const).map((f, i) => <View key={f} style={{ marginLeft: i ? -14 : 0, borderWidth: 2, borderColor: T.paper, borderRadius: 8, transform: [{ rotate: `${(i - 1) * 7}deg` }] }}><Scene family={f} width={40} height={40} radius={6} /></View>)}</View>
@@ -285,7 +290,7 @@ export function VerdictScreen({ state, dispatch, sounds, onQuit, onRules }: Play
         <PostStamp player={playerOf(state, id)} size={Math.min(130, height * 0.15)} />
         <View style={{ minHeight: 130, justifyContent: 'center' }}>{shown ? <RoundStamp text={spy ? S.isSpy : S.notSpy} size={Math.min(168, height * 0.2)} delay={0} tone={spy ? T.coralDark : T.forest} /> : null}</View>
       </View>
-      <View style={{ minHeight: 52 }}>{shown ? <Animated.View entering={FadeInUp.delay(250).duration(250)}><P center>{spy ? S.isSpyText : S.notSpyText}</P></Animated.View> : null}</View>
+      <View style={{ minHeight: 52 }}>{shown ? <Enter entering={FadeInUp.delay(250).duration(250)}><P center>{spy ? S.isSpyText : S.notSpyText}</P></Enter> : null}</View>
     </Page>
   );
 }
@@ -319,10 +324,10 @@ export function ReportScreen({ state, dispatch, onNext, onQuit, onRules }: PlayP
   const w = Math.min(width - 32, 548);
   return (
     <Page title={S.reportTitle} sub={S.trip(state.trip)} onQuit={onQuit} onRules={onRules} foot={<><Pass label={S.nextTrip} onPress={onNext} sound="chime" testID="next-trip" /><Pass small tone="papier" icon="check" label={S.stop} onPress={() => dispatch({ t: 'clore' })} testID="stop" /></>}>
-      <Animated.View entering={FadeInDown.duration(320)} style={styles.poster}>
+      <Enter entering={FadeInDown.duration(320)} style={styles.poster}>
         <Scene family={place.family} width={w - 16} height={Math.min(w * 0.5, height * 0.24)} radius={8} />
         <Txt numberOfLines={1} style={[styles.place, { paddingVertical: 8, fontSize: fitFont(place.name, { width: w - 40, max: 34, min: 20, ratio: 0.6 }), lineHeight: 38 }]}>{place.name.toUpperCase()}</Txt>
-      </Animated.View>
+      </Enter>
       <H1 testID="trip-winner">{S.wins[state.winner!]}</H1>
       <P center>{S.reasons[state.reason!]}{state.guess && state.guess !== state.place ? ` ${S.guessed(placeOf(state.guess).name)}.` : ''}</P>
       <Sheet style={{ gap: 0, paddingVertical: 8 }}>
@@ -348,7 +353,7 @@ export function EndScreen({ state, onReplay, onSetup, onQuit, onRules }: PlayPro
     <Page title={S.endTitle} sub={S.trips(state.trip)} onQuit={onQuit} onRules={onRules} foot={<><Pass label={S.replay} icon="replay" onPress={onReplay} testID="replay" /><Pass small tone="papier" icon="forward" label={S.change} onPress={onSetup} testID="change" /></>}>
       <View style={{ alignItems: 'center', justifyContent: 'center', minHeight: 230 }}>
         <Globe size={230} />
-        <View style={{ position: 'absolute', flexDirection: 'row', gap: 10 }}>{best.slice(0, 3).map((r) => <Animated.View key={r.id} entering={ZoomIn.delay(200).duration(320)}><PostStamp player={playerOf(state, r.id)} size={best.length > 1 ? 84 : 116} /></Animated.View>)}</View>
+        <View style={{ position: 'absolute', flexDirection: 'row', gap: 10 }}>{best.slice(0, 3).map((r) => <Enter key={r.id} entering={ZoomIn.delay(200).duration(320)}><PostStamp player={playerOf(state, r.id)} size={best.length > 1 ? 84 : 116} /></Enter>)}</View>
       </View>
       <H1 testID="winner" style={{ fontSize: 27, lineHeight: 31 }}>{S.best(listNames(best.map((r) => nameOf(state, r.id))), best.length)}</H1>
       <Sheet style={{ gap: 0, paddingVertical: 8 }}>{list.map((r) => <View key={r.id} style={styles.row}><Txt style={[styles.score, { textAlign: 'left', color: T.coralDark }]}>{r.rank}</Txt><Txt numberOfLines={1} style={[styles.rowName, { flex: 1 }]}>{nameOf(state, r.id)}</Txt><Txt style={[styles.rowName, { fontFamily: T.monoBold, fontSize: 18 }]}>{S.points(r.score)}</Txt></View>)}</Sheet>

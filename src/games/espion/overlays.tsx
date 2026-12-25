@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeInRight } from 'react-native-reanimated';
+import { FadeInRight } from 'react-native-reanimated';
 import Svg, { Circle, G, Path, Rect } from 'react-native-svg';
 
+import { Enter } from '@/core/ui/Enter';
 import { Txt } from '@/core/ui/Txt';
 import { Plane } from './art';
 import { S } from './strings';
@@ -21,12 +22,12 @@ export function Rules({ onClose }: { onClose: () => void }) {
   return (
     <Page title={S.rulesTitle} onQuit={onClose} center foot={<Pass label={S.gotIt} icon="check" onPress={onClose} testID="rules-close" />}>
       {S.rulesSteps.map((r, i) => (
-        <Animated.View key={r.title} entering={FadeInRight.delay(i * 80).duration(240)}>
+        <Enter key={r.title} entering={FadeInRight.delay(i * 80).duration(240)}>
           <Sheet style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10 }}>
             {ART[i]}
             <View style={{ flex: 1 }}><Txt style={styles.step}>{r.title}</Txt><P style={{ fontSize: 17, lineHeight: 21 }}>{r.text}</P></View>
           </Sheet>
-        </Animated.View>
+        </Enter>
       ))}
       <P center style={{ fontSize: 16, lineHeight: 20 }}>{S.scoring}</P>
     </Page>

@@ -8,6 +8,7 @@ import type { Drawn } from '@/core/cards/custom';
 import { haptic } from '@/core/haptics';
 import type { Player } from '@/core/players/types';
 import { useTicker } from '@/core/session/useTicker';
+import { Enter } from '@/core/ui/Enter';
 import { Icon } from '@/core/ui/icons';
 import { useReduced } from '@/core/ui/motion';
 import { Tap } from '@/core/ui/Tap';
@@ -116,7 +117,7 @@ function Round({ state, onNext, onSkip, sounds, dispatch }: PlayProps & { onNext
           <Animated.View style={[StyleSheet.absoluteFill, under]}><Pebble width={cardW} height={cardH} color={T.mango} edge="#C97A0C" /></Animated.View>
           <GestureDetector gesture={pan}>
             <Animated.View style={[{ width: cardW, height: cardH }, move]} testID="swipe">
-              <Animated.View entering={ZoomIn.duration(200)} style={{ flex: 1 }}>
+              <Enter entering={ZoomIn.duration(200)} style={{ flex: 1 }}>
                 <Pebble width={cardW} height={cardH} color="#FFFAEC" edge="#D6AE68" />
                 <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: cardW * 0.09, gap: 7 }}>
                   <Txt style={{ fontFamily: T.title, fontSize: tight ? 23 : 29, lineHeight: tight ? 29 : 36, color: '#C41F4F' }}>{S.never}</Txt>
@@ -127,15 +128,15 @@ function Round({ state, onNext, onSkip, sounds, dispatch }: PlayProps & { onNext
                 {tight ? <View style={{ position: 'absolute', right: 16, bottom: -12 }}><Story sounds={sounds} /></View> : null}
                 <Animated.View style={[styles.stamp, { left: 16, backgroundColor: T.jungle, transform: [{ rotate: '-12deg' }] }, yes]}><Txt style={styles.stampText}>{S.stampNext}</Txt></Animated.View>
                 <Animated.View style={[styles.stamp, { right: 16, backgroundColor: '#C41F4F', transform: [{ rotate: '12deg' }] }, no]}><Txt style={styles.stampText}>{S.stampSkip}</Txt></Animated.View>
-              </Animated.View>
+              </Enter>
             </Animated.View>
           </GestureDetector>
           <View style={styles.reader}><Face player={read} size={46} ring={T.mango} /></View>
         </View>
         <View style={styles.ask}><P center style={{ fontSize: 16.5, lineHeight: 20, color: '#fff' }}>{tight ? S.whoShort : S.who}</P></View>
-        <Animated.View entering={FadeIn.duration(180)} style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', width: perRow * (face + 12) + 1, rowGap: 7 }}>
+        <Enter entering={FadeIn.duration(180)} style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', width: perRow * (face + 12) + 1, rowGap: 7 }}>
           {people.map((p) => <Person key={p.id} player={p} on={who.includes(p.id)} amount={state.scores[p.id]!} lives={lives} size={face} onPress={() => setWho((l) => (l.includes(p.id) ? l.filter((q) => q !== p.id) : [...l, p.id]))} />)}
-        </Animated.View>
+        </Enter>
       </View>
       <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
         <Tap onPress={() => { sounds.play('error', 0.5); dispatch({ t: 'annule' }); }} disabled={!state.undo} label={S.undo} sound={null} style={[styles.undo, !state.undo && { opacity: 0.4 }]} testID="undo"><Icon name="replay" size={25} color={T.ink} weight={3.4} /></Tap>

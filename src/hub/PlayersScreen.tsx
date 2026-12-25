@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TextInput, View } from 'react-native';
-import Animated, { FadeInDown, LinearTransition } from 'react-native-reanimated';
+import { FadeInDown, LinearTransition } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Ellipse, Path } from 'react-native-svg';
 
@@ -10,6 +10,7 @@ import { haptic } from '@/core/haptics';
 import { Avatar } from '@/core/players/Avatar';
 import { cleanName, isNameTaken, nextLook, usePlayers } from '@/core/players/store';
 import { AVATAR_IDS, GROUP_MAX, NAME_MAX, PLAYER_COLORS, type Player } from '@/core/players/types';
+import { Enter } from '@/core/ui/Enter';
 import { Icon } from '@/core/ui/icons';
 import { Tap } from '@/core/ui/Tap';
 import { TapSoundContext } from '@/core/ui/sound-context';
@@ -88,7 +89,7 @@ export function PlayersScreen() {
         <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + 30, gap: 10 }} keyboardShouldPersistTaps="handled">
           {players.length === 0 ? <EmptyTable /> : <Txt style={styles.hint}>{s.hint}</Txt>}
           {players.map((p, i) => (
-            <Animated.View key={p.id} entering={FadeInDown.duration(260)} layout={LinearTransition.duration(220)} style={[styles.row, { borderLeftColor: p.color }]}>
+            <Enter key={p.id} entering={FadeInDown.duration(260)} layout={LinearTransition.duration(220)} style={[styles.row, { borderLeftColor: p.color }]}>
               <View style={styles.rowMain}>
                 <Txt style={styles.seatNo}>{i + 1}</Txt>
                 <Avatar avatar={p.avatar} color={p.color} size={48} />
@@ -104,7 +105,7 @@ export function PlayersScreen() {
                 </Tap>
               </View>
               {editing === p.id ? <Editor player={p} others={players} onUpdate={update} onRemove={(id) => { remove(id); setEditing(null); }} /> : null}
-            </Animated.View>
+            </Enter>
           ))}
         </ScrollView>
       </KeyboardAvoidingView>

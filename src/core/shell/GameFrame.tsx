@@ -1,6 +1,7 @@
 import type { ComponentType, ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
+import { FadeIn, FadeOut } from 'react-native-reanimated';
+import { Enter } from '@/core/ui/Enter';
 
 import { CoveredContext } from '../session/covered';
 import { TapSoundContext } from '../ui/sound-context';
@@ -37,14 +38,14 @@ export function GameFrame({ shell, tapSound, rules, quit, children, ...stage }: 
         <CoveredContext.Provider value={covered}><Stage {...stage}>{children}</Stage></CoveredContext.Provider>
       </View>
       {shell.rulesOpen ? (
-        <Animated.View entering={FadeIn.duration(180)} exiting={FadeOut.duration(140)} style={styles.over} accessibilityViewIsModal>
+        <Enter entering={FadeIn.duration(180)} exiting={FadeOut.duration(140)} style={styles.over} accessibilityViewIsModal>
           {rules}
-        </Animated.View>
+        </Enter>
       ) : null}
       {shell.quitting ? (
-        <Animated.View entering={FadeIn.duration(160)} exiting={FadeOut.duration(120)} style={styles.over} accessibilityViewIsModal>
+        <Enter entering={FadeIn.duration(160)} exiting={FadeOut.duration(120)} style={styles.over} accessibilityViewIsModal>
           {quit}
-        </Animated.View>
+        </Enter>
       ) : null}
     </TapSoundContext.Provider>
   );

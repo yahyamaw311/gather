@@ -6,6 +6,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { haptic } from '@/core/haptics';
 import type { Player } from '@/core/players/types';
+import { Enter } from '@/core/ui/Enter';
 import { useReduced } from '@/core/ui/motion';
 import { fitFont, Txt } from '@/core/ui/Txt';
 import { useScreen } from '@/core/ui/useScreen';
@@ -147,7 +148,7 @@ export function SpinScreen({ state, dispatch, sounds, onQuit, onRules }: PlayPro
             <View style={{ position: 'absolute', left: (board - table) / 2, top: (board - table) / 2 }}><Table size={table} /></View>
             {state.players.map((p, i) => <Seat key={p.id} player={p} index={i} count={n} radius={radius} center={board / 2} size={face} at={at} named={n <= 8} />)}
             <View style={styles.middle}>{bottle ? <Animated.View style={spinStyle}><Bottle length={table * 0.82} /></Animated.View> : <Lantern size={table * 0.62} />}</View>
-            {chosen ? <Animated.View entering={ZoomIn.springify().damping(12)} style={styles.middle}><View style={[styles.badge, { width: table * 0.97, height: table * 0.97 }]}><Face player={chosen} size={table * 0.44} ring={T.gold} /><H testID="chosen" size={fitFont(chosen.name, { width: table * 0.78, max: 40, min: 22, ratio: 0.62 })}>{chosen.name}</H></View></Animated.View> : null}
+            {chosen ? <Enter entering={ZoomIn.springify().damping(12)} style={styles.middle}><View style={[styles.badge, { width: table * 0.97, height: table * 0.97 }]}><Face player={chosen} size={table * 0.44} ring={T.gold} /><H testID="chosen" size={fitFont(chosen.name, { width: table * 0.78, max: 40, min: 22, ratio: 0.62 })}>{chosen.name}</H></View></Enter> : null}
           </View>
         </GestureDetector>
         <View style={styles.help}><P center style={{ color: T.cream, fontSize: 16, lineHeight: 21 }}>{soft ? S.softer : bottle ? S.spinHelp : S.lampHelp}</P></View>

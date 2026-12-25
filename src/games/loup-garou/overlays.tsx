@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import { FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, G, Path, Rect } from 'react-native-svg';
 
+import { Enter } from '@/core/ui/Enter';
 import { Tap } from '@/core/ui/Tap';
 import { Txt } from '@/core/ui/Txt';
 import { HowlingWolf, Scales } from './art';
@@ -39,22 +40,22 @@ export function Rules({ onClose }: { onClose: () => void }) {
       </View>
       <ScrollView key={tab} contentContainerStyle={styles.list}>
         {tab === 'jeu' ? S.rulesSteps.map((step, i) => (
-          <Animated.View key={step.title} entering={FadeInDown.delay(i * 80).duration(260)} style={styles.step}>
+          <Enter key={step.title} entering={FadeInDown.delay(i * 80).duration(260)} style={styles.step}>
             <View style={{ width: 80, alignItems: 'center' }}>{ART[i]}</View>
             <View style={{ flex: 1 }}>
               <Txt style={styles.stepTitle}>{step.title}</Txt>
               <Tale style={styles.stepText}>{step.text}</Tale>
             </View>
-          </Animated.View>
+          </Enter>
         )) : ROLE_IDS.map((r, i) => (
-          <Animated.View key={r} entering={FadeInDown.delay(i * 50).duration(240)} style={styles.step}>
+          <Enter key={r} entering={FadeInDown.delay(i * 50).duration(240)} style={styles.step}>
             <RoleCard role={r} width={62} />
             <View style={{ flex: 1 }}>
               <Txt style={styles.stepTitle}>{ROLES[r].name}</Txt>
               <Txt style={{ fontFamily: T.heavy, fontSize: 15, color: ROLES[r].camp === 'loups' ? '#FF9C9C' : '#A9D89A' }}>{S.camps[ROLES[r].camp]}</Txt>
               <Tale style={styles.stepText}>{ROLES[r].short}</Tale>
             </View>
-          </Animated.View>
+          </Enter>
         ))}
       </ScrollView>
       <View style={{ paddingHorizontal: 18, paddingBottom: insets.bottom + 14 }}><Ribbon label={S.gotIt} icon="check" onPress={onClose} testID="rules-close" /></View>

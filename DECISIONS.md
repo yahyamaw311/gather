@@ -116,3 +116,4 @@ Choix faits quand le cahier des charges laissait une latitude. Le plus récent e
 - **Valbrume** : l'écran-titre montre la rue du village et une brume qui glisse. Le loup dessiné en SVG ne sert plus que de secours : posé sur une image en relief, il paraissait plat.
 - **Personnages détourés** : ils sont entourés de vide dans le fichier. `ArtSlot` accepte donc un `zoom` qui agrandit l'image sans changer la mise en page ni le dessin de secours.
 - L'écran des réglages a perdu son poste de radio dessiné : l'aperçu des deux styles l'illustre déjà.
+- **Terra Incognito** : la barre d'état passe en clair sur l'écran-titre, car le haut de l'image est sombre.

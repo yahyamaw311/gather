@@ -18,6 +18,7 @@
 - Une page dont le décor est à `zIndex: -1` doit avoir `zIndex: 0`. Sinon le décor passe derrière sa couleur de fond. Le web ne montre pas ce défaut.
 - Mesurer l'écran avec `useScreen()`, jamais avec `useWindowDimensions()` : sur Android, celui-ci retranche les barres du système.
 - Ne pas changer l'écran d'un jeu au moment où l'on revient à l'accueil : Reanimated 4.7 plante sur Android.
+- Pour une entrée ou une sortie animée, utiliser `Enter` et jamais `entering` sur un `Animated.View` : quand Android supprime les animations, la vue reste invisible. Le lint le refuse.
 - Une police sans espace insécable (Titan One) dessine la ponctuation qui suit dans une autre police.
 
 ## Reprendre le travail

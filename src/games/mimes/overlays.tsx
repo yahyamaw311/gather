@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown, SlideInUp } from 'react-native-reanimated';
+import { FadeInDown, SlideInUp } from 'react-native-reanimated';
 import Svg, { Path, Rect } from 'react-native-svg';
 
+import { Enter } from '@/core/ui/Enter';
 import { useScreen } from '@/core/ui/useScreen';
 
 import { ModeIcon, Pierrot } from './art';
@@ -23,10 +24,10 @@ export function Rules({ onClose }: { onClose: () => void }) {
     <Page closed title={S.rulesTitle} onQuit={onClose} center foot={<Plaque label={S.gotIt} icon="check" onPress={onClose} testID="rules-close" />}>
       <Programme style={{ gap: 4 }}>
         {S.rulesSteps.map((r, i) => (
-          <Animated.View key={r.title} entering={FadeInDown.delay(i * 80).duration(240)} style={[styles.step, i > 0 && { borderTopWidth: 1.4 }]}>
+          <Enter key={r.title} entering={FadeInDown.delay(i * 80).duration(240)} style={[styles.step, i > 0 && { borderTopWidth: 1.4 }]}>
             {ART[i]}
             <View style={{ flex: 1 }}><H size={21} color={T.velvet} style={{ textAlign: 'left' }}>{r.title}</H><P style={{ fontSize: 16.5, lineHeight: 22 }}>{r.text}</P></View>
-          </Animated.View>
+          </Enter>
         ))}
       </Programme>
     </Page>
@@ -38,7 +39,7 @@ export function QuitDialog({ onStay, onLeave }: { onStay: () => void; onLeave: (
   const w = Math.min(width - 44, 400);
   return (
     <View style={styles.veil}>
-      <Animated.View entering={SlideInUp.duration(300)} style={{ width: w }}>
+      <Enter entering={SlideInUp.duration(300)} style={{ width: w }}>
         <Pelmet width={w} />
         <Programme style={{ alignItems: 'stretch', paddingTop: 14 }}>
           <View style={{ alignItems: 'center' }}><Pierrot size={104} pose="chut" /></View>
@@ -47,7 +48,7 @@ export function QuitDialog({ onStay, onLeave }: { onStay: () => void; onLeave: (
           <Plaque label={S.quitNo} onPress={onStay} testID="quit-no" />
           <Plaque quiet label={S.quitYes} onPress={onLeave} testID="quit-yes" />
         </Programme>
-      </Animated.View>
+      </Enter>
     </View>
   );
 }

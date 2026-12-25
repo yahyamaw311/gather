@@ -1,5 +1,5 @@
 // Charge l'accueil, coupe le réseau, puis ouvre les neuf jeux et lance une partie de chacun.
-import { launch, phone, tid, tap } from './lib.mjs';
+import { launch, phone, shot, tid, tap } from './lib.mjs';
 const IDS = ['imposteur', 'loup-garou', 'undercover', 'espion', 'front', 'interdits', 'mimes', 'action-verite', 'jamais'];
 const b = await launch(); let bad = 0;
 const { page, context, errors } = await phone(b, { group: 6 });
@@ -10,8 +10,8 @@ for (const id of IDS) {
   try {
     await tid(page, `card-${id}`).evaluate((e) => e.scrollIntoView({ block: 'center' })); await page.waitForTimeout(200); await tap(page, `card-${id}`);
     await tid(page, 'play').waitFor(); await page.waitForTimeout(500); await tap(page, 'play'); await tap(page, 'start');
-    await page.waitForTimeout(900); await tap(page, 'quit'); await tap(page, 'quit-yes', { wait: 350 }); await tid(page, 'open-players').waitFor(); await page.waitForTimeout(800);
-  } catch (e) { bad++; console.log(id, String(e).slice(0, 160)); break; }
+    await tid(page, 'start').first().waitFor({ state: 'detached' }); await page.waitForTimeout(900); await tap(page, 'quit'); await tap(page, 'quit-yes', { wait: 350 }); await tid(page, 'open-players').waitFor(); await page.waitForTimeout(800);
+  } catch (e) { bad++; console.log(id, String(e).slice(0, 160)); await shot(page, `echec-hors-ligne-${id}`); break; }
 }
 if (errors.length) { bad++; console.log(errors.slice(0, 3)); }
 console.log(bad ? 'ÉCHEC' : `ok : ${IDS.length} jeux lancés sans réseau`, outside.size ? [...outside] : '(aucune adresse extérieure appelée)');

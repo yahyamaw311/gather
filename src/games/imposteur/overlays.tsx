@@ -1,8 +1,9 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeInRight } from 'react-native-reanimated';
+import { FadeInRight } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, G, Path, Rect } from 'react-native-svg';
 
+import { Enter } from '@/core/ui/Enter';
 import { Txt } from '@/core/ui/Txt';
 import { MaskMan } from './art';
 import { S } from './strings';
@@ -23,7 +24,7 @@ export function Rules({ onClose }: { onClose: () => void }) {
       <Head style={{ paddingHorizontal: 20 }}>{S.rulesTitle.toUpperCase()}</Head>
       <ScrollView contentContainerStyle={styles.list}>
         {S.rulesSteps.map((step, i) => (
-          <Animated.View key={step.title} entering={FadeInRight.delay(i * 90).duration(260)}>
+          <Enter key={step.title} entering={FadeInRight.delay(i * 90).duration(260)}>
             <CutPlate fill="#1D070D" stroke={T.bloodSoft} style={styles.step}>
               <Svg width={82} height={72} viewBox="0 0 100 88">{ART[i]}</Svg>
               <View style={{ flex: 1 }}>
@@ -31,7 +32,7 @@ export function Rules({ onClose }: { onClose: () => void }) {
                 <Body style={{ fontSize: 17, lineHeight: 23 }}>{step.text}</Body>
               </View>
             </CutPlate>
-          </Animated.View>
+          </Enter>
         ))}
       </ScrollView>
       <View style={{ paddingHorizontal: 20 }}><NeonButton label={S.gotIt} onPress={onClose} icon="check" testID="rules-close" /></View>

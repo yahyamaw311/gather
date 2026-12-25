@@ -1,5 +1,6 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { ZoomIn } from 'react-native-reanimated';
+import { ZoomIn } from 'react-native-reanimated';
+import { Enter } from '@/core/ui/Enter';
 
 import { useBox } from '@/core/shell/landscape';
 import { Bulbs, Gesture, MicroMax } from './art';
@@ -21,13 +22,13 @@ export function Rules({ onClose }: { onClose: () => void }) {
           const dir = DIRS[i];
           const art = wide ? Math.min(86, box.height * 0.2) : 84;
           return (
-            <Animated.View key={r.title} entering={ZoomIn.delay(i * 70).duration(220)} style={[styles.card, { width: cell, flexDirection: wide ? 'column' : 'row' }]}>
+            <Enter key={r.title} entering={ZoomIn.delay(i * 70).duration(220)} style={[styles.card, { width: cell, flexDirection: wide ? 'column' : 'row' }]}>
               {dir === undefined ? <MicroMax size={art * 0.76} /> : <Gesture size={art} dir={dir} />}
               <View style={{ flex: wide ? undefined : 1, gap: 2 }}>
                 <P style={{ fontFamily: T.bold, color: T.lime, textAlign: wide ? 'center' : 'left', fontSize: wide ? 16 : 19 }}>{r.title}</P>
                 <P style={{ fontSize: wide ? 14.5 : 17, lineHeight: wide ? 18 : 22, textAlign: wide ? 'center' : 'left' }}>{r.text}</P>
               </View>
-            </Animated.View>
+            </Enter>
           );
         })}
       </View>

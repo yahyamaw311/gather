@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
+import { FadeInDown, ZoomIn } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 
+import { Enter } from '@/core/ui/Enter';
 import { Icon } from '@/core/ui/icons';
 import { Coconut, Pebble, Toucan } from './art';
 import { S } from './strings';
@@ -21,12 +22,12 @@ export function Rules({ onClose }: { onClose: () => void }) {
   return (
     <Page title={S.rulesTitle} onQuit={onClose} center foot={<Rock label={S.gotIt} icon="check" onPress={onClose} testID="rules-close" />}>
       {S.rulesSteps.map((r, i) => (
-        <Animated.View key={r.title} entering={FadeInDown.delay(i * 80).duration(240)}>
+        <Enter key={r.title} entering={FadeInDown.delay(i * 80).duration(240)}>
           <Stone style={{ flexDirection: 'row', alignItems: 'center', gap: 13, paddingHorizontal: 16, paddingVertical: 12 }}>
             {ART[i]}
             <View style={{ flex: 1 }}><H size={21} color="#C41F4F" style={{ textAlign: 'left' }}>{r.title}</H><P style={{ fontSize: 16.5, lineHeight: 21 }}>{r.text}</P></View>
           </Stone>
-        </Animated.View>
+        </Enter>
       ))}
     </Page>
   );
@@ -35,7 +36,7 @@ export function Rules({ onClose }: { onClose: () => void }) {
 export function QuitDialog({ onStay, onLeave }: { onStay: () => void; onLeave: () => void }) {
   return (
     <View style={styles.veil}>
-      <Animated.View entering={ZoomIn.duration(240)} style={{ width: '100%', maxWidth: 390 }}>
+      <Enter entering={ZoomIn.duration(240)} style={{ width: '100%', maxWidth: 390 }}>
         <Stone style={{ gap: 12, padding: 26 }}>
           <View style={{ alignItems: 'center' }}><Toucan size={116} mood="surpris" /></View>
           <H size={29}>{S.quitTitle}</H>
@@ -43,7 +44,7 @@ export function QuitDialog({ onStay, onLeave }: { onStay: () => void; onLeave: (
           <Rock label={S.quitNo} onPress={onStay} testID="quit-no" />
           <Rock small tone="jungle" label={S.quitYes} onPress={onLeave} testID="quit-yes" />
         </Stone>
-      </Animated.View>
+      </Enter>
     </View>
   );
 }

@@ -1,7 +1,8 @@
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeInLeft } from 'react-native-reanimated';
+import { FadeInLeft } from 'react-native-reanimated';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
+import { Enter } from '@/core/ui/Enter';
 import { Txt } from '@/core/ui/Txt';
 import { useScreen } from '@/core/ui/useScreen';
 import { Case } from './art';
@@ -20,13 +21,13 @@ export function Rules({ onClose }: { onClose: () => void }) {
   return (
     <Folder tab={S.rulesTitle} onQuit={onClose} foot={<Label label={S.gotIt} icon="check" onPress={onClose} testID="rules-close" />}>
       {S.rulesSteps.map((r, i) => (
-        <Animated.View key={r.title} entering={FadeInLeft.delay(i * 80).duration(240)} style={styles.step}>
+        <Enter key={r.title} entering={FadeInLeft.delay(i * 80).duration(240)} style={styles.step}>
           {ART[i]}
           <View style={{ flex: 1 }}>
             <Txt style={styles.stepTitle}>{r.title}</Txt>
             <Typed style={{ fontSize: 17, lineHeight: 22 }}>{r.text}</Typed>
           </View>
-        </Animated.View>
+        </Enter>
       ))}
       <Typed style={{ fontSize: 16, lineHeight: 21, color: T.stamp }}>{S.scoring}</Typed>
     </Folder>

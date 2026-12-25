@@ -11,6 +11,7 @@ import type { Player } from '@/core/players/types';
 import type { Setup } from '@/core/session/setup';
 import { useTicker } from '@/core/session/useTicker';
 import { clock } from '@/core/time';
+import { Enter } from '@/core/ui/Enter';
 import { ArtSlot } from '@/core/ui/ArtSlot';
 import { HoldSecret } from '@/core/ui/HoldSecret';
 import { Icon } from '@/core/ui/icons';
@@ -153,9 +154,9 @@ export function DealScreen({ state, dispatch, sounds, onQuit, onRules }: PlayPro
       foot={<NeonButton label={state.turn + 1 < state.players.length ? S.next : S.allSeen} disabled={!seen} onPress={() => dispatch({ t: 'vu' })} icon="check" testID="next" />}
       center
     >
-      <Animated.View entering={FadeInDown.duration(300)} style={{ alignItems: 'center' }}>
+      <Enter entering={FadeInDown.duration(300)} style={{ alignItems: 'center' }}>
         <Suspect player={player} width={118} tone={state.turn} />
-      </Animated.View>
+      </Enter>
       <HoldSecret
         label={S.holdA11y}
         onReveal={() => { setSeen(true); sounds.play('neon'); }}
@@ -219,11 +220,11 @@ export function CluesScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
       foot={<NeonButton label={last ? S.debateTitle : S.clueDone} onPress={() => dispatch({ t: 'indice' })} icon="forward" testID="clue-next" />}
       center
     >
-      <Animated.View key={id + state.clueRound} entering={ZoomIn.duration(260)} style={{ alignItems: 'center', gap: 10, marginTop: 40 }}>
+      <Enter key={id + state.clueRound} entering={ZoomIn.duration(260)} style={{ alignItems: 'center', gap: 10, marginTop: 40 }}>
         <Suspect player={playerOf(state, id)} width={Math.min(190, width * 0.46)} tone={state.players.findIndex((p) => p.id === id)} />
         <Head style={{ textAlign: 'center' }}>{S.clueTurn(nameOf(state, id))}</Head>
         <Body center style={{ maxWidth: 340 }}>{S.clueHelp}</Body>
-      </Animated.View>
+      </Enter>
       <View style={styles.queue}>
         <Txt style={styles.queueLabel}>{S.upNext.toUpperCase()}</Txt>
         {queue.map((q) => <Suspect key={q} player={playerOf(state, q)} width={54} lit={false} tone={2} />)}
@@ -383,18 +384,18 @@ export function CountScreen({ state, dispatch, sounds, onQuit, onRules }: PlayPr
       center
     >
       {state.accused ? (
-        <Animated.View entering={ZoomIn.delay(ids.length * 160).duration(300)} style={{ alignItems: 'center' }}>
+        <Enter entering={ZoomIn.delay(ids.length * 160).duration(300)} style={{ alignItems: 'center' }}>
           <Suspect player={playerOf(state, state.accused)} width={150} target tone={1} />
-        </Animated.View>
+        </Enter>
       ) : <Scales />}
       <Head style={{ textAlign: 'center' }}>{message}</Head>
       <View style={{ gap: 9 }}>
         {ids.map((id, i) => (
-          <Animated.View key={id} entering={FadeInUp.delay(i * 140).duration(260)} style={styles.countRow}>
+          <Enter key={id} entering={FadeInUp.delay(i * 140).duration(260)} style={styles.countRow}>
             <Txt style={styles.countName} numberOfLines={1}>{nameOf(state, id)}</Txt>
             <View style={styles.countTrack}><CountBar part={(counts[id] ?? 0) / max} delay={i * 140} hot={id === state.accused} /></View>
             <Txt style={styles.countValue} accessibilityLabel={S.votesOf(counts[id] ?? 0)}>{counts[id]}</Txt>
-          </Animated.View>
+          </Enter>
         ))}
       </View>
     </Page>
@@ -511,14 +512,14 @@ export function AnswerScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
 
 function NeonWord({ word, width }: { word: string; width: number }) {
   return (
-    <Animated.View entering={FadeIn.delay(250).duration(300)} style={{ alignItems: 'center', gap: 6 }}>
+    <Enter entering={FadeIn.delay(250).duration(300)} style={{ alignItems: 'center', gap: 6 }}>
       <Txt style={styles.secretKicker}>{S.wordWas}</Txt>
       <Flicker>
         <View style={styles.wordSign}>
           <Txt style={[styles.secretWord, { fontSize: fitFont(word, { width: width - 60, max: 60, ratio: 0.57 }) }]}>{word.toUpperCase()}</Txt>
         </View>
       </Flicker>
-    </Animated.View>
+    </Enter>
   );
 }
 
@@ -540,18 +541,18 @@ export function EndScreen({ state, onReplay, onSetup, onQuit, onRules }: PlayPro
       }
       center
     >
-      <Animated.View entering={ZoomIn.duration(380)} style={{ alignItems: 'center', gap: 6 }}>
+      <Enter entering={ZoomIn.duration(380)} style={{ alignItems: 'center', gap: 6 }}>
         <Txt style={[styles.verdict, { color: crew ? T.white : T.neon, fontSize: 44, lineHeight: 47 }]} testID="winner">{(crew ? S.winCrew : S.winImpostor).toUpperCase()}</Txt>
         <Body center>{S.reasons[state.reason ?? 'demasque']}</Body>
-      </Animated.View>
+      </Enter>
       <NeonWord word={state.secret.word} width={Math.min(width, 560) - 36} />
       <View style={[styles.grid, { justifyContent: 'center' }]}>
         {ordered.map((p, i) => {
           const guilty = isImpostor(state, p.id);
           return (
-            <Animated.View key={p.id} entering={FadeInUp.delay(300 + i * 70).duration(280)}>
+            <Enter key={p.id} entering={FadeInUp.delay(300 + i * 70).duration(280)}>
               {guilty || state.players.length <= 6 ? <Suspect player={p} width={w} lit={guilty || crew} target={guilty} tone={i} /> : <Avatar avatar={p.avatar} color={p.color} size={46} />}
-            </Animated.View>
+            </Enter>
           );
         })}
       </View>

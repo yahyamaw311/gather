@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
+import { FadeIn, FadeInDown } from 'react-native-reanimated';
 import Svg, { Path, Rect } from 'react-native-svg';
 
 import { audio } from '@/core/audio/engine';
@@ -8,6 +8,7 @@ import { narrate, stopNarration } from '@/core/audio/narrator';
 import { silenceHaptics } from '@/core/haptics';
 import { useAppActive } from '@/core/session/useAppActive';
 import { useSettings } from '@/core/settings/store';
+import { Enter } from '@/core/ui/Enter';
 import { Icon } from '@/core/ui/icons';
 import { Tap } from '@/core/ui/Tap';
 import { Txt } from '@/core/ui/Txt';
@@ -157,9 +158,9 @@ function NightRun({ state, dispatch, opening, variant, onQuit, onRules }: PlayPr
       <Valley light={0} night={state.day} dim={0.52} still />
       <Crest title={S.night(state.day)} onQuit={onQuit} onRules={onRules} />
       {open ? (
-        <Animated.View entering={FadeIn.duration(400)} style={styles.fill}>
+        <Enter entering={FadeIn.duration(400)} style={styles.fill}>
           <NightAction state={state} dispatch={dispatch} step={step} />
-        </Animated.View>
+        </Enter>
       ) : (
         <View style={styles.wait} testID="night-wait">
           <Candle size={120} />
@@ -231,9 +232,9 @@ function Vision({ state, dispatch, id }: { state: State; dispatch: PlayProps['di
   return (
     <Page scene={null} foot={<Ribbon silent label={S.close} onPress={() => dispatch({ t: 'passe' })} testID="night-close" />}>
       <Title>{S.seerSees(nameOf(state, id))}</Title>
-      <Animated.View entering={FadeInDown.duration(450)} style={{ alignSelf: 'center' }} testID="vision">
+      <Enter entering={FadeInDown.duration(450)} style={{ alignSelf: 'center' }} testID="vision">
         <RoleCard role={state.roles[id]!} width={Math.min(width * 0.58, height * 0.29, 250)} />
-      </Animated.View>
+      </Enter>
     </Page>
   );
 }

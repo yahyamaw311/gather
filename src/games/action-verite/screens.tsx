@@ -10,6 +10,7 @@ import type { CustomCards } from '@/core/cards/useCustomCards';
 import { haptic } from '@/core/haptics';
 import type { Setup } from '@/core/session/setup';
 import { useTicker } from '@/core/session/useTicker';
+import { Enter } from '@/core/ui/Enter';
 import { ArtSlot } from '@/core/ui/ArtSlot';
 import { Icon } from '@/core/ui/icons';
 import { useLoop } from '@/core/ui/motion';
@@ -43,7 +44,7 @@ export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { 
       <ArtSlot slot="hero.action-verite" style={{ ...StyleSheet.absoluteFill, zIndex: -1 }}><Rooftop width={width} height={height} p={0.12} top={insets.top + 8} /></ArtSlot>
       <Tap onPress={onQuit} label={S.hub} style={[styles.corner, { top: insets.top + 6 }]} testID="quit"><Icon name="back" size={24} color={T.ink} weight={3.2} /></Tap>
       <View style={{ flex: 1, alignItems: 'center', paddingTop: insets.top + Math.max(78, height * 0.11), paddingBottom: insets.bottom + 18 }}>
-        <Animated.View entering={FadeInDown.duration(500)}><Txt accessibilityRole="header" numberOfLines={1} maxFontSizeMultiplier={1} style={[styles.logo, { fontSize: Math.min(width * 0.11, 60), lineHeight: Math.min(width * 0.17, 80) }]}>{S.name}</Txt></Animated.View>
+        <Enter entering={FadeInDown.duration(500)}><Txt accessibilityRole="header" numberOfLines={1} maxFontSizeMultiplier={1} style={[styles.logo, { fontSize: Math.min(width * 0.11, 60), lineHeight: Math.min(width * 0.17, 80) }]}>{S.name}</Txt></Enter>
         <View style={{ flex: 1, justifyContent: 'center' }}>
           <View style={{ width: s, height: s, alignItems: 'center', justifyContent: 'center' }}><View style={StyleSheet.absoluteFill}><Table size={s} /></View><Animated.View style={turn}><Bottle length={s * 0.74} /></Animated.View></View>
         </View>
@@ -146,9 +147,9 @@ function Choice({ state, dispatch, onKind, onQuit, onRules }: PlayProps & { onKi
       foot={<View style={{ flexDirection: 'row', gap: 10 }}><Pill small tone="nuit" label={S.chance} icon="dice" onPress={() => onKind(Math.random() < 0.5 ? 'action' : 'verite')} style={{ flex: 1.15, paddingHorizontal: 8 }} testID="choose-any" /><Pill small tone="nuit" label={S.skip} onPress={() => dispatch({ t: 'passe' })} style={{ flex: 1, paddingHorizontal: 8 }} testID="pass" /></View>}
     >
       <View style={{ flex: 1, justifyContent: 'center' }}>
-        <Animated.View entering={SlideInLeft.duration(320)} style={{ alignSelf: 'flex-start' }}>{disc('action')}</Animated.View>
-        <Animated.View entering={SlideInRight.duration(320)} style={{ alignSelf: 'flex-end', marginTop: -d * 0.2 }}>{disc('verite')}</Animated.View>
-        <Animated.View entering={ZoomIn.delay(180).duration(260)} style={{ position: 'absolute', right: 6, top: '6%' }}><Face player={player} size={Math.min(104, width * 0.27)} ring={T.gold} /></Animated.View>
+        <Enter entering={SlideInLeft.duration(320)} style={{ alignSelf: 'flex-start' }}>{disc('action')}</Enter>
+        <Enter entering={SlideInRight.duration(320)} style={{ alignSelf: 'flex-end', marginTop: -d * 0.2 }}>{disc('verite')}</Enter>
+        <Enter entering={ZoomIn.delay(180).duration(260)} style={{ position: 'absolute', right: 6, top: '6%' }}><Face player={player} size={Math.min(104, width * 0.27)} ring={T.gold} /></Enter>
       </View>
     </Page>
   );
@@ -185,14 +186,14 @@ function Drawn({ state, dispatch, sounds, onOther, onQuit, onRules }: PlayProps 
       foot={<><Pill label={action ? S.done : S.answered} icon="check" sound="good" onPress={() => dispatch({ t: 'fait' })} testID="done" /><View style={{ flexDirection: 'row', gap: 10 }}><Pill small tone="nuit" label={S.other} icon="shuffle" onPress={onOther} disabled={state.swapped} style={{ flex: 1 }} testID="other" /><Pill small tone="nuit" label={S.pass} onPress={() => dispatch({ t: 'passe' })} style={{ flex: 1 }} testID="pass" /></View></>}
     >
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', marginHorizontal: -18 }}>
-        <Animated.View key={card.id} entering={ZoomIn.springify().damping(13)} style={{ width: d, height: d, alignItems: 'center', justifyContent: 'center' }}>
+        <Enter key={card.id} entering={ZoomIn.springify().damping(13)} style={{ width: d, height: d, alignItems: 'center', justifyContent: 'center' }}>
           <View style={StyleSheet.absoluteFill}><Coaster size={d} color={action ? '#D81E47' : T.gold} rim={T.cream} /></View>
           <View style={{ position: 'absolute', top: -d * 0.045 }}><Face player={player} size={d * 0.21} ring={T.cream} /></View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7, marginTop: d * 0.06 }}><KindIcon kind={card.kind} size={24} color={action ? T.gold : T.ink} /><Txt style={{ fontFamily: T.title, fontSize: 24, lineHeight: 32, color: fg, paddingHorizontal: 3 }}>{S.kinds[card.kind]}</Txt></View>
           <Txt testID="card-text" style={{ fontFamily: T.text, color: fg, textAlign: 'center', width: d * 0.76, fontSize: size, lineHeight: size * 1.24, marginTop: 6 }}>{card.text}</Txt>
           {card.id.startsWith('perso-') ? <Txt style={{ fontFamily: T.text, fontSize: 14, color: fg, marginTop: 6 }}>{S.group}</Txt> : null}
           {seconds ? <View style={{ marginTop: 8 }}><Timer seconds={seconds} sounds={sounds} /></View> : null}
-        </Animated.View>
+        </Enter>
       </View>
     </Page>
   );
@@ -208,11 +209,11 @@ export function EndScreen({ state, onReplay, onSetup, onQuit, onRules }: PlayPro
   const stars = state.players.filter((p) => all[p.id] === 'etoile');
   return (
     <Page title={S.name} onQuit={onQuit} onRules={onRules} p={1} extra={<Confetti />} foot={<><Pill label={S.replay} icon="replay" onPress={onReplay} testID="replay" /><Pill small tone="nuit" label={S.change} onPress={onSetup} testID="change" /></>}>
-      <Animated.View entering={ZoomIn.duration(420)} style={{ alignItems: 'center', gap: 2, paddingTop: 12 }}>
+      <Enter entering={ZoomIn.duration(420)} style={{ alignItems: 'center', gap: 2, paddingTop: 12 }}>
         <MidnightClock size={Math.min(130, height * 0.16)} />
         <H testID="winner" size={46} color={T.gold} style={styles.glow}>{S.end}</H>
-      </Animated.View>
-      <Animated.View entering={FadeIn.delay(500)}>
+      </Enter>
+      <Enter entering={FadeIn.delay(500)}>
         <Sheet style={{ gap: 9 }}>
           {stars.length ? <H size={23}>{S.star(stars.length)}</H> : null}
           {stars.length ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10 }}>{stars.map((p) => <View key={p.id} style={{ alignItems: 'center', maxWidth: 150 }}><Face player={p} size={stars.length > 3 ? 56 : 80} ring={T.gold} /><P style={{ fontSize: 18 }}>{p.name}</P><P style={{ fontSize: 13, lineHeight: 16 }} center>{S.tally(state.tally[p.id]!.action, state.tally[p.id]!.verite)}</P></View>)}</View> : null}
@@ -220,7 +221,7 @@ export function EndScreen({ state, onReplay, onSetup, onQuit, onRules }: PlayPro
             <View key={p.id} style={styles.row}><Face player={p} size={46} /><View style={{ flex: 1 }}><P>{p.name}</P><P style={{ fontSize: 14, lineHeight: 18, color: '#7A2A44' }}>{S.tally(state.tally[p.id]!.action, state.tally[p.id]!.verite)}</P></View><Txt style={{ fontFamily: T.title, fontSize: 17, lineHeight: 24, color: '#B01038', paddingHorizontal: 3 }}>{S.badges[all[p.id]!]}</Txt></View>
           ))}
         </Sheet>
-      </Animated.View>
+      </Enter>
     </Page>
   );
 }

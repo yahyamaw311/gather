@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from 'react-native';
-import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
+import { FadeInDown, ZoomIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { GameSounds } from '@/core/audio/useGameSounds';
@@ -10,6 +10,7 @@ import type { CustomCards } from '@/core/cards/useCustomCards';
 import { haptic } from '@/core/haptics';
 import type { Player } from '@/core/players/types';
 import type { Setup } from '@/core/session/setup';
+import { Enter } from '@/core/ui/Enter';
 import { ArtSlot } from '@/core/ui/ArtSlot';
 import { Icon } from '@/core/ui/icons';
 import { Tap } from '@/core/ui/Tap';
@@ -42,10 +43,10 @@ export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { 
       <ArtSlot slot="hero.jamais" style={{ ...StyleSheet.absoluteFill, zIndex: -1 }}><Island width={width} height={height} /></ArtSlot>
       <Tap onPress={onQuit} label={S.hub} style={[styles.corner, { top: insets.top + 6 }]} testID="quit"><Icon name="back" size={25} color={T.ink} weight={3.6} /></Tap>
       <View style={{ flex: 1, alignItems: 'center', paddingTop: insets.top + Math.max(66, height * 0.1), paddingBottom: insets.bottom + 18 }}>
-        <Animated.View entering={ZoomIn.springify().damping(12)} style={{ width: w, height: h, alignItems: 'center', justifyContent: 'center' }}>
+        <Enter entering={ZoomIn.springify().damping(12)} style={{ width: w, height: h, alignItems: 'center', justifyContent: 'center' }}>
           <Pebble width={w} height={h} color={T.jungle} edge="#053E2E" />
           <Txt accessibilityRole="header" maxFontSizeMultiplier={1} style={{ fontFamily: T.title, color: T.sand, textAlign: 'center', fontSize: Math.min(w * 0.17, h * 0.36), lineHeight: Math.min(w * 0.2, h * 0.42) }}>{S.name.replace(' Jamais', '\nJamais')}</Txt>
-        </Animated.View>
+        </Enter>
         <View style={{ flex: 1, justifyContent: 'center' }}><Bobbing><Toucan size={Math.min(width * 0.6, height * 0.3)} /></Bobbing></View>
         <View style={{ width: '100%', maxWidth: 480, paddingHorizontal: 20, gap: 13 }}>
           <View style={styles.tagline}><P center>{S.tagline}</P></View>
@@ -134,10 +135,10 @@ export function SplashScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
   const size = Math.min(130, (Math.min(width, 540) - 40) / Math.min(4, fallen.length) - 12, height * 0.17);
   return (
     <Page title={S.splash} onQuit={onQuit} onRules={onRules} center foot={<><Rock label={S.goOn} icon="forward" onPress={() => dispatch({ t: 'continue' })} testID="go-on" /><Rock small tone="sable" label={S.wrong} icon="replay" onPress={() => dispatch({ t: 'annule' })} testID="undo" /></>}>
-      <Animated.View entering={FadeInDown.duration(380).springify().damping(11)} style={{ alignItems: 'center' }}>
+      <Enter entering={FadeInDown.duration(380).springify().damping(11)} style={{ alignItems: 'center' }}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 12, marginBottom: -size * 0.3 }}>{fallen.map((p, i) => <Bobbing key={p.id} by={6} ms={1300 + i * 170}><Face player={p} size={size} ring={T.hibiscus} /></Bobbing>)}</View>
         <Splash size={Math.min(width * 0.86, 340)} />
-      </Animated.View>
+      </Enter>
       <Stone><P center style={{ fontSize: 21, lineHeight: 28 }}>{S.splashText(fallen.map((p) => p.name))}</P></Stone>
     </Page>
   );
@@ -153,10 +154,10 @@ export function EndScreen({ state, onReplay, onSetup, onQuit, onRules }: PlayPro
   const size = Math.min(104, (Math.min(width, 540) - 50) / Math.min(4, best.length) - 10);
   return (
     <Page title={S.name} onQuit={onQuit} onRules={onRules} foot={<><Rock label={S.replay} icon="replay" onPress={onReplay} testID="replay" /><Rock small tone="sable" label={S.change} onPress={onSetup} testID="change" /></>}>
-      <Animated.View entering={ZoomIn.duration(420)} style={{ alignItems: 'center', gap: 6 }}>
+      <Enter entering={ZoomIn.duration(420)} style={{ alignItems: 'center', gap: 6 }}>
         <Toucan size={118} />
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10, marginTop: -16 }}>{best.map((p, i) => <Bobbing key={p.id} by={4} ms={1500 + i * 130}><View style={{ alignItems: 'center' }}><Face player={p} size={size} ring={T.mango} /><Txt numberOfLines={1} style={styles.winner}>{p.name}</Txt></View></Bobbing>)}</View>
-      </Animated.View>
+      </Enter>
       <Stone color={T.jungle} edge="#053E2E" style={{ gap: 4 }}>
         <H testID="winner" size={fitFont(title, { width: width - 90, max: 32, min: 20, ratio: 0.6, lines: 2 })} color={T.sand}>{title}</H>
         {wise.length ? <P center style={{ color: '#CFF3E6', fontSize: 16.5 }}>{S.wise(wise)}</P> : null}

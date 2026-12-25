@@ -12,6 +12,7 @@ import { useAppActive } from '@/core/session/useAppActive';
 import { useTeamSetup, type TeamOptions } from '@/core/session/useTeamSetup';
 import { useTicker } from '@/core/session/useTicker';
 import { leaders } from '@/core/teams';
+import { Enter } from '@/core/ui/Enter';
 import { ArtSlot } from '@/core/ui/ArtSlot';
 import { Icon } from '@/core/ui/icons';
 import { useLoop, usePulse } from '@/core/ui/motion';
@@ -48,11 +49,11 @@ export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { 
       <ArtSlot slot="hero.mimes" style={StyleSheet.absoluteFill}><Theatre width={width} height={height} valance={valance} /></ArtSlot>
       <Tap onPress={onQuit} label={S.hub} style={[styles.corner, { top: insets.top + 5 }]} testID="quit"><Icon name="back" size={24} color={T.ink} weight={3} /></Tap>
       <View style={{ flex: 1, alignItems: 'center', paddingTop: valance + 16, paddingBottom: insets.bottom + 16 }}>
-        <Animated.View entering={SlideInUp.duration(520)}>
+        <Enter entering={SlideInUp.duration(520)}>
           <Hanging width={w} height={Math.min(150, height * 0.2)} rope={20}>
             <Txt accessibilityRole="header" maxFontSizeMultiplier={1} style={{ fontFamily: T.title, color: T.velvet, textAlign: 'center', fontSize: Math.min(w * 0.13, height * 0.066), lineHeight: Math.min(w * 0.155, height * 0.078) }}>{S.name.replace('Trois Coups', '\nTrois Coups').replace(/ \n/, '\n')}</Txt>
           </Hanging>
-        </Animated.View>
+        </Enter>
         <View style={{ flex: 1, justifyContent: 'flex-end' }}><Animated.View style={[{ transformOrigin: 'bottom' }, lean]}><Pierrot size={Math.min(width * 0.52, height * 0.25)} /></Animated.View></View>
         <View style={{ width: '100%', maxWidth: 480, paddingHorizontal: 20, gap: 10, paddingTop: 10 }}>
           <View style={styles.tagline}><P center style={{ color: T.cream }}>{S.tagline}</P></View>
@@ -105,7 +106,7 @@ export function ActScreen({ state, onRaise, onQuit, onRules }: PlayProps & { onR
   const encore = isEncore(state);
   return (
     <Page closed title={S.name} onQuit={onQuit} onRules={onRules} center foot={<Plaque label={S.raise} icon="up" onPress={onRaise} testID="raise" />}>
-      <Animated.View entering={ZoomIn.duration(420)} style={{ alignItems: 'center', gap: 14 }}>
+      <Enter entering={ZoomIn.duration(420)} style={{ alignItems: 'center', gap: 14 }}>
         <ModeIcon mode={mode} size={Math.min(width * 0.38, 170)} />
         <View style={{ alignSelf: 'stretch' }}>
           <Programme style={{ alignItems: 'center', paddingVertical: 20 }}>
@@ -114,7 +115,7 @@ export function ActScreen({ state, onRaise, onQuit, onRules }: PlayProps & { onR
             <P center style={{ fontSize: 19, lineHeight: 26 }}>{encore ? S.encoreText : S.modes[mode].text}</P>
           </Programme>
         </View>
-      </Animated.View>
+      </Enter>
     </Page>
   );
 }
@@ -127,16 +128,16 @@ export function ReadyScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
   const size = Math.min(width * 0.42, height * 0.21);
   return (
     <Page title={S.team(TEAMS[i]!.name)} sub={`${S.act(state.act)} · ${S.modes[mode].title}`} onQuit={onQuit} onRules={onRules} center foot={<Plaque label={S.go} icon="play" onPress={() => dispatch({ t: 'go' })} testID="go" />}>
-      <Animated.View entering={ZoomIn.duration(380)} style={{ alignItems: 'center', gap: 4 }}>
+      <Enter entering={ZoomIn.duration(380)} style={{ alignItems: 'center', gap: 4 }}>
         <H size={24} color="#FFE2A6">{S.starring}</H>
         <Medal player={p} size={size} />
         <H testID="star" size={fitFont(p.name, { width: width - 80, max: 46, min: 26, ratio: 0.62 })} color={T.cream} style={styles.lit}>{p.name}</H>
-      </Animated.View>
-      <Animated.View entering={FadeInDown.delay(160).duration(300)}>
+      </Enter>
+      <Enter entering={FadeInDown.delay(160).duration(300)}>
         <Programme>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}><ModeIcon mode={mode} size={58} /><View style={{ flex: 1 }}><P style={{ fontSize: 19 }}>{S.modes[mode].short}</P><P style={{ color: T.velvet, fontSize: 16 }}>{S.left(state.pile.length)}</P></View></View>
         </Programme>
-      </Animated.View>
+      </Enter>
       <View style={{ flexDirection: 'row', gap: 8, justifyContent: 'center' }}>
         {state.teams.map((_, k) => <View key={k} style={[styles.pill, { backgroundColor: TEAMS[k]!.color, borderColor: k === i ? T.gold : 'transparent' }]}><Txt numberOfLines={1} style={{ fontFamily: T.text, fontSize: 13.5, color: T.cream }}>{TEAMS[k]!.name}</Txt><Txt style={{ fontFamily: T.title, fontSize: 22, color: T.cream }}>{totals(state)[k]}</Txt></View>)}
       </View>
@@ -185,9 +186,9 @@ export function LiveScreen({ state, dispatch, sounds, onQuit, onRules, resumed }
         {hidden ? (
           <View style={{ width: w, marginTop: 40 }}><Programme style={{ paddingVertical: 20 }}><H size={34} color={T.velvet}>{S.paused}</H><P center>{S.pausedText}</P>{paused ? <Plaque label={S.unpause} icon="play" onPress={() => setPaused(false)} testID="unpause" /> : null}</Programme></View>
         ) : (
-          <Animated.View key={word} entering={SlideInUp.duration(260)}>
+          <Enter key={word} entering={SlideInUp.duration(260)}>
             <Hanging width={w} height={cardH} rope={height * 0.05}><Txt testID="word" style={{ fontFamily: T.text, color: T.ink, textAlign: 'center', fontSize: fitFont(word, { width: w - 50, max: 46, min: 24, ratio: 0.62, lines: 3 }), lineHeight: fitFont(word, { width: w - 50, max: 46, min: 24, ratio: 0.62, lines: 3 }) * 1.2 }}>{word}</Txt></Hanging>
-          </Animated.View>
+          </Enter>
         )}
         <View style={{ alignItems: 'center' }}>
           <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', width: w }}>
@@ -213,10 +214,10 @@ export function RecapScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
   const p = playerOf(state, star(state));
   return (
     <Page title={state.remaining > 0 ? S.pileEmpty : S.timeUp} sub={`${p.name} · ${S.team(TEAMS[teamIndex(state)]!.name)}`} onQuit={onQuit} onRules={onRules} foot={<Plaque label={S.next} icon="forward" onPress={() => dispatch({ t: 'suite' })} testID="next" />}>
-      <Animated.View entering={ZoomIn.duration(320)} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+      <Enter entering={ZoomIn.duration(320)} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
         <Pierrot size={112} pose={n > 0 ? 'salut' : 'chut'} />
         <H testID="gain" size={86} color="#FFE2A6" style={styles.lit}>{`+${n}`}</H>
-      </Animated.View>
+      </Enter>
       <Programme style={{ gap: 6 }}>
         <P center style={{ fontSize: 15, lineHeight: 19 }}>{state.cards.length ? S.recapHelp : S.none}</P>
         {state.cards.map((c, i) => (
@@ -252,7 +253,7 @@ function Board({ state }: { state: State }) {
 export function IntermissionScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
   return (
     <Page closed title={S.intermission} onQuit={onQuit} onRules={onRules} center foot={<Plaque label={S.nextAct(state.act + 1)} icon="forward" onPress={() => dispatch({ t: 'acte' })} testID="next-act" />}>
-      <Animated.View entering={ZoomIn.duration(360)} style={{ alignItems: 'center' }}><Pierrot size={150} pose="salut" /></Animated.View>
+      <Enter entering={ZoomIn.duration(360)} style={{ alignItems: 'center' }}><Pierrot size={150} pose="salut" /></Enter>
       <Board state={state} />
     </Page>
   );
@@ -272,11 +273,11 @@ export function EndScreen({ state, dispatch, onReplay, onSetup, onQuit, onRules 
       title={S.name} onQuit={onQuit} onRules={onRules}
       foot={<>{tie ? <Plaque label={S.encore} icon="play" onPress={() => dispatch({ t: 'rappel' })} testID="extra" /> : null}<Plaque quiet={tie} label={S.replay} icon="replay" onPress={onReplay} testID="replay" /><Plaque quiet label={S.change} onPress={onSetup} testID="change" /></>}
     >
-      <Animated.View entering={ZoomIn.duration(480)} style={{ alignItems: 'center', gap: 6 }}>
+      <Enter entering={ZoomIn.duration(480)} style={{ alignItems: 'center', gap: 6 }}>
         <Pierrot size={130} pose="bravo" />
         <H testID="winner" size={fitFont(title, { width: width - 60, max: 38, min: 24, ratio: 0.62, lines: 2 })} color="#FFE2A6" style={styles.lit}>{title}</H>
         {people.length ? <Animated.View style={[{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 }, bow]}>{people.map((p) => <View key={p.id} style={{ alignItems: 'center', width: size + 6 }}><Medal player={p} size={size} /><Txt numberOfLines={1} style={{ fontFamily: T.text, fontSize: 15, color: T.cream }}>{p.name}</Txt></View>)}</Animated.View> : null}
-      </Animated.View>
+      </Enter>
       <Board state={state} />
     </Page>
   );

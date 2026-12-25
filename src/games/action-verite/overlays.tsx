@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
+import { FadeInDown, ZoomIn } from 'react-native-reanimated';
+import { Enter } from '@/core/ui/Enter';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { Bottle, KindIcon, Table } from './art';
@@ -20,12 +21,12 @@ export function Rules({ onClose }: { onClose: () => void }) {
   return (
     <Page title={S.rulesTitle} onQuit={onClose} p={0.5} center foot={<Pill label={S.gotIt} icon="check" onPress={onClose} testID="rules-close" />}>
       {S.rulesSteps.map((r, i) => (
-        <Animated.View key={r.title} entering={FadeInDown.delay(i * 80).duration(240)}>
+        <Enter key={r.title} entering={FadeInDown.delay(i * 80).duration(240)}>
           <Sheet style={{ flexDirection: 'row', alignItems: 'center', gap: 13, padding: 12, borderRadius: 46 }}>
             {ART[i]}
             <View style={{ flex: 1 }}><H size={19} color="#B01038" style={{ textAlign: 'left', paddingHorizontal: 0 }}>{r.title}</H><P style={{ fontSize: 15.5, lineHeight: 20 }}>{r.text}</P></View>
           </Sheet>
-        </Animated.View>
+        </Enter>
       ))}
     </Page>
   );
@@ -34,7 +35,7 @@ export function Rules({ onClose }: { onClose: () => void }) {
 export function QuitDialog({ onStay, onLeave }: { onStay: () => void; onLeave: () => void }) {
   return (
     <View style={styles.veil}>
-      <Animated.View entering={ZoomIn.duration(240)} style={{ width: '100%', maxWidth: 390 }}>
+      <Enter entering={ZoomIn.duration(240)} style={{ width: '100%', maxWidth: 390 }}>
         <Sheet style={{ alignItems: 'stretch', borderRadius: 44, padding: 24 }}>
           <View style={{ alignItems: 'center', transform: [{ rotate: '18deg' }] }}><Bottle length={110} /></View>
           <H size={27}>{S.quitTitle}</H>
@@ -42,7 +43,7 @@ export function QuitDialog({ onStay, onLeave }: { onStay: () => void; onLeave: (
           <Pill label={S.quitNo} onPress={onStay} testID="quit-no" />
           <Pill small tone="nuit" label={S.quitYes} onPress={onLeave} testID="quit-yes" />
         </Sheet>
-      </Animated.View>
+      </Enter>
     </View>
   );
 }

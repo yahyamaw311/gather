@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
-import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
+import { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import { drawFresh } from '@/core/deck';
 import { haptic } from '@/core/haptics';
@@ -10,6 +10,7 @@ import type { Player } from '@/core/players/types';
 import { useSetup } from '@/core/session/setup';
 import { GameFrame } from '@/core/shell/GameFrame';
 import { useGameApp } from '@/core/shell/useGameApp';
+import { Enter } from '@/core/ui/Enter';
 import { TapSoundContext } from '@/core/ui/sound-context';
 import { PlaneCover } from './art';
 import { PLACES } from './content/places';
@@ -111,9 +112,9 @@ export default function TerraIncognito() {
         {screen()}
       </GameFrame>
       {places && state?.phase === 'questions' ? (
-        <Animated.View entering={FadeIn.duration(160)} exiting={FadeOut.duration(120)} style={styles.over} accessibilityViewIsModal>
+        <Enter entering={FadeIn.duration(160)} exiting={FadeOut.duration(120)} style={styles.over} accessibilityViewIsModal>
           <TapSoundContext.Provider value={app.tapSound}><PlacesOverlay board={state.board} onClose={() => setPlaces(false)} /></TapSoundContext.Provider>
-        </Animated.View>
+        </Enter>
       ) : null}
     </>
   );

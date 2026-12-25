@@ -12,6 +12,7 @@ import type { Setup } from '@/core/session/setup';
 import { useTicker } from '@/core/session/useTicker';
 import { useSettings } from '@/core/settings/store';
 import { clock } from '@/core/time';
+import { Enter } from '@/core/ui/Enter';
 import { ArtSlot } from '@/core/ui/ArtSlot';
 import { HoldSecret } from '@/core/ui/HoldSecret';
 import { Icon } from '@/core/ui/icons';
@@ -231,11 +232,11 @@ export function LettersScreen({ state, dispatch, sounds, onQuit, onRules, resume
           <View style={{ width: w, height: w * 0.82 }}>
             <Envelope width={w} open={held} />
             {held ? (
-              <Animated.View entering={FadeInUp.duration(220)} style={[styles.letter, { height: w * 0.7 }]} testID="secret">
+              <Enter entering={FadeInUp.duration(220)} style={[styles.letter, { height: w * 0.7 }]} testID="secret">
                 <Heart size={44} full={lover !== null} />
                 <Txt style={styles.letterTitle}>{lover ? S.letterLove(nameOf(state, lover)) : S.letterFree}</Txt>
                 <Txt style={styles.letterText}>{lover ? (mixedLovers(state) ? S.letterMixed : S.letterSame) : S.letterFreeText}</Txt>
-              </Animated.View>
+              </Enter>
             ) : null}
           </View>
         )}
@@ -514,18 +515,18 @@ export function CountScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
       crest={<Crest title={S.countTitle} sub={state.runoff ? S.runoff : undefined} onQuit={onQuit} onRules={onRules} />}
       foot={<Ribbon label={again ? S.secondVote : leaders.length === 1 ? (state.options.showRoles ? S.seeCard : S.next) : S.next} icon="forward" onPress={() => dispatch({ t: 'suite' })} testID="continue" />}
     >
-      <Animated.View entering={ZoomIn.duration(320)}><Title>{leaders.length === 1 ? S.countOne(nameOf(state, leaders[0]!)) : tie ? S.countTie : S.countNone}</Title></Animated.View>
+      <Enter entering={ZoomIn.duration(320)}><Title>{leaders.length === 1 ? S.countOne(nameOf(state, leaders[0]!)) : tie ? S.countTie : S.countNone}</Title></Enter>
       <View style={styles.fates}>{leaders.map((id) => <Token key={id} player={playerOf(state, id)} size={leaders.length > 2 ? 74 : 104} on />)}</View>
       {tie ? <Tale style={styles.onDay}>{again ? S.countTieText : S.voteNoneText}</Tale> : null}
       {rows.length ? (
         <Arch style={{ alignSelf: 'stretch', gap: 6 }}>
           {rows.map(([id, votes], i) => (
-            <Animated.View key={id} entering={FadeInDown.delay(150 + i * 110).duration(260)} style={styles.row}>
+            <Enter key={id} entering={FadeInDown.delay(150 + i * 110).duration(260)} style={styles.row}>
               <Avatar avatar={playerOf(state, id).avatar} color={playerOf(state, id).color} size={34} />
               <Txt numberOfLines={1} style={styles.rowName}>{nameOf(state, id)}</Txt>
               <View style={styles.seals}>{Array.from({ length: votes }, (_, k) => <Svg key={k} width={18} height={18} viewBox="0 0 20 20"><Path d="M10 1L13 3L17 3L17 7L19 10L17 13L17 17L13 17L10 19L7 17L3 17L3 13L1 10L3 7L3 3L7 3Z" fill="#D13A52" /><Circle cx={10} cy={10} r={4.4} fill="#8B1428" /></Svg>)}</View>
               <Txt style={styles.rowCount}>{votes}</Txt>
-            </Animated.View>
+            </Enter>
           ))}
         </Arch>
       ) : null}
@@ -553,20 +554,20 @@ export function EndScreen({ state, onReplay, onSetup, onQuit, onRules }: PlayPro
         </>
       }
     >
-      <Animated.View entering={ZoomIn.duration(420)} style={{ alignItems: 'center', gap: 6, marginTop: height * 0.05, marginBottom: 6 }}>
+      <Enter entering={ZoomIn.duration(420)} style={{ alignItems: 'center', gap: 6, marginTop: height * 0.05, marginBottom: 6 }}>
         <Emblem winner={winner} />
         <Title testID="winner" style={{ fontSize: 46, lineHeight: 50 }}>{S.wins[winner]}</Title>
         <Tale style={styles.onDay}>{S.winTexts[winner]}</Tale>
-      </Animated.View>
+      </Enter>
       <Arch style={{ alignSelf: 'stretch', paddingHorizontal: 12 }}>
         <Txt style={styles.section}>{S.everyone}</Txt>
         <View style={styles.cards}>
           {order.map((p, i) => (
-            <Animated.View key={p.id} entering={FadeIn.delay(200 + i * 60)} style={{ width: card, alignItems: 'center' }}>
+            <Enter key={p.id} entering={FadeIn.delay(200 + i * 60)} style={{ width: card, alignItems: 'center' }}>
               <View style={{ opacity: wins(state, p.id) || winner === 'personne' ? 1 : 0.62 }}><RoleCard role={state.roles[p.id]!} width={card} /></View>
               <View style={{ marginTop: -16 }}><Token player={p} size={34} gone={state.dead.includes(p.id)} on={wins(state, p.id)} /></View>
               {state.lovers?.includes(p.id) ? <View style={{ position: 'absolute', top: 3, right: 1 }}><Heart size={22} full /></View> : null}
-            </Animated.View>
+            </Enter>
           ))}
         </View>
       </Arch>

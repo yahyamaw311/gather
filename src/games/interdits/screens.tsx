@@ -12,6 +12,7 @@ import { useAppActive } from '@/core/session/useAppActive';
 import { useTeamSetup, type TeamOptions } from '@/core/session/useTeamSetup';
 import { useTicker } from '@/core/session/useTicker';
 import { leaders } from '@/core/teams';
+import { Enter } from '@/core/ui/Enter';
 import { ArtSlot } from '@/core/ui/ArtSlot';
 import { Icon } from '@/core/ui/icons';
 import { usePulse } from '@/core/ui/motion';
@@ -48,10 +49,10 @@ export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { 
       <ArtSlot slot="hero.interdits" style={StyleSheet.absoluteFill}><Halftone width={width} height={height} color="#0094D6" back={T.cyan} gap={22} /></ArtSlot>
       <Tap onPress={onQuit} label={S.hub} style={[styles.corner, { top: insets.top + 6 }]} testID="quit"><Icon name="back" size={26} color={T.ink} weight={3.6} /></Tap>
       <View style={{ flex: 1, alignItems: 'center', paddingTop: insets.top + 40, paddingBottom: insets.bottom + 18 }}>
-        <Animated.View entering={ZoomIn.springify().damping(11)} style={{ width: w, height: Math.min(w * 0.72, height * 0.36), alignItems: 'center', justifyContent: 'center' }}>
+        <Enter entering={ZoomIn.springify().damping(11)} style={{ width: w, height: Math.min(w * 0.72, height * 0.36), alignItems: 'center', justifyContent: 'center' }}>
           <View style={StyleSheet.absoluteFill}><Burst width={w} height={Math.min(w * 0.72, height * 0.36)} /></View>
           <Txt accessibilityRole="header" maxFontSizeMultiplier={1} style={[styles.logo, { fontSize: Math.min(w * 0.3, height * 0.15) }]}>{S.name}</Txt>
-        </Animated.View>
+        </Enter>
         {/* Le héros se laisse écraser, juste pour le plaisir. */}
         <Tap onPress={() => setHits(hits + 1)} label={S.buzz} sound="buzzer" hapticKind="heavy" style={{ marginTop: 4 }}><Buzzer size={Math.min(width * 0.58, height * 0.27)} press={press} /></Tap>
         <Bubble side="bas" style={{ position: 'relative', marginTop: 16, maxWidth: 330 }}><P center style={{ fontSize: 18, lineHeight: 22 }}>{S.tagline}</P></Bubble>
@@ -132,18 +133,18 @@ export function ReadyScreen({ state, onGo, onQuit, onRules }: PlayProps & { onGo
   return (
     <Page title={S.team(team.name)} sub={S.round(roundOf(state), totalRounds(state))} onQuit={onQuit} onRules={onRules} center foot={<Pow label={S.go} icon="play" onPress={onGo} testID="go" />}>
       <Scores state={state} />
-      <Animated.View entering={SlideInLeft.duration(300)}>
+      <Enter entering={SlideInLeft.duration(300)}>
         <Panel color={team.color} tilt={-1} style={styles.duo}>
           <View style={{ alignItems: 'center', gap: 2 }}><Face player={a} size={size} /><Shout size={24} color={team.text}>{a.name}</Shout></View>
           <Bubble style={{ flex: 1, marginLeft: 20 }}><Shout size={27} style={{ textAlign: 'left' }}>{S.speak}</Shout></Bubble>
         </Panel>
-      </Animated.View>
-      <Animated.View entering={SlideInRight.delay(140).duration(300)}>
+      </Enter>
+      <Enter entering={SlideInRight.delay(140).duration(300)}>
         <Panel color={foe.color} tilt={1} style={styles.duo}>
           <Bubble side="droite" style={{ flex: 1, marginRight: 20 }}><Shout size={23} style={{ textAlign: 'left' }}>{S.judge}</Shout></Bubble>
           <View style={{ alignItems: 'center', gap: 2 }}><Face player={b} size={size * 0.82} /><Shout size={22} color={foe.text}>{b.name}</Shout></View>
         </Panel>
-      </Animated.View>
+      </Enter>
       <Panel><P center>{S.readyText(a.name, b.name)}</P></Panel>
     </Page>
   );
@@ -210,7 +211,7 @@ export function LiveScreen({ state, dispatch, sounds, onQuit, onRules, resumed }
           <Panel tilt={-1} style={{ alignItems: 'center', paddingVertical: 26 }}><Shout size={54} color={T.red}>{S.paused}</Shout><P center>{S.pausedText}</P>{paused ? <Pow label={S.unpause} icon="play" onPress={() => setPaused(false)} style={{ alignSelf: 'stretch', marginTop: 8 }} testID="unpause" /> : null}</Panel>
         ) : (
           <Animated.View style={shake}>
-            <Animated.View key={state.index} entering={SlideInRight.duration(170)}>
+            <Enter key={state.index} entering={SlideInRight.duration(170)}>
               <Panel style={{ padding: 0, gap: 0 }}>
                 <View style={styles.word}><Shout testID="word" size={fitFont(word, { width: w - 34, max: small ? 50 : 62, min: 26, ratio: 0.5, lines: word.length > 14 ? 2 : 1 })}>{word}</Shout></View>
                 <View style={{ paddingVertical: small ? 5 : 11 }} accessibilityLabel={S.taboo}>
@@ -219,7 +220,7 @@ export function LiveScreen({ state, dispatch, sounds, onQuit, onRules, resumed }
                   ))}
                 </View>
               </Panel>
-            </Animated.View>
+            </Enter>
           </Animated.View>
         )}
       </View>
@@ -229,12 +230,12 @@ export function LiveScreen({ state, dispatch, sounds, onQuit, onRules, resumed }
         <Tap onPress={() => answer('trouve')} disabled={hidden} label={S.found} sound={null} hapticKind={null} sink={4} style={[styles.side, { backgroundColor: '#7BE39B' }, hidden && { opacity: 0.4 }]} testID="found"><Txt style={styles.sideText}>{S.found}</Txt><Icon name="check" size={24} color={T.ink} weight={4.4} /></Tap>
       </View>
       {fx ? (
-        <Animated.View key={fx.n} entering={ZoomIn.duration(110)} exiting={FadeOut.duration(110)} style={styles.fx}>
+        <Enter key={fx.n} entering={ZoomIn.duration(110)} exiting={FadeOut.duration(110)} style={styles.fx}>
           <View style={{ width: w * (fx.result === 'buzz' ? 1.1 : 0.72), height: w * (fx.result === 'buzz' ? 0.82 : 0.5), alignItems: 'center', justifyContent: 'center', transform: [{ rotate: '-7deg' }] }}>
             <View style={StyleSheet.absoluteFill}><Burst width={w * (fx.result === 'buzz' ? 1.1 : 0.72)} height={w * (fx.result === 'buzz' ? 0.82 : 0.5)} fill={SHOUT[fx.result].color} second={SHOUT[fx.result].second} /></View>
             <Shout size={w * (fx.result === 'buzz' ? 0.27 : 0.16)}>{SHOUT[fx.result].text}</Shout>
           </View>
-        </Animated.View>
+        </Enter>
       ) : null}
     </View>
   );
@@ -249,7 +250,7 @@ export function RecapScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
     <Page title={S.timeUp} sub={S.team(TEAMS[me]!.name)} onQuit={onQuit} onRules={onRules} foot={<Pow label={last ? S.showEnd : S.next(TEAMS[foe]!.name)} icon="forward" onPress={() => dispatch({ t: 'suite' })} testID="next" />}>
       <View style={{ flexDirection: 'row', gap: 12 }}>
         {[[me, count(state, 'trouve')] as const, [foe, count(state, 'buzz')] as const].map(([i, n], k) => (
-          <Animated.View key={k} entering={ZoomIn.delay(k * 120).duration(260)} style={{ flex: k ? 0.8 : 1.2 }}><Panel color={TEAMS[i]!.color} tilt={k ? 1.4 : -1.4} style={{ alignItems: 'center', gap: 0, paddingVertical: 8 }}><Shout size={22} color={TEAMS[i]!.text}>{TEAMS[i]!.name}</Shout><Shout testID={k ? 'gain-foe' : 'gain'} size={k ? 44 : 60} color={TEAMS[i]!.text}>{`+${n}`}</Shout></Panel></Animated.View>
+          <Enter key={k} entering={ZoomIn.delay(k * 120).duration(260)} style={{ flex: k ? 0.8 : 1.2 }}><Panel color={TEAMS[i]!.color} tilt={k ? 1.4 : -1.4} style={{ alignItems: 'center', gap: 0, paddingVertical: 8 }}><Shout size={22} color={TEAMS[i]!.text}>{TEAMS[i]!.name}</Shout><Shout testID={k ? 'gain-foe' : 'gain'} size={k ? 44 : 60} color={TEAMS[i]!.text}>{`+${n}`}</Shout></Panel></Enter>
         ))}
       </View>
       <P center style={{ fontSize: 16, lineHeight: 20 }}>{S.recapHelp}</P>
@@ -277,10 +278,10 @@ export function EndScreen({ state, dispatch, onReplay, onSetup, onQuit, onRules 
       title={tie ? S.tie : S.team(win.name)} onQuit={onQuit} onRules={onRules} back={win.color} dot="rgba(17,17,17,0.14)"
       foot={<>{tie ? <Pow label={S.extra} icon="play" onPress={() => dispatch({ t: 'prolonge' })} testID="extra" /> : null}<Pow label={S.replay} color={tie ? '#fff' : T.yellow} icon="replay" onPress={onReplay} testID="replay" /><Pow small color="#fff" label={S.change} onPress={onSetup} testID="change" /></>}
     >
-      <Animated.View entering={ZoomIn.springify().damping(10)} style={{ width: w, height: h, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' }}>
+      <Enter entering={ZoomIn.springify().damping(10)} style={{ width: w, height: h, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' }}>
         <View style={StyleSheet.absoluteFill}><Burst width={w} height={h} /></View>
         <Shout testID="winner" size={fitFont('L’ÉQUIPE_VLAN', { width: w * 0.52, max: 42, min: 20, ratio: 0.5 })} style={{ width: w * 0.56 }}>{tie ? S.tie : S.winner(win.name)}</Shout>
-      </Animated.View>
+      </Enter>
       {tie ? <P center>{S.tieText}</P> : <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', gap: 9 }}>{state.teams[best[0]!]!.map((id) => <View key={id} style={{ alignItems: 'center' }}><Face player={playerOf(state, id)} size={62} /></View>)}</View>}
       <Panel>
         {state.scores.map((n, i) => ({ n, i })).sort((x, y) => y.n - x.n).map(({ n, i }) => (

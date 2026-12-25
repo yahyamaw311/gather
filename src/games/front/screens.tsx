@@ -10,6 +10,7 @@ import type { Setup } from '@/core/session/setup';
 import { useAppActive } from '@/core/session/useAppActive';
 import { useTicker } from '@/core/session/useTicker';
 import { useBox } from '@/core/shell/landscape';
+import { Enter } from '@/core/ui/Enter';
 import { ArtSlot } from '@/core/ui/ArtSlot';
 import { Icon } from '@/core/ui/icons';
 import { useLoop } from '@/core/ui/motion';
@@ -47,15 +48,15 @@ export function TitleScreen({ canResume, onPlay, onResume, onRules, onQuit }: { 
       <ArtSlot slot="hero.front" style={StyleSheet.absoluteFill}><Studio width={box.width} height={box.height} /></ArtSlot>
       <View style={{ position: 'absolute', left: 12, top: box.top + 6, zIndex: 3 }}><Round icon="back" label={S.hub} onPress={onQuit} testID="quit" /></View>
       <View style={{ flex: 1, alignItems: 'center', paddingTop: box.top + 66, paddingBottom: box.bottom + 16 }}>
-        <Animated.View entering={ZoomIn.duration(360)} style={{ width: w, height: h, alignItems: 'center', justifyContent: 'center' }}>
+        <Enter entering={ZoomIn.duration(360)} style={{ width: w, height: h, alignItems: 'center', justifyContent: 'center' }}>
           <View style={[StyleSheet.absoluteFill, { margin: 10, borderRadius: 24, backgroundColor: T.night }]} />
           <Bulbs width={w} height={h} />
           <View accessible accessibilityRole="header" accessibilityLabel={S.name}>
             <Txt maxFontSizeMultiplier={1} style={[styles.logo, { fontSize: logo, lineHeight: logo * 1.14, color: T.lime }]}>TÊTE</Txt>
             <Txt maxFontSizeMultiplier={1} style={[styles.logo, { fontSize: logo * 0.62, lineHeight: logo * 0.71, marginTop: -logo * 0.16 }]}>D’AFFICHE</Txt>
           </View>
-        </Animated.View>
-        <P center style={{ marginTop: 14, maxWidth: 340 }}>{S.tagline}</P>
+        </Enter>
+        <View style={styles.tagline}><P center>{S.tagline}</P></View>
         <View style={{ flex: 1, justifyContent: 'center' }}>{box.height > 560 ? <Animated.View style={hop} accessibilityLabel={S.mascot}><MicroMax size={max} /></Animated.View> : null}</View>
         <View style={{ gap: 9, alignItems: 'center' }}>
           {canResume ? <Key width={w - 16} label={S.resume} icon="play" onPress={onResume} testID="resume" /> : null}
@@ -109,10 +110,10 @@ export function ReadyScreen({ state, onGo, sensor, onQuit, onRules }: PlayProps 
   return (
     <Page title={S.onStage} sub={S.turn(state.turn + 1, totalTurns(state))} onQuit={onQuit} onRules={onRules} scroll={false}>
       <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, gap: 20, paddingBottom: box.bottom + 8 }}>
-        <Animated.View entering={BounceIn.duration(520)} style={{ width: w * 0.3, alignItems: 'center' }}>
+        <Enter entering={BounceIn.duration(520)} style={{ width: w * 0.3, alignItems: 'center' }}>
           <Star player={player} size={Math.min(box.height * 0.42, w * 0.24)} name={false} />
           <Big size={fitFont(player.name, { width: w * 0.3, max: 38, min: 16, ratio: 0.78 })} style={{ color: T.lime }} testID="guesser">{player.name.toUpperCase()}</Big>
-        </Animated.View>
+        </Enter>
         <View style={{ flex: 1, alignItems: 'center', gap: 10 }}>
           <P center style={{ fontSize: 19 }}>{S.ready}</P>
           <View style={{ flexDirection: 'row', gap: 22 }}>
@@ -196,15 +197,15 @@ export function LiveScreen({ state, dispatch, sounds, onQuit, onRules, resumed }
           </View>
         ) : mode === 'compte' ? (
           <View style={styles.center} testID="countdown">
-            <Animated.View key={count} entering={ZoomIn.duration(240)} style={{ alignItems: 'center' }}>
+            <Enter key={count} entering={ZoomIn.duration(240)} style={{ alignItems: 'center' }}>
               {count === HEAD ? <><Gesture size={h * 0.4} dir={0} /><Big size={Math.min(46, w * 0.06)} style={{ color: T.lime }}>{S.onHead.toUpperCase()}</Big></> : <Big size={h * 0.6} style={{ color: count === 1 ? T.lime : '#fff' }}>{count}</Big>}
-            </Animated.View>
+            </Enter>
           </View>
         ) : (
           <>
             <View style={[styles.clock, { left: w / 2 - 70 }]}><Txt accessibilityRole="timer" maxFontSizeMultiplier={1} style={{ fontFamily: T.title, fontSize: 40, lineHeight: 48, color: hot ? '#fff' : T.bulb }}>{left}</Txt></View>
             <View style={[styles.center, { paddingBottom: h * 0.12 }]}>
-              {word && fit ? <Animated.View key={state.index} entering={ZoomIn.duration(200)}><Big size={fit.size} testID="word" style={{ width: w - 72 }}>{word.toUpperCase()}</Big></Animated.View> : null}
+              {word && fit ? <Enter key={state.index} entering={ZoomIn.duration(200)}><Big size={fit.size} testID="word" style={{ width: w - 72 }}>{word.toUpperCase()}</Big></Enter> : null}
             </View>
             <View style={{ position: 'absolute', left: 32, right: 32, bottom: 30, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
               <Key width={Math.min(196, w * 0.27)} label={S.pass} icon="up" tone="passed" sound={null} onPress={() => answer('passe')} testID="pass" />
@@ -215,9 +216,9 @@ export function LiveScreen({ state, dispatch, sounds, onQuit, onRules, resumed }
         )}
       </View>
       {flash ? (
-        <Animated.View key={flash.n} entering={FadeIn.duration(60)} exiting={FadeOut.duration(140)} style={[styles.flash, { backgroundColor: flash.result === 'trouve' ? T.found : T.passed }]}>
-          <Animated.View entering={ZoomIn.duration(160)} style={{ alignItems: 'center' }}><Icon name={flash.result === 'trouve' ? 'check' : 'forward'} size={h * 0.3} color="#fff" weight={4} /><Big size={Math.min(76, w * 0.1)}>{(flash.result === 'trouve' ? S.found : S.passed).toUpperCase()}</Big></Animated.View>
-        </Animated.View>
+        <Enter key={flash.n} entering={FadeIn.duration(60)} exiting={FadeOut.duration(140)} style={[styles.flash, { backgroundColor: flash.result === 'trouve' ? T.found : T.passed }]}>
+          <Enter entering={ZoomIn.duration(160)} style={{ alignItems: 'center' }}><Icon name={flash.result === 'trouve' ? 'check' : 'forward'} size={h * 0.3} color="#fff" weight={4} /><Big size={Math.min(76, w * 0.1)}>{(flash.result === 'trouve' ? S.found : S.passed).toUpperCase()}</Big></Enter>
+        </Enter>
       ) : null}
     </View>
   );
@@ -233,10 +234,10 @@ export function RecapScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
       <StatusBar hidden />
       <View style={{ flex: 1, flexDirection: 'row', paddingHorizontal: 16, gap: 16, paddingBottom: box.bottom + 10 }}>
         <View style={{ width: w * 0.32, alignItems: 'center', justifyContent: 'space-between' }}>
-          <Animated.View entering={BounceIn.duration(500)} style={{ alignItems: 'center' }}>
+          <Enter entering={BounceIn.duration(500)} style={{ alignItems: 'center' }}>
             <Big size={Math.min(box.height * 0.28, 110)} style={{ color: T.lime }} testID="score">{n}</Big>
             <P center style={{ fontFamily: T.bold }}>{S.recapTitle(n).replace(/^\d+\s/, '')}</P>
-          </Animated.View>
+          </Enter>
           <Key width={w * 0.32} label={next ? S.next(next.name) : S.results} icon="forward" onPress={() => dispatch({ t: 'suite' })} testID="next" />
         </View>
         <View style={styles.board}>
@@ -273,10 +274,10 @@ export function EndScreen({ state, onReplay, onSetup, onQuit, onRules }: PlayPro
         <View style={{ width: col * 3 + 12, justifyContent: 'flex-end' }}>
           <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 6 }}>
             {podium.map((r, i) => (r ? (
-              <Animated.View key={r.id} entering={SlideInDown.delay(i === 1 ? 420 : i === 0 ? 210 : 0).duration(380)} style={{ width: col, alignItems: 'center' }}>
+              <Enter key={r.id} entering={SlideInDown.delay(i === 1 ? 420 : i === 0 ? 210 : 0).duration(380)} style={{ width: col, alignItems: 'center' }}>
                 <Star player={who(r.id)} size={Math.min(col * 0.62, box.height * 0.2)} />
                 <View style={[styles.step, { width: col, height: base * [0.62, 1, 0.42][r.rank === 1 ? 1 : r.rank === 2 ? 0 : 2]!, backgroundColor: r.rank === 1 ? T.lime : r.rank === 2 ? T.cyan : T.pink }]}><Big size={r.rank === 1 ? 44 : 30} style={{ color: T.night }}>{r.rank}</Big></View>
-              </Animated.View>
+              </Enter>
             ) : <View key={i} style={{ width: col }} />))}
           </View>
         </View>
@@ -297,6 +298,7 @@ export function EndScreen({ state, onReplay, onSetup, onQuit, onRules }: PlayPro
 
 const styles = StyleSheet.create({
   logo: { fontFamily: T.title, color: '#fff', textAlign: 'center' },
+  tagline: { marginTop: 14, maxWidth: 340, borderRadius: 18, paddingHorizontal: 16, paddingVertical: 8, backgroundColor: 'rgba(6,11,61,0.72)' },
   field: { fontFamily: T.bold, fontSize: 19, color: T.bulb },
   tile: { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 18, paddingHorizontal: 12, backgroundColor: T.deep, borderWidth: 2.5, borderColor: T.cyan },
   tileOn: { backgroundColor: T.lime, borderColor: '#fff' },

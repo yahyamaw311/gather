@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { ZoomIn } from 'react-native-reanimated';
+import { ZoomIn } from 'react-native-reanimated';
+import { Enter } from '@/core/ui/Enter';
 import Svg, { Path, Rect } from 'react-native-svg';
 
 import { Buzzer } from './art';
@@ -20,12 +21,12 @@ export function Rules({ onClose }: { onClose: () => void }) {
   return (
     <Page title={S.rulesTitle} onQuit={onClose} center foot={<Pow label={S.gotIt} icon="check" onPress={onClose} testID="rules-close" />}>
       {S.rulesSteps.map((r, i) => (
-        <Animated.View key={r.title} entering={ZoomIn.delay(i * 80).duration(200)}>
+        <Enter key={r.title} entering={ZoomIn.delay(i * 80).duration(200)}>
           <Panel color={COLORS[i]} tilt={i % 2 ? 0.7 : -0.7} style={{ flexDirection: 'row', alignItems: 'center', gap: 13, padding: 10 }}>
             {ART[i]}
             <View style={{ flex: 1 }}><Shout size={26} style={{ textAlign: 'left' }}>{r.title}</Shout><P style={{ fontSize: 17, lineHeight: 21 }}>{r.text}</P></View>
           </Panel>
-        </Animated.View>
+        </Enter>
       ))}
     </Page>
   );

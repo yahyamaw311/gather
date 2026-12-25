@@ -10,6 +10,7 @@ import type { Player } from '@/core/players/types';
 import type { Setup } from '@/core/session/setup';
 import { useTicker } from '@/core/session/useTicker';
 import { clock } from '@/core/time';
+import { Enter } from '@/core/ui/Enter';
 import { ArtSlot } from '@/core/ui/ArtSlot';
 import { HoldSecret } from '@/core/ui/HoldSecret';
 import { Icon } from '@/core/ui/icons';
@@ -117,10 +118,10 @@ export function DealScreen({ state, dispatch, sounds, onQuit, onRules }: PlayPro
             <View style={{ width: w, height: w * 0.8 }}>
               <Case width={w} open={held} />
               {held ? (
-                <Animated.View entering={FadeInUp.duration(180)} style={{ position: 'absolute', left: w * 0.1, right: w * 0.1, top: w * 0.3, height: w * 0.42 }} testID="secret"><View style={styles.slip}>
+                <Enter entering={FadeInUp.duration(180)} style={{ position: 'absolute', left: w * 0.1, right: w * 0.1, top: w * 0.3, height: w * 0.42 }} testID="secret"><View style={styles.slip}>
                   <Txt style={styles.slipSmall}>{word ? S.yourWord : S.noWord}</Txt>
                   {word ? <Txt numberOfLines={word.length > 16 ? 2 : 1} style={[styles.word, { fontSize: fitFont(word, word.length > 16 ? { width: w * 0.7, max: 26, min: 17, ratio: 0.64, lines: 2 } : { width: w * 0.7, max: 42, min: 17, ratio: 0.64 }) }]}>{word.toUpperCase()}</Txt> : <Txt style={styles.slipText}>{S.noWordText}</Txt>}
-                </View></Animated.View>
+                </View></Enter>
               ) : null}
             </View>
             <Typed center style={{ minHeight: 50 }}>{held ? (word ? S.wordText : S.release) : S.hold}</Typed>
@@ -142,7 +143,7 @@ export function CluesScreen({ state, dispatch, onQuit, onRules }: PlayProps) {
       foot={<Label label={S.clueDone} icon="forward" onPress={() => dispatch({ t: 'indice' })} testID="clue-next" />}
     >
       <Typed center>{S.clueTurn}</Typed>
-      <Animated.View key={id} entering={FadeInDown.duration(260)} style={{ alignItems: 'center' }}><Photo player={playerOf(state, id)} width={Math.min(210, height * 0.25)} tilt={2} /></Animated.View>
+      <Enter key={id} entering={FadeInDown.duration(260)} style={{ alignItems: 'center' }}><Photo player={playerOf(state, id)} width={Math.min(210, height * 0.25)} tilt={2} /></Enter>
       <Typewriter key={`t${id}`} text={S.clueHelp} speed={18} style={styles.telegram} />
       {queue.length ? (
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
@@ -285,7 +286,7 @@ export function VerdictScreen({ state, dispatch, sounds, onQuit, onRules }: Play
         <Photo player={playerOf(state, id)} width={Math.min(230, height * 0.28)} tilt={-2} />
         <View style={{ marginTop: -8, minHeight: 84, justifyContent: 'center' }}>{shown ? <Stamp text={S.roles[role]} delay={0} size={44} tone={COLOR[role]} /> : null}</View>
       </View>
-      <View style={{ minHeight: 56 }} testID="identity">{shown ? <Animated.View entering={FadeIn.delay(300)}><Typed center>{S.verdicts[role]}</Typed></Animated.View> : null}</View>
+      <View style={{ minHeight: 56 }} testID="identity">{shown ? <Enter entering={FadeIn.delay(300)}><Typed center>{S.verdicts[role]}</Typed></Enter> : null}</View>
     </Folder>
   );
 }
@@ -346,12 +347,12 @@ export function ReportScreen({ state, dispatch, onNext, onQuit, onRules }: PlayP
       <View>
         <View style={[styles.tr, { borderBottomWidth: 3 }]}><Txt style={[styles.th, { flex: 1 }]}>{S.colName}</Txt><Txt style={[styles.th, { width: 96 }]}>{S.colRole}</Txt><Txt style={styles.thNum}>{S.colGain}</Txt><Txt style={styles.thNum}>{S.colTotal}</Txt></View>
         {ranking(state).map((r, i) => (
-          <Animated.View key={r.id} entering={FadeInDown.delay(120 + i * 70).duration(220)} style={styles.tr}>
+          <Enter key={r.id} entering={FadeInDown.delay(120 + i * 70).duration(220)} style={styles.tr}>
             <Txt numberOfLines={1} style={[styles.td, { flex: 1 }]}>{nameOf(state, r.id)}</Txt>
             <Txt numberOfLines={1} style={[styles.td, { width: 96, fontSize: 14, color: COLOR[state.roles[r.id]!] }]}>{S.roles[state.roles[r.id]!]}</Txt>
             <Txt style={[styles.tdNum, { color: state.gains[r.id] ? COLOR.agent : T.soft }]}>{state.gains[r.id] ? `+${state.gains[r.id]}` : '–'}</Txt>
             <Txt style={[styles.tdNum, { fontFamily: T.bold }]}>{r.score}</Txt>
-          </Animated.View>
+          </Enter>
         ))}
       </View>
     </Folder>
